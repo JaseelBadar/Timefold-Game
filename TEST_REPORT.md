@@ -28,6 +28,10 @@ Verified locally on **October 26, 2026 (Asia/Calcutta)** in `E:\Timefold-Game`.
 
 The complete automated gate was executed with `node scripts/check.mjs` (equivalent to `npm run check`). On this workstation, local server/browser network access required execution outside the restricted network sandbox. The tests themselves did not use Cloudflare account credentials or public deployment.
 
+**GitHub-hosted CI also passed on Ubuntu** for implementation commit `7adc7e9`: clean dependency installation, Chromium installation, formatting, both TypeScript checks, all 15 Vitest tests, production build and all 11 Playwright tests. [Successful verification run](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40223267459).
+
+The implementation was published to `main` through the authenticated GitHub integration because the local Git client had no credentials. The published Git tree was verified to exactly match the tested local index. The identical commit object was imported locally and both local/remote branches were advanced with fast-forward checks; no history was rewritten.
+
 ## Automated coverage
 
 ### Vitest: 15 cases
@@ -72,7 +76,6 @@ The final complete gate passed after these fixes, with no Worker application exc
 - Silent half-open network timeout behavior under real packet loss. Explicit offline/reconnect behavior is covered.
 - Large room counts, sustained load, global abuse controls or penetration testing.
 - Full escape-room puzzles and final challenge submission requirements; those are outside Phase 1.
-- GitHub-hosted CI until its first run is observed. The workflow is configured to run the same checks on push/PR and never deploy.
 
 ## Files delivered
 
