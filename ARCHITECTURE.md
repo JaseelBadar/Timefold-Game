@@ -1,0 +1,76 @@
+# TIMEFOLD architecture
+
+## Boundary and data flow
+
+React renders the interface. A same-origin Worker routes room requests to one Durable Object per code. The Durable Object owns membership, roles, relay count, per-player sequence numbers, and expiration. Clients never submit a trusted player identity, timeline assignment, or new signal total.
+
+```text
+Browser A (1986) ─┐                    ┌─ durable SQLite storage
+Browser B (2026) ─┼─ Worker ─ Room DO ──┤
+Browser C (2066) ─┘    HTTP + WebSocket └─ snapshots to every authenticated socket
+```
+
+In development, Vite proxies `/api` to Wrangler. Production and production-preview requests use the same origin for assets and the Worker API. Cross-origin API access is not enabled.
+
+## Room lifecycle
+
+- `POST /api/rooms` validates the name/session token, generates an eight-character code using Web Crypto, and creates the first member. A 32-symbol alphabet gives 40 bits of random entropy. Ambiguous I/O/0/1 characters are excluded.
+- Creation checks a permanent allocation marker. A collision retries a different random code. Expired codes are never assigned to another room.
+- `POST /api/rooms/:code/join` accepts a name and private token. Repeating the same token returns the existing member, preventing duplicate seats on a retried join.
+- The server chooses the earliest free timeline and caps membership at three. Duplicate names are rejected case-insensitively. Two connected players are sufficient for the relay.
+- `GET /api/rooms/:code/socket` upgrades an existing room to a hibernatable WebSocket. The first message authenticates with the private token. No room snapshot is sent before authentication.
+- `leave` removes a seat and broadcasts the change. A disconnect reserves the seat for two minutes. Join/authentication and periodic alarms prune expired reservations.
+- A room expires 24 hours after creation. Gameplay data is deleted; the allocation marker remains to prevent code reuse.
+
+## Session security
+
+The browser generates a 256-bit random bearer token, sends it in JSON over same-origin HTTP/WebSocket, and stores it in per-tab session storage. The server persists only its SHA-256 hash. Tokens never appear in URL query strings or public snapshots. HTTP membership responses include only the public room code, member ID and normalized name; the browser already knows its token. Use HTTPS/WSS in production.
+
+The token grants control of one seat; a public player ID does not. Connecting with the same token replaces the prior socket, preserving the seat. Copied tabs display a session-replaced message instead of repeatedly reconnecting.
+
+API mutation/upgrade requests with a foreign Origin are rejected. Names are length-checked, HTTP JSON bodies are capped at 2 KiB, and WebSocket messages at 1,024 characters. Each socket permits 15 messages per second, and new signals have a 300 ms per-player cooldown. At most 12 sockets, including unauthenticated attempts, can exist per room. Alarms sweep unauthenticated sockets after ten seconds and silent sockets after 45 seconds, plus up to one 30-second sweep interval.
+
+Static responses include a restrictive content security policy, no-referrer policy, and disabled device permissions. The application uses no third-party fonts, scripts, analytics, or image requests. Session storage is accessible to application JavaScript; preventing script injection remains important.
+
+This foundation has no global/per-IP room-creation quota, CAPTCHA, moderation, or load-tested denial-of-service protection. Add appropriate ingress limits before a large public promotion. A room code is an invitation, not a login credential.
+
+## Synchronization and delivery
+
+All room mutations execute inside `blockConcurrencyWhile`, including persistence, so concurrent joins or signals cannot overwrite one another using stale state. Successful mutations persist before snapshots are broadcast. Each public snapshot carries a room revision; clients ignore older snapshots.
+
+Each member has a persisted `lastSequence`. A signal must contain exactly the next positive safe integer. An already-applied sequence is acknowledged without applying the action again. Gaps are rejected. This retains duplicate protection for the lifetime of a seat without an ever-growing event log. Sequence numbers are scoped to the authenticated member, allowing simultaneous actions by different members.
+
+The client allows one pending signal and records its sequence in session storage before sending. After reconnect, the first authoritative snapshot includes that player's acknowledged sequence. Applied pending actions are cleared; unapplied ones are resent with the same sequence. The UI never increments the signal count optimistically. A short button cooldown prevents normal UI interaction from hitting the server's signal rate limit.
+
+Clients send a heartbeat every ten seconds, detect a missing response after approximately 30–40 seconds, and retry with exponential backoff and jitter. An explicit browser offline event closes the socket immediately. Eight consecutive failed attempts produce an actionable stopped state; reloading retries the saved session. Buttons are disabled while offline, awaiting acknowledgement, or without two connected players. Reconnection grace is two minutes, not indefinite restoration of closed tabs.
+
+## Persistence and hibernation
+
+Durable storage holds one small `RoomData` record and an allocation marker. Hibernatable sockets serialize only their public member ID, timestamps and a message counter; no bearer token is attached. On wake, the object loads room data, enumerates accepted sockets, and derives connection state from their attachments. Input/authentication errors are caught inside the concurrency gate so they do not reset the whole room.
+
+Heartbeat timestamps are persisted for reservation recovery. Alarms are scheduled no later than 30 seconds out and never postponed by heartbeat traffic. Browser close sentinel codes such as 1005/1006 are normalized before replying because those values cannot be sent on the wire. Forwarded join bodies are consumed even when a room is missing, avoiding request-stream lifetime errors.
+
+Local Wrangler persists under `.wrangler/`. Browser tests use `.wrangler/e2e`, separate from developer preview data. Production configuration uses a SQLite-backed Durable Object migration. Cloud hibernation, migration execution and actual service restarts still need verification in an authorized Cloudflare account; local tests do not prove those cloud lifecycle behaviors.
+
+## API and message reference
+
+| Transport | Request                                       | Result                                        |
+| --------- | --------------------------------------------- | --------------------------------------------- |
+| HTTP      | `GET /api/health`                             | Readiness response                            |
+| HTTP      | `POST /api/rooms {name, token}`               | Create room and seat                          |
+| HTTP      | `POST /api/rooms/:code/join {name, token}`    | Join/resume membership                        |
+| WS        | `{type: "auth", token}`                       | Authenticate, replace previous session socket |
+| WS        | `{type: "ping"}`                              | `{type: "pong"}`                              |
+| WS        | `{type: "signal", sequence}`                  | Persist once, broadcast shared count          |
+| WS        | `{type: "leave"}`                             | Remove seat, close socket, notify others      |
+| Server WS | `{type: "state", room, acknowledgedSequence}` | Complete authoritative snapshot               |
+| Server WS | `{type: "error", message, fatal?}`            | Explain rejected action/session               |
+
+Protocol types and room rules are in `shared/`. Worker plumbing stays in `worker/`. UI and transport lifecycle are separated in `src/`. Extend the reducer and protocol with one puzzle action before adding larger game systems.
+
+## Upstream references
+
+- [Cloudflare Durable Object WebSocket guidance](https://developers.cloudflare.com/durable-objects/best-practices/websockets/)
+- [WebSocket hibernation example](https://developers.cloudflare.com/durable-objects/examples/websocket-hibernation-server/)
+- [Worker static asset routing](https://developers.cloudflare.com/workers/static-assets/binding/)
+- [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/)

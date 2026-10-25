@@ -1,0 +1,157 @@
+import { test, expect, type APIRequestContext } from '@playwright/test';
+import { generateToken, type RoomSnapshot, type ServerMessage } from '../../shared/protocol';
+
+const base = 'http://127.0.0.1:8788';
+async function create(request: APIRequestContext) {
+  const token = generateToken();
+  const response = await request.post('/api/rooms', { data: { name: 'Ada', token } });
+  expect(response.status()).toBe(201);
+  return { ...((await response.json()) as { code: string; playerId: string }), token };
+}
+async function join(request: APIRequestContext, code: string, name: string) {
+  const token = generateToken();
+  const response = await request.post(`/api/rooms/${code}/join`, { data: { name, token } });
+  expect(response.ok()).toBe(true);
+  return { ...((await response.json()) as { playerId: string }), token };
+}
+async function connect(code: string, token?: string) {
+  const socket = new WebSocket(`${base.replace('http', 'ws')}/api/rooms/${code}/socket`);
+  const messages: ServerMessage[] = [];
+  let closeCode: number | undefined;
+  socket.onmessage = (event) => messages.push(JSON.parse(String(event.data)) as ServerMessage);
+  socket.onclose = (event) => {
+    closeCode = event.code;
+  };
+  await new Promise<void>((resolve, reject) => {
+    socket.onopen = () => resolve();
+    socket.onerror = () => reject(new Error('WebSocket failed'));
+  });
+  if (token) socket.send(JSON.stringify({ type: 'auth', token }));
+  return {
+    socket,
+    messages,
+    send: (message: unknown) => socket.send(JSON.stringify(message)),
+    state: () =>
+      messages.filter((message) => message.type === 'state').at(-1)?.room as
+        RoomSnapshot | undefined,
+    closeCode: () => closeCode,
+  };
+}
+
+test('real WebSockets deduplicate replayed actions and serialize concurrent signals', async ({
+  request,
+}) => {
+  const a = await create(request);
+  const b = await join(request, a.code, 'Lin');
+  const first = await connect(a.code, a.token);
+  const second = await connect(a.code, b.token);
+  try {
+    await expect
+      .poll(() => first.state()?.players.filter((player) => player.connected).length)
+      .toBe(2);
+    first.send({ type: 'signal', sequence: 1, count: 999 });
+    first.send({ type: 'signal', sequence: 1 });
+    second.send({ type: 'signal', sequence: 1 });
+    await expect.poll(() => second.state()?.signal.count).toBe(2);
+    await expect.poll(() => first.state()?.signal.count).toBe(2);
+    first.send({ type: 'signal', sequence: 1 });
+    first.send({ type: 'ping' });
+    await expect.poll(() => first.messages.at(-1)?.type).toBe('pong');
+    expect(first.state()?.signal.count).toBe(2);
+    expect(JSON.stringify(second.messages)).not.toContain(a.token);
+    expect(JSON.stringify(first.state())).not.toContain('tokenHash');
+    first.send({ type: 'signal', sequence: 50 });
+    await expect.poll(() => first.messages.at(-1)?.type).toBe('error');
+    expect(first.state()?.signal.count).toBe(2);
+  } finally {
+    first.socket.close();
+    second.socket.close();
+  }
+});
+
+test('unauthenticated and forged sessions receive no room snapshot', async ({ request }) => {
+  const room = await create(request);
+  const client = await connect(room.code);
+  try {
+    client.send({ type: 'signal', sequence: 1 });
+    await expect.poll(() => client.closeCode()).toBe(4003);
+    expect(client.messages.some((message) => message.type === 'state')).toBe(false);
+  } finally {
+    client.socket.close();
+  }
+  const forged = await connect(room.code, generateToken());
+  try {
+    await expect.poll(() => forged.closeCode()).toBe(4003);
+    expect(forged.messages.some((message) => message.type === 'state')).toBe(false);
+  } finally {
+    forged.socket.close();
+  }
+});
+
+test('reconnecting replaces the old socket without adding a player', async ({ request }) => {
+  const room = await create(request);
+  const first = await connect(room.code, room.token);
+  await expect.poll(() => first.state()?.players.length).toBe(1);
+  const replacement = await connect(room.code, room.token);
+  try {
+    await expect.poll(() => first.closeCode()).toBe(4001);
+    await expect.poll(() => replacement.state()?.players[0]?.connected).toBe(true);
+    expect(replacement.state()?.players).toHaveLength(1);
+    expect(replacement.state()?.players[0]?.id).toBe(room.playerId);
+  } finally {
+    first.socket.close();
+    replacement.socket.close();
+  }
+});
+
+test('concurrent joins cannot overfill the room and repeated joins are idempotent', async ({
+  request,
+}) => {
+  const room = await create(request);
+  const token = generateToken();
+  const repeated = await Promise.all(
+    Array.from({ length: 3 }, () =>
+      request.post(`/api/rooms/${room.code}/join`, { data: { name: 'Lin', token } }),
+    ),
+  );
+  const identities = await Promise.all(
+    repeated.map(async (response) => {
+      expect(response.status()).toBe(200);
+      return (await response.json()).playerId as string;
+    }),
+  );
+  expect(new Set(identities).size).toBe(1);
+  const raced = await Promise.all(
+    ['Sam', 'Pat', 'Alex'].map((name) =>
+      request.post(`/api/rooms/${room.code}/join`, { data: { name, token: generateToken() } }),
+    ),
+  );
+  expect(raced.map((response) => response.status()).sort()).toEqual([200, 409, 409]);
+});
+
+test('HTTP validation rejects cross-origin mutations, malformed bodies and unsupported routes', async ({
+  request,
+}) => {
+  const crossOrigin = await request.post('/api/rooms', {
+    headers: { Origin: 'https://unrelated.example' },
+    data: { name: 'Ada', token: generateToken() },
+  });
+  expect(crossOrigin.status()).toBe(403);
+  const malformed = await request.post('/api/rooms', {
+    headers: { 'Content-Type': 'application/json' },
+    data: '{',
+  });
+  expect(malformed.status()).toBe(400);
+  const huge = await request.post('/api/rooms', {
+    data: { name: 'a'.repeat(3000), token: generateToken() },
+  });
+  expect(huge.status()).toBe(413);
+  const invalidToken = await request.post('/api/rooms', {
+    data: { name: 'Ada', token: 'not-secret-enough' },
+  });
+  expect(invalidToken.status()).toBe(401);
+  expect((await request.get('/api/unknown')).status()).toBe(404);
+  const room = await create(request);
+  expect((await request.get(`/api/rooms/${room.code}/socket`)).status()).toBe(426);
+  expect((await request.get(`/api/rooms/${room.code}/join`)).status()).toBe(405);
+});
