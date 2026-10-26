@@ -1,8 +1,40 @@
 # Playable game verification
 
+Public preview verification updated **27 October 2026 (India)**. Local/CI baseline evidence below remains dated 26 October. The deployed application is exactly `470b9b8a9771aac5d652a1a91488c605480876bc`; subsequent documentation does not redeploy it.
+
 Verified on **26 October 2026** in the ChatGPT Work Linux workspace, branch `work/leave-the-light-on`, based on `34977a1`. This report covers the full game. The [Phase 1 report](https://github.com/JaseelBadar/Timefold-Game/blob/34977a14e55f443dc3a7269e33d03a1d5ccd59af/TEST_REPORT.md) remains in history.
 
-## Results
+## Public preview verification (26-27 October)
+
+- Public URL: https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/
+- Immutable deployment URL: https://bf5b49d9-timefold-game.jaseel-timefold.workers.dev/
+- Application commit: `470b9b8a9771aac5d652a1a91488c605480876bc`.
+- Deployment: `bf5b49d9-41a6-4f5f-8dd4-db12fe7b0532`; isolated SQLite namespace: `0a3951b1c47f48a3827d7676aff9812e`.
+
+**All 13 public scenarios passed across resumed runs, not one uninterrupted run.** The first completed batch passed cases 1-3 (two-player escape/replay 37.5 s, three-player escape/replay 48.5 s, private clues/relay/wrong inputs/late join/mobile completion 44.8 s). After workspace interruptions, the remaining 10 cases passed in 6.6 minutes with process exit 0 and no failed cases in that completed batch. A separate initial two-player public smoke also passed in 38.8 s including runner startup. These timings measure scripted automation and network overhead, not fresh-player completion time.
+
+| Public check                | Evidence/result                                                                                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HTTPS availability          | Homepage and `/api/health` returned 200; health was `{"ok":true}` and included `X-Robots-Tag: noindex`                                                                            |
+| Artifact identity           | Retrieved homepage, JS and CSS matched the tested local build byte for byte                                                                                                       |
+| Independent players         | Separate browser contexts completed two- and three-player escapes and unanimous replay                                                                                            |
+| Privacy and authority       | Per-role clues, forged sessions/actions, simultaneous valid/invalid actions, duplicate suppression, capacity races and HTTP validation passed against real public HTTP/WebSockets |
+| Recovery                    | Refresh and explicit offline/reconnect preserved identity, role and controls; explicit continuation passed (59.5 s test)                                                          |
+| Accessibility/mobile        | Untimed play, hints, keyboard and 320 px reduced-motion completion passed; viewport emulation is not physical-device testing                                                      |
+| Rendering                   | Desktop/phone screenshot and overflow/browser-error checks passed; public desktop Power and phone Wall renders were visually reviewed                                             |
+| Independent browser surface | The public landing also loaded and rendered in the separate cloud-browser tool                                                                                                    |
+
+The test source was copied from the approved commit to a scratch runner. Only the target URL, local-server removal, public-network timeouts, and environment-specific proxy/browser configuration changed. The protocol test base URL was changed from loopback to the same public HTTPS origin. No transport mocks or fabricated state were used. Raw protocol connections used WSS to the actual preview. Public fixtures created isolated test rooms in the preview namespace.
+
+Initial attempts failed before reaching gameplay due to missing proxy configuration and Chromium distrust of the workspace proxy certificate. Chromium was configured with the installed workspace CA public-key pins; the public HTTPS curl checks used normal certificate verification. A later run passed three scenarios, then encountered `ERR_TUNNEL_CONNECTION_FAILED`; the process reported that network approval was cancelled. An escalation request was rejected because this environment disables sandbox escalation. Resuming through the ordinary permitted execution environment succeeded for all ten remaining scenarios. These failures and interruptions are not counted as passing runs or attributed to a demonstrated application defect.
+
+Before publication, the local check command exited 0, unit output showed 33 passes and Playwright's last-run file reported passed; the captured terminal log ended after case 12, so it is not used as standalone proof of a fresh complete 13-case log. The earlier complete local 13-case run and [CI for the exact approved commit](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40261792162) provide that baseline evidence. The deployment overlay dry run passed: 32.23 KiB Worker / 9.05 KiB gzip, 18 asset files, Room and Assets bindings.
+
+**Visual follow-up:** the floating Relay button can overlap the lower wall grid at some phone scroll positions. Scrolling and the equivalent written cell list retain access, and mobile completion passed. Reposition the control before final release. This is not a production-only regression; no application source change or replacement deployment was made during this verification.
+
+Official Wrangler device OAuth resolved the connector's authorization loop. The preview's namespace and migration were returned in Cloudflare deployment metadata. No purchase, subscription upgrade, PR merge, automatic deployment, or production deployment was performed. The token cannot read billing subscriptions (403), so no independent billing-plan confirmation is claimed. Physical devices, separate real networks, Safari/Firefox, assistive technology, human enjoyment/comprehension, cloud restart/rollover, and sustained load remain unverified.
+
+## Local and CI baseline results (26 October)
 
 | Check                                       | Result                                                                                               |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -70,10 +102,10 @@ Scripted correctness checks are not human evidence of enjoyment, comprehension, 
 
 ## Not verified and release gates
 
-- No public deployment or submission. Cloudflare identity/account listing succeeds, but Workers-script/subdomain reads repeatedly return an authentication handoff without resource results. Workers authorization and the actual deployment URL remain unverified.
+- The isolated public preview is deployed; there is no production release or contest submission. Deployment details and current public verification are recorded below and in `docs/STATUS.md`.
 - No human playtests or physical devices. Run two fresh pairs and two fresh trios against `docs/DECISION.md` criteria before claiming the emotional promise works.
 - No real Safari/Firefox, screen-reader audit, separate-network phones, device sleep recovery, or real packet loss. Viewport emulation is not device testing.
-- No cloud hibernation/wake, process restart, migration or deployment-rollover verification. Serialization tests do not replace these.
+- The first SQLite migration was deployed successfully. Cloud hibernation/wake, process restart and deployment rollover remain unverified; serialization tests do not replace these.
 - No long-duration room expiry, sustained load, global abuse-control, or penetration-test evidence. Unit boundaries do not establish live edge behavior.
 - Replay has three authored configurations and rotated roles. It is finite content, not demonstrated long-term replayability.
 

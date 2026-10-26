@@ -2,7 +2,7 @@
 
 **Same room. Eighty years apart.** A cooperative escape for two or three people on separate phones or laptops. Restore a circuit in 1986, open a path through the wall, and decode the light in 2066. Every player holds a piece the others need.
 
-Built for the Handshake x OpenAI Multiplayer Game Challenge. Target submission: October 29, 2026. **This branch is a playable local candidate, not a public deployment or a submitted entry.**
+Built for the Handshake x OpenAI Multiplayer Game Challenge. Target submission: October 29, 2026. **[Public testing preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev)** is available at application commit `470b9b8`. This is an isolated preview, not the final release or a submitted entry.
 
 ## Play locally
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`. Create a room and share its eight-character code with independent browser sessions. For separate physical devices, use the eventual authorized HTTPS deployment; loopback addresses are local to one machine.
+Open `http://127.0.0.1:5173`. Create a room and share its eight-character code with independent browser sessions. For separate physical devices, use the public testing HTTPS preview; loopback addresses are local to one machine.
 
 Each person selects **I am ready**, then the host begins. With two players, the occupied years are 1986 and 2066. With three, 2026 supplies an additional perspective. Describe clues aloud or use the room-only **Relay**. Hints have three deliberate tiers; the last reveals the current step. The default eight-minute window can be paused or disabled. If it expires, continue without a timer while retaining progress. Everyone must stand at the door to finish.
 

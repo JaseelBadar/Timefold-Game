@@ -1,6 +1,6 @@
 # Current handoff
 
-Updated 26 October 2026 (India). Branch: `work/leave-the-light-on`. Baseline main: `34977a14e55f443dc3a7269e33d03a1d5ccd59af`.
+Updated 27 October 2026 (India). Branch: `work/leave-the-light-on`. Baseline main: `34977a14e55f443dc3a7269e33d03a1d5ccd59af`.
 
 Implementation saved as `81c053e95e6aa1e77dce3d4d95fa0234a190e488` in [draft PR #1](https://github.com/JaseelBadar/Timefold-Game/pull/1). [GitHub-hosted CI passed](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40261542903) with clean dependencies and ordinary Playwright-managed Chromium. Main was not changed. This documentation follow-up records that evidence.
 
@@ -12,9 +12,22 @@ The existing Worker, Durable Object, token hashing, WebSocket authentication, or
 
 ## Release state
 
-NOT publicly deployed. NOT submitted. No physical-device test or human playtest has been performed. Automated Chromium contexts are not physical devices. No claim of contest readiness until the public and human gates pass.
+**Public testing preview is deployed.** It is not a production release or a contest submission. PR #1 remains unmerged; no automatic deployment was enabled.
 
-Local verification passes both TypeScript checks, 33 unit tests, 13 real-transport browser tests, the production build and the Wrangler deployment dry run. See TEST_REPORT.md for environment constraints. Cloudflare identity/account listing succeeds, but Workers-script and subdomain reads repeatedly return an authentication handoff without resource results. Resource authorization, plan eligibility and the deployment URL remain unverified.
+- Public test URL: https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev
+- Immutable deployment URL: https://bf5b49d9-timefold-game.jaseel-timefold.workers.dev
+- Deployed application commit: `470b9b8a9771aac5d652a1a91488c605480876bc`.
+- Worker: `timefold-game`; Preview: `leave-the-light-on-test`.
+- Preview ID: `455ac0f1f38b4adf87416c7ad7e06e83`.
+- Deployment ID: `bf5b49d9-41a6-4f5f-8dd4-db12fe7b0532`.
+- Isolated SQLite Room namespace: `0a3951b1c47f48a3827d7676aff9812e`; migration `v1`.
+- Deployed 26 October 2026, 08:47 IST. Documentation commits after `470b9b8` do not change the deployed application.
+
+All 13 public scenarios passed across resumed runs: complete two/three-player escapes and replay, private clues, mobile completion, refresh/offline recovery, and raw protocol validation. Public desktop/phone renders were inspected. TEST_REPORT.md records the interrupted attempts, completed runs and remaining limitations. No physical-device or human playtest has been performed. Browser contexts do not establish real-phone behavior or whether fresh players enjoy and understand the game.
+
+Official Wrangler device OAuth succeeded with `account:read`, `user:read`, and `workers_scripts:write` (Wrangler also includes its refresh scope). The earlier connector authorization loop is bypassed through this official login. The account had no Workers or workers.dev subdomain; `jaseel-timefold.workers.dev` was registered. No subscription purchase or upgrade was requested. Billing subscription reads return 403 with this narrowly scoped token, so independent billing-plan confirmation remains unavailable.
+
+Deployment used an external configuration overlay of the approved commit: unchanged main/assets/compatibility/migrations, plus `previews.durable_objects.bindings` containing `ROOMS` and `Room`. The main and assets paths were made absolute because the overlay was outside the source tree. Command: `npx wrangler preview --config <overlay> --name leave-the-light-on-test --ignore-base-config --tag 470b9b8`. No production deploy command was run. See the [official preview configuration](https://developers.cloudflare.com/workers/previews/configuration/) before changing the overlay; bindings must be present under `previews`.
 
 ## Deliberate scope differences from design v1
 
@@ -29,10 +42,12 @@ Local verification passes both TypeScript checks, 33 unit tests, 13 real-transpo
 
 ## Next exact actions
 
-1. Review branch and TEST_REPORT. Merge only after its checks pass and the owner accepts the playable direction.
-2. With owner authorization, deploy the existing `timefold-game` Worker through the connected Cloudflare account. No domain purchase or new backend is needed. Run `npm run check` and `npx wrangler deploy --dry-run` before publication. Account authorization/Workers subdomain must be confirmed.
-3. Verify the actual HTTPS URL: independent desktop/phone on separate networks, full two- and three-player completion, refresh, sleep, reconnect, duplicate tabs, replay and private clues. Also verify Cloudflare hibernation/wake and deployment rollover.
-4. Run the fresh-user gate in DECISION.md. Fix confusion and long inactive roles before decorative work.
-5. Freeze code, prepare a cover from the real build, accurate title/description and the verified URL. Submit October 29, then recheck public playability.
+Visual follow-up: the floating Relay button can overlap the lower portion of the wall grid at some phone scroll positions. Scrolling and the written cell list preserve access, and mobile completion passed, but the control should be repositioned before final release. This was visible in the public phone screenshot and is not a production-only regression.
+
+1. Open the preview on independent physical phones/computers, including separate networks. Complete two- and three-player games, refresh, sleep/reconnect, duplicate tabs, and replay. Test mobile Safari and Firefox and keyboard/screen-reader interaction.
+2. Run two fresh pairs and two fresh trios using DECISION.md. Record first meaningful action, idle stretches, help requested, completion time, each person's contribution, and voluntary replay interest. Fix confusion before decorative work.
+3. Verify cloud hibernation/wake, deployment rollover, and longer disconnects. Confirm actual account plan/usage in the dashboard; no billing-read scope was requested.
+4. Review PR #1 and its evidence. Production release and merge are separate from this authorized test deployment. Prepare the final cover, accurate description and verified release URL after the quality gates pass.
+5. Target submission October 29, then recheck public playability.
 
 Do not start a second game. Do not present local development links as public links. Source was reconstructed through authenticated GitHub reads because shell Git had no credentials. The remote implementation parents the real baseline commit; every expected blob and mode was verified. If working from a reconstructed checkout, use the actual remote branch head as the parent of future commits. Keep main intact and do not force-push.
