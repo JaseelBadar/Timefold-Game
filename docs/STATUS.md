@@ -2,6 +2,8 @@
 
 Updated 26 October 2026 (India). Branch: `work/leave-the-light-on`. Baseline main: `34977a14e55f443dc3a7269e33d03a1d5ccd59af`.
 
+Implementation saved as `81c053e95e6aa1e77dce3d4d95fa0234a190e488` in [draft PR #1](https://github.com/JaseelBadar/Timefold-Game/pull/1). [GitHub-hosted CI passed](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40261542903) with clean dependencies and ordinary Playwright-managed Chromium. Main was not changed. This documentation follow-up records that evidence.
+
 ## Implemented
 
 Complete two/three-person escape: readiness, role assignment, Power, Wall, Door sequence, shared exit, three configurations, role-swapping unanimous replay. Server projects private clues per seat. Original room art visibly reflects persisted controls; later controls do not illuminate the past. Room relay, hints, pause, untimed play, deadline continuation, refresh/reconnection and late-join rejection are functional. Fonts and their licenses are local.
@@ -33,4 +35,4 @@ Local verification passes both TypeScript checks, 33 unit tests, 13 real-transpo
 4. Run the fresh-user gate in DECISION.md. Fix confusion and long inactive roles before decorative work.
 5. Freeze code, prepare a cover from the real build, accurate title/description and the verified URL. Submit October 29, then recheck public playability.
 
-Do not start a second game. Do not present local development links as public links. The local source snapshot was materialized through authenticated GitHub file reads because shell Git had no credentials; remote commits must parent the actual remote head, never the local snapshot commit. Keep main intact and do not force-push.
+Do not start a second game. Do not present local development links as public links. Source was reconstructed through authenticated GitHub reads because shell Git had no credentials. The remote implementation parents the real baseline commit; every expected blob and mode was verified. If working from a reconstructed checkout, use the actual remote branch head as the parent of future commits. Keep main intact and do not force-push.

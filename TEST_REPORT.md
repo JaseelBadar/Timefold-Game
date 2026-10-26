@@ -13,7 +13,9 @@ Verified on **26 October 2026** in the ChatGPT Work Linux workspace, branch `wor
 | Desktop and phone renders                   | Reviewed landing, lobby and puzzle screens; phone clue order improved; no overflow in tested layouts |
 | Wrangler deployment dry run                 | PASS; 32.13 KiB Worker / 9.03 KiB gzip, 20 asset files, Room and Assets bindings                     |
 
-The successful full gate ran after the mobile ending heading fix. It includes both TypeScript checks, Vitest, build, and all browser tests. Formatting and whitespace are checked separately before commit. Read branch/PR checks for hosted verification of this implementation; Phase 1 CI does not establish the result for this change.
+The successful full gate ran after the mobile ending heading fix. It includes both TypeScript checks, Vitest, build, and all browser tests. Prettier and Git whitespace checks also passed before commit.
+
+**GitHub-hosted CI passed for implementation commit `81c053e95e6aa1e77dce3d4d95fa0234a190e488`.** The [successful Ubuntu verification run](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40261542903) installed clean dependencies and the normal Playwright-managed Chromium, checked formatting, then ran both TypeScript checks, all 33 unit tests, the production build, and all 13 browser tests. The workspace-only browser/network overrides were not used. [Draft PR #1](https://github.com/JaseelBadar/Timefold-Game/pull/1) contains the reviewable implementation; its tree was checked against all 43 expected file blobs and modes, including preserved baseline files.
 
 ## Environment and reproducibility
 
