@@ -92,3 +92,5 @@ Protocol types and room rules are in `shared/`. Worker plumbing stays in `worker
 - [WebSocket hibernation example](https://developers.cloudflare.com/durable-objects/examples/websocket-hibernation-server/)
 - [Worker static asset routing](https://developers.cloudflare.com/workers/static-assets/binding/)
 - [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/)
+
+Relay access occupies normal layout space in the room toolbar. The native dialog focuses the composer and announces incoming messages; drafting is local and available during pending actions, while sending retains server/connection gating.

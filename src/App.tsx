@@ -417,6 +417,7 @@ export function App() {
   }
   function openRelay() {
     relay.current?.showModal();
+    document.getElementById('relay-text')?.focus();
     setUnreadAt(view?.relay.at(-1)?.id ?? 0);
   }
   useEffect(() => {
@@ -587,16 +588,27 @@ export function App() {
                   {copyStatus}
                 </span>
               </div>
-              <span
-                className={`connection ${game.connection === 'online' ? 'online' : ''}`}
-                role="status"
-              >
-                {game.connection === 'online'
-                  ? 'Link established'
-                  : game.connection === 'ended'
-                    ? 'Connection ended'
-                    : 'Reconnecting… your place is held'}
-              </span>
+              <div className="room-actions">
+                <span
+                  className={`connection ${game.connection === 'online' ? 'online' : ''}`}
+                  role="status"
+                >
+                  {game.connection === 'online'
+                    ? 'Link established'
+                    : game.connection === 'ended'
+                      ? 'Connection ended'
+                      : 'Reconnecting… your place is held'}
+                </span>
+                <button
+                  className="relay-trigger"
+                  onClick={openRelay}
+                  aria-haspopup="dialog"
+                  aria-controls="relay-dialog"
+                >
+                  Open relay{unread > 0 ? ` (${unread} unread)` : ''}
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
             </div>
             {view?.stage === 'lobby' ? (
               <section className="lobby">
@@ -929,11 +941,12 @@ export function App() {
                 Finding your year…
               </div>
             )}
-            <button className="relay-trigger" onClick={openRelay}>
-              Open relay{unread > 0 ? ` (${unread} unread)` : ' · Talk across time'}
-              <span aria-hidden="true">↗</span>
-            </button>
-            <dialog ref={relay} className="relay-dialog" aria-labelledby="relay-title">
+            <dialog
+              id="relay-dialog"
+              ref={relay}
+              className="relay-dialog"
+              aria-labelledby="relay-title"
+            >
               <div className="relay-heading">
                 <div>
                   <p className="eyebrow">WORDS TRAVEL BOTH WAYS</p>
@@ -947,7 +960,13 @@ export function App() {
                   Close
                 </button>
               </div>
-              <div className="relay-log" ref={relayLog}>
+              <div
+                className="relay-log"
+                ref={relayLog}
+                role="log"
+                aria-label="Room messages"
+                aria-live="polite"
+              >
                 {view?.relay.length ? (
                   view.relay.map((m) => (
                     <div className="relay-message" key={m.id}>
@@ -979,7 +998,6 @@ export function App() {
                     value={message}
                     maxLength={240}
                     onChange={(e) => setMessage(e.target.value)}
-                    disabled={locked}
                     autoComplete="off"
                   />
                   <button className="primary" disabled={locked || !message.trim()}>

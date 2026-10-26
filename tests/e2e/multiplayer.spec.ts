@@ -251,6 +251,33 @@ test('rendered desktop and phone screens have no overflow or browser errors', as
       a.getByRole('heading', { name: 'Make a window', exact: true }).first(),
     ).toBeVisible();
     await a.screenshot({ path: testInfo.outputPath('wall-desktop.png'), fullPage: true });
+    for (const width of [320, 390, 844]) {
+      await b.setViewportSize({ width, height: 844 });
+      const launcher = b.getByRole('button', { name: 'Open relay', exact: true });
+      await launcher.click();
+      await expect(b.getByLabel('Message to the other years')).toBeFocused();
+      await b.getByLabel('Message to the other years').press('Escape');
+      await expect(b.getByRole('dialog')).not.toBeVisible();
+      await expect(launcher).toBeFocused();
+      const grid = b.locator('.wall-grid').first();
+      await grid.scrollIntoViewIfNeeded();
+      const launcherBox = (await launcher.boundingBox())!;
+      const gridBox = (await grid.boundingBox())!;
+      expect(launcherBox.y + launcherBox.height).toBeLessThanOrEqual(gridBox.y);
+      for (const cell of await grid.locator(':scope > *').all()) {
+        await cell.scrollIntoViewIfNeeded();
+        expect(
+          await cell.evaluate((element) => {
+            const r = element.getBoundingClientRect();
+            return element.contains(
+              document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2),
+            );
+          }),
+        ).toBe(true);
+      }
+      expect(await b.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+    await b.setViewportSize({ width: 390, height: 844 });
     await b.screenshot({ path: testInfo.outputPath('wall-phone.png'), fullPage: true });
     for (const p of [a, b])
       expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

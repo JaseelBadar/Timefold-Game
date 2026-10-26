@@ -1,5 +1,11 @@
 # Changelog
 
+## UI refinement, 2026-10-27
+
+- Moved Relay into the room toolbar, removing puzzle overlap at every scroll position.
+- Added chat-entry focus, screen-reader message announcements and draft composition during pending actions/reconnection.
+- Wrapped long player names and protected narrow chat layouts. Added cell hit-target and dialog keyboard regressions at 320/390/844 px.
+
 ## Playable escape candidate, 2026-10-26
 
 - Locked TIMEFOLD after comparing deadline-adjusted execution, creativity, value and polish with SIX SECONDS.

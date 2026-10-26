@@ -1,5 +1,11 @@
 # Playable game verification
 
+## UI refinement, 27 October 2026
+
+Moved Relay into the room toolbar so it cannot cover puzzle cells. The dialog focuses the composer, supports Escape/focus return, announces messages through a labelled log, and allows drafting during pending actions or reconnection. Long names wrap and the chat input can shrink on narrow screens. Puzzle rules and server behavior are unchanged.
+
+Verification: both TypeScript checks, 33 unit tests, production build, all 13 browser tests (36.0 s), and deployment dry run passed. The rendered-screen case now checks every wall-cell hit target at 320/390/844 px, launcher/grid separation, dialog focus and Escape return. Desktop Power and phone Wall screenshots were visually inspected. A first regression run caught a disabled-composer focus failure; enabling local drafting resolved it, and the complete gate then passed. Public redeployment verification follows in the handoff.
+
 Public preview verification updated **27 October 2026 (India)**. Local/CI baseline evidence below remains dated 26 October. The deployed application is exactly `470b9b8a9771aac5d652a1a91488c605480876bc`; subsequent documentation does not redeploy it.
 
 Verified on **26 October 2026** in the ChatGPT Work Linux workspace, branch `work/leave-the-light-on`, based on `34977a1`. This report covers the full game. The [Phase 1 report](https://github.com/JaseelBadar/Timefold-Game/blob/34977a14e55f443dc3a7269e33d03a1d5ccd59af/TEST_REPORT.md) remains in history.

@@ -822,20 +822,29 @@ details[open] > summary {
   z-index: 5;
 }
 .relay-trigger {
-  position: sticky;
-  bottom: 16px;
-  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 310px;
-  max-width: 100%;
-  margin: 0 0 24px auto;
-  padding: 14px 20px;
+  gap: 14px;
+  padding: 10px 16px;
   background: #d6e0cb;
   color: #263d35;
   border: 1px solid #617769;
-  box-shadow: 0 6px 24px #0003;
+}
+.relay-trigger:hover {
+  background: #e5ecd9;
+}
+.room-actions {
+  margin-left: auto;
+}
+.player-name,
+.team-presence span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.relay-input input {
+  min-width: 0;
+  flex: 1;
 }
 .relay-dialog {
   background: #1a2d2c;
@@ -1140,9 +1149,12 @@ footer {
     padding: 12px 4px;
   }
   .relay-trigger {
-    bottom: max(12px, env(safe-area-inset-bottom));
+    font-size: 13px;
+  }
+  .room-actions {
     width: 100%;
-    margin-top: 16px;
+    justify-content: space-between;
+    margin-left: 0;
   }
   footer {
     flex-direction: column;
@@ -1302,10 +1314,6 @@ footer {
   }
   .play-grid {
     gap: 12px;
-  }
-  .relay-trigger {
-    width: 210px;
-    font-size: 13px;
   }
   .landing .facts {
     margin-top: 20px;
