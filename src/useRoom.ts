@@ -1,3 +1,4 @@
+import type { GameAction } from '../shared/game-types';
 import { useEffect, useRef, useState } from 'react';
 import {
   CODE_PATTERN,
@@ -10,7 +11,10 @@ import {
 } from '../shared/protocol';
 
 const SESSION_KEY = 'timefold.session.v1';
-const PENDING_KEY = 'timefold.pending.v1';
+const PENDING_KEY = 'timefold.pending.v2';
+type PendingAction =
+  | { type: 'signal'; sequence: number }
+  | { type: 'action'; sequence: number; runId: string; action: GameAction };
 type Connection = 'connecting' | 'online' | 'reconnecting' | 'ended';
 function readSession(): Session | null {
   try {
@@ -26,11 +30,11 @@ function readSession(): Session | null {
     return null;
   }
 }
-function readPending(playerId: string): number | null {
+function readPending(playerId: string): PendingAction | null {
   try {
     const value = JSON.parse(sessionStorage.getItem(PENDING_KEY) ?? 'null');
-    return value?.playerId === playerId && Number.isSafeInteger(value.sequence)
-      ? value.sequence
+    return value?.playerId === playerId && Number.isSafeInteger(value.message?.sequence)
+      ? value.message
       : null;
   } catch {
     return null;
@@ -46,7 +50,7 @@ export function useRoom() {
   const [pending, setPending] = useState(false);
   const [coolingDown, setCoolingDown] = useState(false);
   const socketRef = useRef<WebSocket | null>(null);
-  const pendingRef = useRef<number | null>(null);
+  const pendingRef = useRef<PendingAction | null>(null);
   const ackRef = useRef(0);
 
   useEffect(() => {
@@ -82,12 +86,12 @@ export function useRoom() {
         socket.send(JSON.stringify({ type: 'auth', token: session!.token }));
       };
       heartbeat = setInterval(() => {
-        if (Date.now() - receivedAt > 30_000) {
+        if (Date.now() - receivedAt > 12_000) {
           socket.close(4000, 'Heartbeat missed.');
           return;
         }
         if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'ping' }));
-      }, 10_000);
+      }, 4_000);
       socket.onmessage = (event) => {
         if (cancelled) return;
         receivedAt = Date.now();
@@ -109,9 +113,10 @@ export function useRoom() {
             cooldown = setTimeout(() => setCoolingDown(false), 350);
           }
           ackRef.current = message.acknowledgedSequence;
-          if (pendingRef.current !== null && pendingRef.current <= ackRef.current) clearPending();
+          if (pendingRef.current !== null && pendingRef.current.sequence <= ackRef.current)
+            clearPending();
           else if (firstSnapshot && pendingRef.current !== null)
-            socket.send(JSON.stringify({ type: 'signal', sequence: pendingRef.current }));
+            socket.send(JSON.stringify(pendingRef.current));
           firstSnapshot = false;
         } else if (message.type === 'error') {
           setError(message.message);
@@ -206,7 +211,7 @@ export function useRoom() {
       setBusy(false);
     }
   }
-  function signal() {
+  function transmit(action?: GameAction) {
     if (
       connection !== 'online' ||
       coolingDown ||
@@ -216,18 +221,19 @@ export function useRoom() {
       return;
     setError('');
     const sequence = ackRef.current + 1;
+    const message: PendingAction =
+      action && room?.game
+        ? { type: 'action', sequence, runId: room.game.runId, action }
+        : { type: 'signal', sequence };
     try {
-      sessionStorage.setItem(
-        PENDING_KEY,
-        JSON.stringify({ playerId: session!.playerId, sequence }),
-      );
+      sessionStorage.setItem(PENDING_KEY, JSON.stringify({ playerId: session!.playerId, message }));
     } catch {
       setError('Browser storage is unavailable. Reload before sending another signal.');
       return;
     }
-    pendingRef.current = sequence;
+    pendingRef.current = message;
     setPending(true);
-    socketRef.current.send(JSON.stringify({ type: 'signal', sequence }));
+    socketRef.current.send(JSON.stringify(message));
   }
   function leave() {
     if (socketRef.current?.readyState === WebSocket.OPEN && connection === 'online')
@@ -239,5 +245,17 @@ export function useRoom() {
     setError('');
     setPending(false);
   }
-  return { session, room, connection, error, busy, pending, coolingDown, enter, signal, leave };
+  return {
+    session,
+    room,
+    connection,
+    error,
+    busy,
+    pending,
+    coolingDown,
+    enter,
+    signal: () => transmit(),
+    act: (action: GameAction) => transmit(action),
+    leave,
+  };
 }

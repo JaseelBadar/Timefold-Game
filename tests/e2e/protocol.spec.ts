@@ -155,3 +155,49 @@ test('HTTP validation rejects cross-origin mutations, malformed bodies and unsup
   expect((await request.get(`/api/rooms/${room.code}/socket`)).status()).toBe(426);
   expect((await request.get(`/api/rooms/${room.code}/join`)).status()).toBe(405);
 });
+
+test('real game protocol keeps clues private and serializes simultaneous permitted and forged actions', async ({
+  request,
+}) => {
+  const a = await create(request),
+    b = await join(request, a.code, 'Lin'),
+    c = await join(request, a.code, 'Sam');
+  const clients = await Promise.all([a, b, c].map((x) => connect(a.code, x.token)));
+  try {
+    await expect.poll(() => clients[0].state()?.players.filter((p) => p.connected).length).toBe(3);
+    const runId = clients[0].state()!.game!.runId;
+    for (const client of clients)
+      client.send({ type: 'action', runId, sequence: 1, action: { kind: 'ready', value: true } });
+    await expect.poll(() => clients[0].state()?.game?.ready.length).toBe(3);
+    clients[0].send({ type: 'action', runId, sequence: 2, action: { kind: 'start' } });
+    await expect.poll(() => clients[2].state()?.game?.stage).toBe('power');
+    expect(clients[0].state()?.game?.clues).toEqual({});
+    expect(clients[2].state()?.game?.clues).toEqual({ coil: 'WAVE', intact: 'UPPER' });
+    expect(clients[1].state()?.game?.clues.routing?.WAVE).toBe('C');
+    clients[0].send({ type: 'action', runId, sequence: 3, action: { kind: 'feed', value: 'C' } });
+    clients[2].send({ type: 'action', runId, sequence: 2, action: { kind: 'feed', value: 'A' } });
+    clients[1].send({
+      type: 'action',
+      runId,
+      sequence: 2,
+      action: { kind: 'bridge', value: 'UPPER' },
+    });
+    await expect.poll(() => clients[0].state()?.game?.stage).toBe('wall');
+    expect(clients[0].state()?.game?.feed).toBe('C');
+    await expect
+      .poll(() => clients[2].messages.some((m) => m.type === 'error' && m.message.includes('1986')))
+      .toBe(true);
+    clients[0].send({ type: 'action', runId, sequence: 3, action: { kind: 'feed', value: 'A' } });
+    clients[0].send({ type: 'ping' });
+    await expect.poll(() => clients[0].messages.at(-1)?.type).toBe('pong');
+    expect(clients[0].state()?.game?.feed).toBe('C');
+    for (const client of clients) {
+      const payload = JSON.stringify(client.messages);
+      expect(payload).not.toContain('4792');
+      expect(payload).not.toContain('tokenHash');
+      expect(payload).not.toContain('"config"');
+    }
+  } finally {
+    for (const c of clients) c.socket.close();
+  }
+});

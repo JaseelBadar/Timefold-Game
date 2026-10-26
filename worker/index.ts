@@ -1,3 +1,4 @@
+import { applyGameAction, ensureGame, gameView, reconcileGame } from '../shared/game';
 import { DurableObject } from 'cloudflare:workers';
 import {
   CODE_PATTERN,
@@ -141,7 +142,13 @@ export class Room extends DurableObject<Env> {
     if (this.room) {
       await this.ctx.storage.put('room', this.room);
       // One alarm also expires abandoned rooms, unauthenticated sockets and stale seats.
-      const next = Math.min(this.room.expiresAt, Date.now() + 30_000);
+      const next = Math.min(
+        this.room.expiresAt,
+        Date.now() + (this.room.game?.stage && this.room.game.stage !== 'lobby' ? 5_000 : 30_000),
+        this.room.game?.anchor !== null && this.room.game?.timed
+          ? this.room.game.anchor + this.room.game.remainingMs
+          : Infinity,
+      );
       const scheduled = await this.ctx.storage.getAlarm();
       if (scheduled === null || next < scheduled) await this.ctx.storage.setAlarm(next);
     }
@@ -155,12 +162,17 @@ export class Room extends DurableObject<Env> {
   }
   private broadcast(): void {
     if (!this.room) return;
-    const room = snapshot(this.room, this.connected());
+    const connected = this.connected();
+    const room = snapshot(this.room, connected);
     for (const socket of this.ctx.getWebSockets()) {
       const attachment = socket.deserializeAttachment() as Attachment;
       const member = this.room.members.find((item) => item.id === attachment.playerId);
       if (member)
-        this.send(socket, { type: 'state', room, acknowledgedSequence: member.lastSequence });
+        this.send(socket, {
+          type: 'state',
+          room: { ...room, game: gameView(this.room, member, connected, Date.now()) },
+          acknowledgedSequence: member.lastSequence,
+        });
     }
   }
   async fetch(request: Request): Promise<Response> {
@@ -176,6 +188,7 @@ export class Room extends DurableObject<Env> {
           const room = createRoom(path.split('/')[2], now);
           const player = joinRoom(room, body.name, hash, now);
           this.room = room;
+          ensureGame(room);
           await this.ctx.storage.put('allocated', true);
           await this.persist();
           return json({ code: room.code, playerId: player.id, name: player.name }, 201);
@@ -260,6 +273,7 @@ export class Room extends DurableObject<Env> {
           data.lastSeen = now;
           socket.serializeAttachment(data);
           member.lastSeen = now;
+          reconcileGame(this.room, this.connected(), now);
           this.room.revision++;
           await this.persist();
           this.broadcast();
@@ -270,6 +284,11 @@ export class Room extends DurableObject<Env> {
         data.lastSeen = now;
         member.lastSeen = now;
         socket.serializeAttachment(data);
+        const gameChanged = reconcileGame(this.room, this.connected(), now);
+        if (gameChanged) {
+          await this.persist();
+          this.broadcast();
+        }
         if (message.type === 'ping') {
           await this.persist();
           this.send(socket, { type: 'pong' });
@@ -283,10 +302,27 @@ export class Room extends DurableObject<Env> {
           );
           await this.persist();
           this.broadcast();
+        } else if (message.type === 'action') {
+          const input = message as Record<string, unknown>;
+          applyGameAction(
+            this.room,
+            member,
+            input.sequence,
+            input.runId,
+            input.action,
+            this.connected(),
+            now,
+          );
+          await this.persist();
+          this.broadcast();
         } else if (message.type === 'leave') {
-          this.room.members = this.room.members.filter((item) => item.id !== member.id);
+          if (!this.room.game || ['lobby', 'won'].includes(this.room.game.stage)) {
+            this.room.members = this.room.members.filter((item) => item.id !== member.id);
+            if (this.room.game) this.room.game.ready = [];
+          }
           data.playerId = null;
           socket.serializeAttachment(data);
+          reconcileGame(this.room, this.connected(), now);
           this.room.revision++;
           await this.persist();
           socket.close(1000, 'Left room.');
@@ -314,6 +350,7 @@ export class Room extends DurableObject<Env> {
       const member = this.room?.members.find((item) => item.id === data.playerId);
       if (member && !this.connected().has(member.id)) {
         member.lastSeen = Date.now();
+        reconcileGame(this.room!, this.connected(), Date.now());
         this.room!.revision++;
         await this.persist();
         this.broadcast();
@@ -352,6 +389,7 @@ export class Room extends DurableObject<Env> {
         }
       }
       changed = pruneMembers(this.room, this.connected(), now) || changed;
+      changed = reconcileGame(this.room, this.connected(), now) || changed;
       if (changed) this.room.revision++;
       await this.persist();
       if (changed) this.broadcast();

@@ -1,5 +1,14 @@
 # Changelog
 
+## Playable escape candidate, 2026-10-26
+
+- Locked TIMEFOLD after comparing deadline-adjusted execution, creativity, value and polish with SIX SECONDS.
+- Added the full three-puzzle escape, all A/B/C configurations, private role projections, two-player adaptation and group exit.
+- Added readiness, invitations, room text relay, tiered hints, pause, untimed play, timeout continuation and unanimous replay with role swaps.
+- Preserved the Worker/Durable Object foundation and ordered action acknowledgements; added run IDs, frozen active membership and pause on disconnect.
+- Replaced the signal-demo interface with original architectural SVG, era surfaces, local licensed typography, phone layouts and accessible controls.
+- Added gameplay invariants, full independent-browser completions, role forgery/privacy checks, recovery and rendered layout checks. See TEST_REPORT for evidence and remaining release gates.
+
 ## 0.1.0 — 2026-10-26
 
 ### Added

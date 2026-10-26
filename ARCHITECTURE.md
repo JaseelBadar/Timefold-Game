@@ -1,5 +1,23 @@
 # TIMEFOLD architecture
 
+## Playable game extension, 26 October 2026
+
+The existing transport remains intact. `shared/game.ts` adds a pure authoritative game state machine; `shared/puzzles.ts` holds server-only configurations. `shared/game-types.ts` is the only gameplay module imported by the UI at runtime and contains no answer tables. `RoomData.game` is optional for old stored foundation rooms and is initialized on access. No Durable Object class or binding migration is needed.
+
+`action` messages carry `{sequence, runId, action}`. They share the existing persisted per-seat sequence space. Duplicate sequences are acknowledged without reapplication, gaps fail, and a new sequence for an old run fails. Rejected game actions do not consume a sequence. The client stores the entire pending action before sending; reconnect resends only an unacknowledged action.
+
+Each authenticated socket receives its own `gameView`; never create one shared game snapshot for all roles. Only current and previously unlocked clues permitted for that role are projected. Private solutions are exposed only by an explicit third-tier shared hint. Server-authorized role controls cannot be bypassed by forged messages. Two-player start assigns 1986/2066 and redistributes the maintenance clues, bridge, lens and frame. Membership is frozen during a run; existing tokens may resume, new members may not join.
+
+The server stores remaining time, elapsed active time, and an anchor timestamp. Every incoming action reconciles the clock before validating a move. Alarms are scheduled at the deadline or an earlier sweep. At or after the deadline, puzzle actions stop; a previously accepted win remains won. Disconnection pauses the clock and clears that player’s exit readiness. Reconnection does not auto-resume. Untimed continuation preserves puzzle state and marks extra time. Client countdowns are display-only estimates offset from the latest server timestamp.
+
+Active-run seats are not pruned by the lobby reservation rule. A restart needs all connected votes; absent players have a 90-second return window before exclusion. Replay advances configuration and swaps years but does not start a clock until fresh readiness.
+
+Heartbeat interval is now four seconds, socket liveness fifteen seconds, active-room sweeps at most five seconds. The legacy transport description below contains the baseline values; this extension takes precedence. Remote sleep/packet loss is not guaranteed to be detected immediately. Room lifetime remains an absolute 24 hours.
+
+The original architectural SVG is presentational. All controls are semantic HTML. Local font packages are bundled with the app, including their licenses; CSP still permits only same-origin assets. No game state or clue answers are fabricated in the frontend.
+
+## Foundation retained
+
 ## Boundary and data flow
 
 React renders the interface. A same-origin Worker routes room requests to one Durable Object per code. The Durable Object owns membership, roles, relay count, per-player sequence numbers, and expiration. Clients never submit a trusted player identity, timeline assignment, or new signal total.

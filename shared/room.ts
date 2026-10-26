@@ -1,3 +1,4 @@
+import type { GameData } from './game';
 import {
   RECONNECT_GRACE_MS,
   ROOM_TTL_MS,
@@ -31,6 +32,7 @@ export interface RoomData {
   expiresAt: number;
   members: Member[];
   signal: Signal;
+  game?: GameData;
 }
 export function createRoom(code: string, now: number): RoomData {
   return {
@@ -46,11 +48,13 @@ export function assertActive(room: RoomData | undefined, now: number): asserts r
     throw new RoomError('Room not found or expired. Check the code or create a new room.', 404);
 }
 export function pruneMembers(room: RoomData, connected: ReadonlySet<string>, now: number): boolean {
+  if (room.game && room.game.stage !== 'lobby') return false;
   const remaining = room.members.filter(
     (member) => connected.has(member.id) || now - member.lastSeen < RECONNECT_GRACE_MS,
   );
   if (remaining.length === room.members.length) return false;
   room.members = remaining;
+  if (room.game) room.game.ready = [];
   room.revision++;
   return true;
 }
@@ -58,6 +62,11 @@ export function joinRoom(room: RoomData, name: unknown, tokenHash: string, now: 
   assertActive(room, now);
   const existing = room.members.find((member) => member.tokenHash === tokenHash);
   if (existing) return existing;
+  if (room.game && room.game.stage !== 'lobby')
+    throw new RoomError(
+      'This room has already started. Ask your friends to return to the lobby.',
+      409,
+    );
   const cleanName = normalizeName(name);
   const timeline = TIMELINES.find(
     (year) => !room.members.some((member) => member.timeline === year),
@@ -77,6 +86,7 @@ export function joinRoom(room: RoomData, name: unknown, tokenHash: string, now: 
     lastSignalAt: 0,
   };
   room.members.push(member);
+  if (room.game) room.game.ready = [];
   room.revision++;
   return member;
 }

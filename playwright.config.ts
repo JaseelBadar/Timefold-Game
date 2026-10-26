@@ -9,6 +9,12 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: 'http://127.0.0.1:8788',
+    launchOptions: process.env.TIMEFOLD_CHROMIUM_PATH
+      ? {
+          executablePath: process.env.TIMEFOLD_CHROMIUM_PATH,
+          args: ['--no-zygote', '--disable-dev-shm-usage'],
+        }
+      : undefined,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
