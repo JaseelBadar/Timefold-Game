@@ -42,7 +42,9 @@ Deployment used an external configuration overlay of the approved commit: unchan
 
 ## Next exact actions
 
-Visual follow-up: the floating Relay button can overlap the lower portion of the wall grid at some phone scroll positions. Scrolling and the written cell list preserve access, and mobile completion passed, but the control should be repositioned before final release. This was visible in the public phone screenshot and is not a production-only regression.
+UI refinement is implemented in `94d5d2a810adb7ba3be40390e4061e5b6e4eb572`: Relay occupies the room toolbar, chat drafting remains available during pending actions/reconnection, dialog focus and message announcements are improved, and long names wrap. Both typechecks, 33 unit tests, 13 browser regressions and deployment dry run passed. The browser test verifies every wall cell is unobscured at 320/390/844 px and checks dialog focus/keyboard return. Desktop and phone renders were reviewed.
+
+Redeployment is awaiting official Wrangler device OAuth renewal because this runtime no longer has a usable login. The live preview still serves `470b9b8`; the new UI has not yet been publicly verified. Resume by authenticating Wrangler, deploying `94d5d2a` to the existing Preview, then running the updated public browser cases. Do not claim the old Relay overlap is fixed in the live build until this completes.
 
 1. Open the preview on independent physical phones/computers, including separate networks. Complete two- and three-player games, refresh, sleep/reconnect, duplicate tabs, and replay. Test mobile Safari and Firefox and keyboard/screen-reader interaction.
 2. Run two fresh pairs and two fresh trios using DECISION.md. Record first meaningful action, idle stretches, help requested, completion time, each person's contribution, and voluntary replay interest. Fix confusion before decorative work.
