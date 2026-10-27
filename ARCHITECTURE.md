@@ -1,5 +1,35 @@
 # TIMEFOLD architecture
 
+## Request-budget repair, 27 October 2026
+
+`worker/schedule.ts` selects one minimum real deadline: absolute room expiry, an actually running timed game's expiry, unauthenticated socket admission, authenticated socket liveness, or a disconnected lobby seat's reservation. There is no stage-based sweep. Scheduling replaces obsolete earlier alarms as well as earlier-required deadlines; a pause, win, authentication, leave or disconnect cannot retain a five-second alarm. A legacy alarm repairs itself on its next invocation. The constructor restores the existing alarm without rescheduling it, so it cannot postpone an alarm being delivered after hibernation.
+
+The runtime answers the exact heartbeat wire strings using `setWebSocketAutoResponse`. Clients send every 15 seconds; authenticated sockets have a 45-second silence deadline. The room reads the latest runtime auto-response timestamp together with each socket's persisted attachment, including after hibernation. Heartbeats do not invoke application code or write the room record. Noncanonical old-client ping JSON is still supported without room writes. Automatic pongs authenticate nobody and cannot extend the ten-second authentication deadline.
+
+Healthy sockets still require bounded liveness alarms, so connected rooms have a real resource cost. An alarm only moves to the next socket's current silence deadline, not a fixed sweep interval. When all sockets are gone, an active run pauses once and keeps its frozen seats/progress until absolute expiry. A lobby additionally releases each missing seat at its two-minute reservation deadline. A won room with no sockets has only its expiry alarm. Explicit disconnects record the reservation timestamp once; later close callbacks cannot renew a timed-out seat. A late alarm pauses the clock at the missed silence deadline rather than charging disconnected time through delivery delay. If a runtime restart loses all socket metadata, recovery conservatively uses the last durable member timestamp plus the silence window; this can grant time but cannot consume hours of disconnected progress.
+
+Room records are written for actual membership/presence or accepted action changes. Duplicate actions, socket admission and healthy watchdog checks do not write them. Alarm metadata is read on construction and updated only when the computed deadline changes. Deadline delivery resets the cached alarm, matching the runtime's `getAlarm()` behavior and allowing at-least-once delivery. Expiry deletes gameplay data and leaves the permanent code-allocation marker.
+
+The public Playwright target selects only `public-smoke.spec.ts`: one room, two independent contexts, refresh recovery and explicit cleanup, with zero retries. The complete game/protocol suite and virtual-day alarm tests run locally, including in GitHub CI. See [request accounting](docs/REQUEST_BUDGET.md) for current metering, expected consumption and remaining limits. This section supersedes all historical sweep and heartbeat values below.
+
+## Playable game extension, 26 October 2026
+
+The existing transport remains intact. `shared/game.ts` adds a pure authoritative game state machine; `shared/puzzles.ts` holds server-only configurations. `shared/game-types.ts` is the only gameplay module imported by the UI at runtime and contains no answer tables. `RoomData.game` is optional for old stored foundation rooms and is initialized on access. No Durable Object class or binding migration is needed.
+
+`action` messages carry `{sequence, runId, action}`. They share the existing persisted per-seat sequence space. Duplicate sequences are acknowledged without reapplication, gaps fail, and a new sequence for an old run fails. Rejected game actions do not consume a sequence. The client stores the entire pending action before sending; reconnect resends only an unacknowledged action.
+
+Each authenticated socket receives its own `gameView`; never create one shared game snapshot for all roles. Only current and previously unlocked clues permitted for that role are projected. Private solutions are exposed only by an explicit third-tier shared hint. Server-authorized role controls cannot be bypassed by forged messages. Two-player start assigns 1986/2066 and redistributes the maintenance clues, bridge, lens and frame. Membership is frozen during a run; existing tokens may resume, new members may not join.
+
+The server stores remaining time, elapsed active time, and an anchor timestamp. Every incoming action reconciles the clock before validating a move. Alarms select the earliest actual event deadline. At or after the deadline, puzzle actions stop; a previously accepted win remains won. Disconnection pauses the clock and clears that player’s exit readiness. Reconnection does not auto-resume. Untimed continuation preserves puzzle state and marks extra time. Client countdowns are display-only estimates offset from the latest server timestamp.
+
+Active-run seats are not pruned by the lobby reservation rule. A restart needs all connected votes; absent players have a 90-second return window before exclusion. Replay advances configuration and swaps years but does not start a clock until fresh readiness.
+
+Heartbeat interval is 15 seconds and socket liveness 45 seconds, using runtime auto-response timestamps. Remote sleep/packet loss is not guaranteed to be detected immediately. Room lifetime remains an absolute 24 hours.
+
+The original architectural SVG is presentational. All controls are semantic HTML. Local font packages are bundled with the app, including their licenses; CSP still permits only same-origin assets. No game state or clue answers are fabricated in the frontend.
+
+## Foundation retained
+
 ## Boundary and data flow
 
 React renders the interface. A same-origin Worker routes room requests to one Durable Object per code. The Durable Object owns membership, roles, relay count, per-player sequence numbers, and expiration. Clients never submit a trusted player identity, timeline assignment, or new signal total.
@@ -20,7 +50,7 @@ In development, Vite proxies `/api` to Wrangler. Production and production-previ
 - The server chooses the earliest free timeline and caps membership at three. Duplicate names are rejected case-insensitively. Two connected players are sufficient for the relay.
 - `GET /api/rooms/:code/socket` upgrades an existing room to a hibernatable WebSocket. The first message authenticates with the private token. No room snapshot is sent before authentication.
 - `leave` removes a seat and broadcasts the change. A disconnect reserves the seat for two minutes. Join/authentication and periodic alarms prune expired reservations.
-- A room expires 24 hours after creation. Gameplay data is deleted; the allocation marker remains to prevent code reuse.
+- A room expires 24 hours after creation. Gameplay data is deleted; the allocation marker remains to prevent code reuse. Idle rooms do not poll during this retention period.
 
 ## Session security
 
@@ -42,13 +72,13 @@ Each member has a persisted `lastSequence`. A signal must contain exactly the ne
 
 The client allows one pending signal and records its sequence in session storage before sending. After reconnect, the first authoritative snapshot includes that player's acknowledged sequence. Applied pending actions are cleared; unapplied ones are resent with the same sequence. The UI never increments the signal count optimistically. A short button cooldown prevents normal UI interaction from hitting the server's signal rate limit.
 
-Clients send a heartbeat every ten seconds, detect a missing response after approximately 30–40 seconds, and retry with exponential backoff and jitter. An explicit browser offline event closes the socket immediately. Eight consecutive failed attempts produce an actionable stopped state; reloading retries the saved session. Buttons are disabled while offline, awaiting acknowledgement, or without two connected players. Reconnection grace is two minutes, not indefinite restoration of closed tabs.
+Clients send a heartbeat every 15 seconds, detect a missing response after the 45-second silence window at the next heartbeat tick, and retry with exponential backoff and jitter. An explicit browser offline event closes the socket immediately. Eight consecutive failed attempts produce an actionable stopped state; reloading retries the saved session. Buttons are disabled while offline, awaiting acknowledgement, or without two connected players. Lobby reconnection grace is two minutes; active-run seats are frozen until replay or expiry.
 
 ## Persistence and hibernation
 
 Durable storage holds one small `RoomData` record and an allocation marker. Hibernatable sockets serialize only their public member ID, timestamps and a message counter; no bearer token is attached. On wake, the object loads room data, enumerates accepted sockets, and derives connection state from their attachments. Input/authentication errors are caught inside the concurrency gate so they do not reset the whole room.
 
-Heartbeat timestamps are persisted for reservation recovery. Alarms are scheduled no later than 30 seconds out and never postponed by heartbeat traffic. Browser close sentinel codes such as 1005/1006 are normalized before replying because those values cannot be sent on the wire. Forwarded join bodies are consumed even when a room is missing, avoiding request-stream lifetime errors.
+Socket attachments and runtime auto-response timestamps supply liveness without writing the room on each heartbeat. Disconnect timestamps are persisted for reservation recovery. Alarms select only actual event deadlines and move in either direction when those events change. Browser close sentinel codes such as 1005/1006 are normalized before replying because those values cannot be sent on the wire. Forwarded join bodies are consumed even when a room is missing, avoiding request-stream lifetime errors.
 
 Local Wrangler persists under `.wrangler/`. Browser tests use `.wrangler/e2e`, separate from developer preview data. Production configuration uses a SQLite-backed Durable Object migration. Cloud hibernation, migration execution and actual service restarts still need verification in an authorized Cloudflare account; local tests do not prove those cloud lifecycle behaviors.
 
@@ -74,3 +104,15 @@ Protocol types and room rules are in `shared/`. Worker plumbing stays in `worker
 - [WebSocket hibernation example](https://developers.cloudflare.com/durable-objects/examples/websocket-hibernation-server/)
 - [Worker static asset routing](https://developers.cloudflare.com/workers/static-assets/binding/)
 - [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/)
+
+## Audit fixes and cooperation feedback, 27 October 2026
+
+Accepted puzzle actions persist a small timeline receipt with the actor's public ID, name, year and observed consequence. It contains no answer table, submitted sequence or session credential. Chat, hints, presence and rejected/duplicate actions do not replace it. The UI places this authoritative consequence beside the current station's guidance. The server records successful feed/bridge completion, a correct cover opening, projection alignment and lock release as bounded contribution kinds per player. Only the ending projects these credits. No claim about clue sharing, reasoning or communication is inferred. Optional fields default safely for existing stored rooms; replay clears them. The Durable Object namespace, storage record and migration stay the same.
+
+A sequence attempt has a private server receipt containing its acknowledged sequence number and whether it matched. Incorrect input stays in the browser. The sequence form announces and displays the result beside the input, retains the draft and brings the complete form into view. Transport rejections retain their action context so puzzle and Relay errors can be displayed locally.
+
+Action buttons use guarded aria-disabled states so focus survives waiting, disconnection and cooldown. Removed station controls move focus to the next station heading; surviving controls, including an open Relay, retain focus. The sequence input stays focusable during acknowledgement. A compact sticky communication row reserves layout space and remains reachable while scrolling. The native Relay dialog preserves the puzzle's scroll position, focuses the composer, traps modal navigation and restores launcher focus. Unread counts are announced and reset for each replay.
+
+Playwright's complete integration source runs locally. `TIMEFOLD_BASE_URL` restricts public runs to one bounded smoke. Both use real HTTP/WebSockets and independent browser contexts. Retries are explicitly zero; traces are disabled to avoid saving authenticated payloads. Deterministic local protocol cases force both valid feed/bridge orders and both role/stage rejection paths, including unchanged state and reusable rejected sequence numbers. A separate simultaneous case accepts only the two valid rejection reasons and verifies authoritative state. Tests use noncanonical ping JSON when they need an application-handler processing barrier, since runtime auto-pongs can overtake application handlers.
+
+Creative refinement (27 October): the room SVG adds a finite current-arrival and lamp-pool reveal, derived only from the existing projected GameView. Reduced motion suppresses the animation; no timers, messages or server writes are added. The won screen composes the three era illustrations with open doors, chronological player names (or an explicit missing-year label for pairs), then retains the existing server-recorded contribution recap. No clues from another player's view are requested or exposed.

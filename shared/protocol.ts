@@ -1,3 +1,4 @@
+import type { GameAction, GameView } from './game-types';
 export const TIMELINES = [1986, 2026, 2066] as const;
 export type Timeline = (typeof TIMELINES)[number];
 export const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -6,7 +7,12 @@ export const CODE_PATTERN = /^[A-HJ-NP-Z2-9]{8}$/;
 export const TOKEN_PATTERN = /^[a-f0-9]{64}$/;
 export const ROOM_TTL_MS = 24 * 60 * 60 * 1000;
 export const RECONNECT_GRACE_MS = 120_000;
+export const HEARTBEAT_INTERVAL_MS = 15_000;
 export const HEARTBEAT_TIMEOUT_MS = 45_000;
+export const AUTH_TIMEOUT_MS = 10_000;
+// Exact wire strings let the hibernation runtime answer without invoking the room.
+export const HEARTBEAT_REQUEST = JSON.stringify({ type: 'ping' });
+export const HEARTBEAT_RESPONSE = JSON.stringify({ type: 'pong' });
 
 export interface Player {
   id: string;
@@ -25,6 +31,7 @@ export interface RoomSnapshot {
   expiresAt: number;
   players: Player[];
   signal: Signal;
+  game?: GameView;
 }
 export interface Session {
   code: string;
@@ -36,7 +43,8 @@ export type ClientMessage =
   | { type: 'auth'; token: string }
   | { type: 'ping' }
   | { type: 'signal'; sequence: number }
-  | { type: 'leave' };
+  | { type: 'leave' }
+  | { type: 'action'; sequence: number; runId: string; action: GameAction };
 export type ServerMessage =
   | { type: 'state'; room: RoomSnapshot; acknowledgedSequence: number }
   | { type: 'pong' }

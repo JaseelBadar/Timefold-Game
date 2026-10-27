@@ -1,5 +1,36 @@
 # Changelog
 
+## Durable Object quota repair, 2026-10-27
+
+- Replace five/30-second room sweeps with actual timer, expiry, authentication, socket liveness and lobby reservation deadlines. Empty, abandoned and won rooms stop polling; obsolete legacy alarms repair themselves on next delivery.
+- Use hibernation runtime heartbeat replies every 15 seconds with a 45-second silence deadline. Keep recovery, same-seat reconnect, explicit resume, action deduplication and private clues authoritative. Avoid heartbeat, duplicate-action, upgrade and unchanged-alarm room writes.
+- Add virtual-day request/storage regression tests and real-workerd liveness/authentication/reconnect coverage. Restrict public automation to one two-context smoke; keep the full suite local and in CI.
+- Document metering, normal-game/idle budgets and outage limits in `docs/REQUEST_BUDGET.md`.
+
+## Independent audit fixes, 2026-10-27
+
+- Put server-confirmed sequence mismatch feedback beside its input, retain the draft, announce the result and keep the entire form visible.
+- Keep Relay and unread notices reachable in a compact sticky row; preserve puzzle scroll position and composer/launcher focus. Reset unread tracking on replay.
+- Retain focus during pending actions, cooldown, pause and errors; name the next station when a control is replaced.
+- Correct mobile sentence spacing and the two-player routing instruction. Add named, role-specific information handoffs.
+- Show persisted cause-and-effect receipts for real puzzle actions and ending acknowledgements based on server-recorded contributions.
+- Replace the ordering-sensitive protocol expectation with explicit processing-order/rejection coverage. Add two/three-player keyboard and 320/390px regressions, using the same tests for public verification with zero retries.
+
+## UI refinement, 2026-10-27
+
+- Moved Relay into the room toolbar, removing puzzle overlap at every scroll position.
+- Added chat-entry focus, screen-reader message announcements and draft composition during pending actions/reconnection.
+- Wrapped long player names and protected narrow chat layouts. Added cell hit-target and dialog keyboard regressions at 320/390/844 px.
+
+## Playable escape candidate, 2026-10-26
+
+- Locked TIMEFOLD after comparing deadline-adjusted execution, creativity, value and polish with SIX SECONDS.
+- Added the full three-puzzle escape, all A/B/C configurations, private role projections, two-player adaptation and group exit.
+- Added readiness, invitations, room text relay, tiered hints, pause, untimed play, timeout continuation and unanimous replay with role swaps.
+- Preserved the Worker/Durable Object foundation and ordered action acknowledgements; added run IDs, frozen active membership and pause on disconnect.
+- Replaced the signal-demo interface with original architectural SVG, era surfaces, local licensed typography, phone layouts and accessible controls.
+- Added gameplay invariants, full independent-browser completions, role forgery/privacy checks, recovery and rendered layout checks. See TEST_REPORT for evidence and remaining release gates.
+
 ## 0.1.0 — 2026-10-26
 
 ### Added
@@ -17,3 +48,9 @@
 ### Scope
 
 - Phase 1 multiplayer foundation only. Full puzzles and public Cloudflare deployment are not included.
+
+## Creative refinement, 27 October
+
+- Current travels along the room's wire and settles into lamplight, with reduced-motion support.
+- Shared ending brings all three years and open doors into one composition, retaining named contributions and unanimous replay.
+- Added an offline, reproducible 1800 × 1200 cover, submission copy and quota-aware October 28 verification handoff.
