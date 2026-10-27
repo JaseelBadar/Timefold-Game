@@ -1,5 +1,29 @@
 # Playable game verification
 
+## Release-blocking request-budget repair, 27 October 2026
+
+The five-second non-lobby alarm loop and 30-second lobby polling are removed. See [request accounting and current Cloudflare sources](docs/REQUEST_BUDGET.md) for all request sources, separate SQLite limits, normal-game estimates and idle bounds. Both architecture and changelog describe the new deadlines and runtime heartbeat behavior. No dependency, Durable Object class/binding, migration, free-plan allowance or product rule was removed.
+
+### Local evidence
+
+- Frontend and Worker TypeScript checks: PASS.
+- Vitest: **63/63 PASS** in three files. Includes 27 new cases/parameterized cases for actual event selection, all active stages, won/empty/abandoned virtual days, exact auth/lobby/game/room expiry, recovered socket auto-response timestamps, no-op storage counts, duplicate alarm/action delivery, missed liveness and delayed pause, expired-seat rejection, disconnect/reconnect/same seat/explicit resume, bounded eight-minute watchdogs and a real win removing its earlier timer alarm. Room unit tests run the actual handlers with a virtual clock and counted platform/storage fixtures. This is separate from real transport coverage.
+- Full local `scripts/check.mjs`: PASS, **23/23 Playwright tests** in one complete **2.0-minute** run, zero failures and zero retries. That complete run included the first 62 unit cases; the final added win/last-close regression then passed with all 63 unit cases. Application code did not change between those checks.
+- Real local Wrangler/workerd and independent browser contexts completed two/three-player games, replay, privacy, forged/replayed/concurrent actions, refresh/offline recovery, mobile and keyboard regressions. New real-socket tests passed: automatic pongs preserve a healthy peer while a silent peer closes at 45 seconds and pauses progress; same-seat reconnection requires explicit resume; automatic pongs cannot extend the ten-second unauthenticated deadline.
+- Formatting: PASS repository-wide. Initial Windows checkout CRLF formatting warnings were normalized locally; these introduce no unrelated semantic changes.
+- Preview packaging dry run: PASS, **36.95 KiB Worker / 10.18 KiB gzip**, existing Room/Assets bindings, 18 asset files read. Final packaging will be checked again before the authorized preview update.
+- Public test discovery with `TIMEFOLD_BASE_URL`: **exactly one test**, `public-smoke.spec.ts`; full local discovery: **23 tests**. No comprehensive public suite was run for this repair.
+
+### Failed development attempts and limits
+
+Two early local runners stalled during server readiness because this Windows host's HTTP proxy intercepted localhost. They were stopped by their verified process IDs; direct localhost health returned 200. The completed gate used `NO_PROXY=127.0.0.1,localhost`. The first completed browser run passed 21 cases and failed two obsolete assumptions that an exact ping/pong was an application-processing barrier. Runtime auto-response may overtake application work. Those tests now deliberately send noncanonical ping JSON through the supported compatibility handler for barriers, retaining their authority/unchanged-state/duplicate assertions. The subsequent entire suite passed. New canonical-heartbeat tests still exercise the runtime fast path.
+
+The current Workers type version installed is `5.20261025.1`; relevant hibernation APIs were checked against its declarations and current official docs. A latest-version npm check could not resolve the registry inside the sandbox, so no claim of a new package installation is made. Public browser testing may remain blocked by the account's already-exhausted allowance until **28 October 2026, 00:00 UTC / 05:30 India time**. Deploying fixed code does not reset usage. Simulated 24-hour tests are not a cloud soak. Account-wide attribution, actual cloud hibernation, active-session deployment rollover, physical devices/separate networks and sustained load remain unverified.
+
+### Commit, CI and preview
+
+Pending publication of this repair. The authorized target remains draft PR #1 on `work/leave-the-light-on`, and only the existing `leave-the-light-on-test` Preview. Preview ID `455ac0f1f38b4adf87416c7ad7e06e83`, Room namespace `0a3951b1c47f48a3827d7676aff9812e` and migration `v1` were confirmed from live Cloudflare metadata before publication; parent Worker's production `deployed_on` is null. Final CI, deployment identity, namespace continuity and any bounded smoke result will be recorded below. No merge, purchase or production deployment is authorized.
+
 ## Independent audit remediation, 27 October 2026
 
 The five reported defects are fixed in this revision: sequence errors are local to the input and announced; Relay remains reachable while scrolling; focus survives waiting/error states and has a named destination after station replacement; mobile sentence spacing and the two-player self-directed instruction are corrected; protocol ordering is tested explicitly with no retries. Named handoffs, persisted puzzle-action consequences and server-recorded ending contributions strengthen cooperation without new mechanics.

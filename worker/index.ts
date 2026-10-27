@@ -2,6 +2,9 @@ import { applyGameAction, ensureGame, gameView, reconcileGame } from '../shared/
 import { DurableObject } from 'cloudflare:workers';
 import {
   CODE_PATTERN,
+  AUTH_TIMEOUT_MS,
+  HEARTBEAT_REQUEST,
+  HEARTBEAT_RESPONSE,
   HEARTBEAT_TIMEOUT_MS,
   TOKEN_PATTERN,
   generateCode,
@@ -18,6 +21,7 @@ import {
   snapshot,
   type RoomData,
 } from '../shared/room';
+import { nextRoomAlarm, type SocketDeadline } from './schedule';
 
 interface Env {
   ROOMS: DurableObjectNamespace<Room>;
@@ -120,44 +124,92 @@ export default {
 
 export class Room extends DurableObject<Env> {
   private room: RoomData | undefined;
+  private scheduledAlarm: number | null = null;
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
+    ctx.setWebSocketAutoResponse(
+      new WebSocketRequestResponsePair(HEARTBEAT_REQUEST, HEARTBEAT_RESPONSE),
+    );
     ctx.blockConcurrencyWhile(async () => {
-      this.room = await ctx.storage.get<RoomData>('room');
+      [this.room, this.scheduledAlarm] = await Promise.all([
+        ctx.storage.get<RoomData>('room'),
+        ctx.storage.getAlarm(),
+      ]);
     });
   }
-  private connected(): Set<string> {
+  private lastSeen(socket: WebSocket, data: Attachment): number {
+    return Math.max(
+      data.lastSeen,
+      this.ctx.getWebSocketAutoResponseTimestamp(socket)?.getTime() ?? 0,
+    );
+  }
+  private sockets(): SocketDeadline[] {
+    return this.ctx.getWebSockets().flatMap((socket) => {
+      const data = socket.deserializeAttachment() as Attachment;
+      return socket.readyState === WebSocket.OPEN
+        ? [{ ...data, lastSeen: this.lastSeen(socket, data) }]
+        : [];
+    });
+  }
+  private connected(now = Date.now()): Set<string> {
     return new Set(
-      this.ctx.getWebSockets().flatMap((socket) => {
-        const data = socket.deserializeAttachment() as Attachment;
-        return socket.readyState === WebSocket.OPEN &&
-          data.playerId &&
-          Date.now() - data.lastSeen < HEARTBEAT_TIMEOUT_MS
-          ? [data.playerId]
-          : [];
+      this.sockets().flatMap((data) => {
+        return data.playerId && now - data.lastSeen < HEARTBEAT_TIMEOUT_MS ? [data.playerId] : [];
       }),
     );
   }
-  private async persist(): Promise<void> {
-    if (this.room) {
-      await this.ctx.storage.put('room', this.room);
-      // One alarm also expires abandoned rooms, unauthenticated sockets and stale seats.
-      const next = Math.min(
-        this.room.expiresAt,
-        Date.now() + (this.room.game?.stage && this.room.game.stage !== 'lobby' ? 5_000 : 30_000),
-        this.room.game?.anchor !== null && this.room.game?.timed
-          ? this.room.game.anchor + this.room.game.remainingMs
-          : Infinity,
-      );
-      const scheduled = await this.ctx.storage.getAlarm();
-      if (scheduled === null || next < scheduled) await this.ctx.storage.setAlarm(next);
+  private async schedule(): Promise<void> {
+    const next = this.room ? nextRoomAlarm(this.room, this.sockets()) : null;
+    // Replace later as well as earlier deadlines: wins, pauses, auth and disconnects
+    // must remove obsolete deadlines, including pre-fix five-second alarms.
+    if (next === this.scheduledAlarm) return;
+    if (next === null) await this.ctx.storage.deleteAlarm();
+    else await this.ctx.storage.setAlarm(next);
+    this.scheduledAlarm = next;
+  }
+  private async persist(changed = true): Promise<void> {
+    if (this.room && changed) await this.ctx.storage.put('room', this.room);
+    await this.schedule();
+  }
+  private maintain(now: number): boolean {
+    if (!this.room) return false;
+    const revision = this.room.revision;
+    const disconnected = new Map<string, number>();
+    for (const socket of this.ctx.getWebSockets()) {
+      const data = socket.deserializeAttachment() as Attachment;
+      if (socket.readyState !== WebSocket.OPEN) continue;
+      const deadline = data.playerId
+        ? this.lastSeen(socket, data) + HEARTBEAT_TIMEOUT_MS
+        : data.openedAt + AUTH_TIMEOUT_MS;
+      if (deadline > now) continue;
+      if (data.playerId) disconnected.set(data.playerId, deadline);
+      data.playerId = null;
+      socket.serializeAttachment(data);
+      socket.close(4000, 'Connection timed out.');
     }
+    const connected = this.connected(now);
+    let pauseAt = now;
+    for (const member of this.room.members) {
+      const lostAt = disconnected.get(member.id);
+      if (lostAt !== undefined && !connected.has(member.id)) {
+        member.lastSeen = lostAt;
+        this.room.revision++;
+      }
+      if (this.room.game?.party.includes(member.id) && !connected.has(member.id)) {
+        // A late alarm must pause at the missed liveness deadline, before charging
+        // disconnected time to the timer. Never move the persisted anchor backwards.
+        pauseAt = Math.min(pauseAt, lostAt ?? member.lastSeen + HEARTBEAT_TIMEOUT_MS);
+      }
+    }
+    reconcileGame(this.room, connected, Math.max(this.room.game?.anchor ?? 0, pauseAt));
+    pruneMembers(this.room, connected, now);
+    return this.room.revision !== revision;
   }
   private send(socket: WebSocket, message: ServerMessage): void {
     try {
       socket.send(JSON.stringify(message));
     } catch {
-      /* Close callback / heartbeat sweep reconciles presence. */
+      /* Close callback / liveness deadline reconciles presence. */
     }
   }
   private broadcast(): void {
@@ -196,11 +248,14 @@ export class Room extends DurableObject<Env> {
         // Consume a forwarded HTTP body before returning even when the room is missing.
         const joinBody = path === '/join' ? await readBody(request) : undefined;
         assertActive(this.room, now);
+        const changed = this.maintain(now);
+        await this.persist(changed);
+        if (changed) this.broadcast();
         if (path === '/join') {
           const hash = await tokenHash(joinBody?.token);
-          pruneMembers(this.room, this.connected(), now);
+          const revision = this.room.revision;
           const player = joinRoom(this.room, joinBody?.name, hash, now);
-          await this.persist();
+          await this.persist(this.room.revision !== revision);
           this.broadcast();
           return json({ code: this.room.code, playerId: player.id, name: player.name });
         }
@@ -217,7 +272,7 @@ export class Room extends DurableObject<Env> {
             windowAt: now,
             messages: 0,
           } satisfies Attachment);
-          await this.persist();
+          await this.schedule();
           return new Response(null, { status: 101, webSocket: client });
         }
         return json({ error: 'Not found.' }, 404);
@@ -231,6 +286,9 @@ export class Room extends DurableObject<Env> {
       try {
         const now = Date.now();
         assertActive(this.room, now);
+        const changed = this.maintain(now);
+        await this.persist(changed);
+        if (changed) this.broadcast();
         if (typeof raw !== 'string' || raw.length > 1024)
           throw new RoomError('Invalid message.', 400);
         const data = socket.deserializeAttachment() as Attachment;
@@ -255,7 +313,6 @@ export class Room extends DurableObject<Env> {
         if (message.type === 'auth') {
           if (data.playerId) throw new RoomError('This connection is already authenticated.');
           const hash = await tokenHash('token' in message ? message.token : undefined);
-          pruneMembers(this.room, this.connected(), now);
           const member = this.room.members.find((item) => item.tokenHash === hash);
           if (!member) throw new RoomError('Your seat expired. Join the room again.', 401);
           for (const other of this.ctx.getWebSockets()) {
@@ -281,18 +338,20 @@ export class Room extends DurableObject<Env> {
         }
         const member = this.room.members.find((item) => item.id === data.playerId);
         if (!member) throw new RoomError('Authenticate your player session first.', 401);
+        // Exact ping frames are answered by the runtime. Keep compatibility with
+        // older clients' noncanonical JSON without persisting heartbeat traffic.
+        if (message.type === 'ping') {
+          data.lastSeen = now;
+          socket.serializeAttachment(data);
+          await this.schedule();
+          this.send(socket, { type: 'pong' });
+          return;
+        }
         data.lastSeen = now;
         member.lastSeen = now;
         socket.serializeAttachment(data);
-        const gameChanged = reconcileGame(this.room, this.connected(), now);
-        if (gameChanged) {
-          await this.persist();
-          this.broadcast();
-        }
-        if (message.type === 'ping') {
-          await this.persist();
-          this.send(socket, { type: 'pong' });
-        } else if (message.type === 'signal') {
+        const revision = this.room.revision;
+        if (message.type === 'signal') {
           applySignal(
             this.room,
             member,
@@ -300,7 +359,7 @@ export class Room extends DurableObject<Env> {
             this.connected(),
             now,
           );
-          await this.persist();
+          await this.persist(this.room.revision !== revision);
           this.broadcast();
         } else if (message.type === 'action') {
           const input = message as Record<string, unknown>;
@@ -313,7 +372,7 @@ export class Room extends DurableObject<Env> {
             this.connected(),
             now,
           );
-          await this.persist();
+          await this.persist(this.room.revision !== revision);
           this.broadcast();
         } else if (message.type === 'leave') {
           if (!this.room.game || ['lobby', 'won'].includes(this.room.game.stage)) {
@@ -322,10 +381,10 @@ export class Room extends DurableObject<Env> {
           }
           data.playerId = null;
           socket.serializeAttachment(data);
+          socket.close(1000, 'Left room.');
           reconcileGame(this.room, this.connected(), now);
           this.room.revision++;
           await this.persist();
-          socket.close(1000, 'Left room.');
           this.broadcast();
         } else {
           throw new RoomError('Unknown action.');
@@ -348,13 +407,15 @@ export class Room extends DurableObject<Env> {
       const replyCode = code === 1000 || (code >= 3000 && code <= 4999) ? code : 1000;
       socket.close(replyCode, 'Connection closed.');
       const member = this.room?.members.find((item) => item.id === data.playerId);
+      data.playerId = null;
+      socket.serializeAttachment(data);
       if (member && !this.connected().has(member.id)) {
         member.lastSeen = Date.now();
         reconcileGame(this.room!, this.connected(), Date.now());
         this.room!.revision++;
         await this.persist();
         this.broadcast();
-      }
+      } else await this.schedule();
     });
   }
   async webSocketError(socket: WebSocket): Promise<void> {
@@ -362,6 +423,9 @@ export class Room extends DurableObject<Env> {
   }
   async alarm(): Promise<void> {
     await this.ctx.blockConcurrencyWhile(async () => {
+      // getAlarm() is null during delivery. The cached deadline must agree, even
+      // after recovery or an at-least-once retry.
+      this.scheduledAlarm = null;
       if (!this.room) return;
       const now = Date.now();
       if (this.room.expiresAt <= now) {
@@ -377,21 +441,8 @@ export class Room extends DurableObject<Env> {
         await this.ctx.storage.delete('room');
         return;
       }
-      let changed = false;
-      for (const socket of this.ctx.getWebSockets()) {
-        const data = socket.deserializeAttachment() as Attachment;
-        if (
-          (!data.playerId && now - data.openedAt > 10_000) ||
-          now - data.lastSeen >= HEARTBEAT_TIMEOUT_MS
-        ) {
-          socket.close(4000, 'Connection timed out.');
-          changed = true;
-        }
-      }
-      changed = pruneMembers(this.room, this.connected(), now) || changed;
-      changed = reconcileGame(this.room, this.connected(), now) || changed;
-      if (changed) this.room.revision++;
-      await this.persist();
+      const changed = this.maintain(now);
+      await this.persist(changed);
       if (changed) this.broadcast();
     });
   }

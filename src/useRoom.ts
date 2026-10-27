@@ -2,6 +2,9 @@ import type { GameAction } from '../shared/game-types';
 import { useEffect, useRef, useState } from 'react';
 import {
   CODE_PATTERN,
+  HEARTBEAT_INTERVAL_MS,
+  HEARTBEAT_REQUEST,
+  HEARTBEAT_TIMEOUT_MS,
   TOKEN_PATTERN,
   generateToken,
   normalizeName,
@@ -87,12 +90,12 @@ export function useRoom() {
         socket.send(JSON.stringify({ type: 'auth', token: session!.token }));
       };
       heartbeat = setInterval(() => {
-        if (Date.now() - receivedAt > 12_000) {
+        if (Date.now() - receivedAt > HEARTBEAT_TIMEOUT_MS) {
           socket.close(4000, 'Heartbeat missed.');
           return;
         }
-        if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'ping' }));
-      }, 4_000);
+        if (socket.readyState === WebSocket.OPEN) socket.send(HEARTBEAT_REQUEST);
+      }, HEARTBEAT_INTERVAL_MS);
       socket.onmessage = (event) => {
         if (cancelled) return;
         receivedAt = Date.now();

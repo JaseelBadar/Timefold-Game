@@ -33,6 +33,8 @@ The gate runs frontend and Worker TypeScript checks, Vitest, production build, a
 
 Optional `TIMEFOLD_CHROMIUM_PATH` selects a locally installed Chromium binary when the default browser download is unavailable. Normal CI uses the Playwright-managed browser. A Work-host network-interface enumeration workaround is documented in the test report; it is not shipped in the application.
 
+`TIMEFOLD_BASE_URL` selects only a bounded public smoke with one room and two contexts. Comprehensive tests and long liveness waits run locally; do not run historical `.tools/public-tests` copies. See [request budgeting](docs/REQUEST_BUDGET.md) for alarm lifecycle, verified metering and idle-room costs. On machines with an HTTP proxy, exclude `127.0.0.1,localhost` via `NO_PROXY` when running local tests.
+
 ## Architecture
 
 React + TypeScript + Vite, served by a same-origin Cloudflare Worker. One SQLite-backed Durable Object owns each room. Secret bearer tokens authenticate seats; only hashes are persisted. Each player receives a role-filtered projection. Puzzle answer tables never enter the client bundle. No runtime AI API, account, microphone permission or third-party service is needed to play.

@@ -3,6 +3,10 @@ const publicOrigin = process.env.TIMEFOLD_BASE_URL;
 
 export default defineConfig({
   testDir: './tests/e2e',
+  // Public runs are deliberately bounded to one two-seat room. Full regression,
+  // long liveness waits and adversarial protocol coverage always use local workerd.
+  testMatch: publicOrigin ? '**/public-smoke.spec.ts' : '**/*.spec.ts',
+  testIgnore: publicOrigin ? [] : ['**/public-smoke.spec.ts'],
   fullyParallel: false,
   workers: 1,
   timeout: publicOrigin ? 180_000 : 45_000,

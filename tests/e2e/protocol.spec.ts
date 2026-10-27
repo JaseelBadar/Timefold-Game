@@ -1,5 +1,10 @@
 import { test, expect, type APIRequestContext } from '@playwright/test';
-import { generateToken, type RoomSnapshot, type ServerMessage } from '../../shared/protocol';
+import {
+  HEARTBEAT_REQUEST,
+  generateToken,
+  type RoomSnapshot,
+  type ServerMessage,
+} from '../../shared/protocol';
 
 const base = process.env.TIMEFOLD_BASE_URL ?? 'http://127.0.0.1:8788';
 async function create(request: APIRequestContext) {
@@ -31,12 +36,73 @@ async function connect(code: string, token?: string) {
     socket,
     messages,
     send: (message: unknown) => socket.send(JSON.stringify(message)),
+    // Auto-pongs may overtake application handlers. Noncanonical JSON deliberately
+    // reaches the compatibility handler when a test needs a processing barrier.
+    barrier: () => socket.send('{ "type": "ping" }'),
     state: () =>
       messages.filter((message) => message.type === 'state').at(-1)?.room as
         RoomSnapshot | undefined,
     closeCode: () => closeCode,
   };
 }
+
+test('runtime heartbeats preserve presence; silence pauses once and reconnect needs resume', async ({
+  request,
+}) => {
+  test.setTimeout(90_000);
+  const a = await create(request);
+  const b = await join(request, a.code, 'Lin');
+  const first = await connect(a.code, a.token);
+  const second = await connect(a.code, b.token);
+  let replacement: Awaited<ReturnType<typeof connect>> | undefined;
+  const heartbeat = setInterval(() => first.socket.send(HEARTBEAT_REQUEST), 15_000);
+  try {
+    await expect.poll(() => first.state()?.players.filter((p) => p.connected).length).toBe(2);
+    const runId = first.state()!.game!.runId;
+    for (const client of [first, second])
+      client.send({ type: 'action', runId, sequence: 1, action: { kind: 'ready', value: true } });
+    await expect.poll(() => first.state()?.game?.ready.length).toBe(2);
+    first.send({ type: 'action', runId, sequence: 2, action: { kind: 'start' } });
+    await expect.poll(() => second.state()?.game?.stage).toBe('power');
+    const revision = first.state()!.revision;
+    await expect
+      .poll(() => first.messages.some((m) => m.type === 'pong'), { timeout: 20_000 })
+      .toBe(true);
+    expect(first.state()!.revision).toBe(revision);
+    await expect.poll(() => second.closeCode(), { timeout: 50_000 }).toBe(4000);
+    await expect.poll(() => first.state()?.game?.paused).toBe(true);
+    expect(first.state()!.players.filter((p) => p.connected)).toHaveLength(1);
+    expect(first.state()!.game!.remainingMs).toBeGreaterThan(420_000);
+    expect(first.state()!.game!.expired).toBe(false);
+    replacement = await connect(a.code, b.token);
+    await expect.poll(() => first.state()?.players.filter((p) => p.connected).length).toBe(2);
+    expect(first.state()!.game!.paused).toBe(true);
+    first.send({ type: 'action', runId, sequence: 3, action: { kind: 'resume' } });
+    await expect.poll(() => replacement?.state()?.game?.running).toBe(true);
+    expect(replacement.state()!.game!.paused).toBe(false);
+  } finally {
+    clearInterval(heartbeat);
+    first.socket.close();
+    second.socket.close();
+    replacement?.socket.close();
+  }
+});
+
+test('automatic pongs cannot extend the unauthenticated ten-second deadline', async ({
+  request,
+}) => {
+  const a = await create(request);
+  const client = await connect(a.code);
+  const heartbeat = setInterval(() => client.socket.send(HEARTBEAT_REQUEST), 2000);
+  try {
+    await expect.poll(() => client.messages.some((m) => m.type === 'pong')).toBe(true);
+    await expect.poll(() => client.closeCode(), { timeout: 15_000 }).toBe(4000);
+    expect(client.messages.some((m) => m.type === 'state')).toBe(false);
+  } finally {
+    clearInterval(heartbeat);
+    client.socket.close();
+  }
+});
 
 test('real WebSockets deduplicate replayed actions and serialize concurrent signals', async ({
   request,
@@ -55,7 +121,7 @@ test('real WebSockets deduplicate replayed actions and serialize concurrent sign
     await expect.poll(() => second.state()?.signal.count).toBe(2);
     await expect.poll(() => first.state()?.signal.count).toBe(2);
     first.send({ type: 'signal', sequence: 1 });
-    first.send({ type: 'ping' });
+    first.barrier();
     await expect.poll(() => first.messages.at(-1)?.type).toBe('pong');
     expect(first.state()?.signal.count).toBe(2);
     expect(JSON.stringify(second.messages)).not.toContain(a.token);
@@ -197,7 +263,7 @@ test('real game protocol keeps clues private and serializes simultaneous permitt
       .toBe(true);
     // Across independent sockets either rejection is valid. A ping on that same
     // socket is a processing barrier; rejection must not consume sequence 2.
-    clients[2].send({ type: 'ping' });
+    clients[2].barrier();
     await expect.poll(() => clients[2].messages.at(-1)?.type).toBe('pong');
     expect(clients[2].messages.filter((m) => m.type === 'state').at(-1)?.acknowledgedSequence).toBe(
       1,
@@ -216,7 +282,7 @@ test('real game protocol keeps clues private and serializes simultaneous permitt
       )
       .toBe(2);
     clients[0].send({ type: 'action', runId, sequence: 3, action: { kind: 'feed', value: 'A' } });
-    clients[0].send({ type: 'ping' });
+    clients[0].barrier();
     await expect.poll(() => clients[0].messages.at(-1)?.type).toBe('pong');
     expect(clients[0].state()?.game?.feed).toBe('C');
     for (const client of clients) {
@@ -267,7 +333,7 @@ for (const order of ['feed-first', 'bridge-first'] as const)
                 ? 'Only 1986 can use this control.'
                 : 'This station is not available now.',
             );
-          clients[2].send({ type: 'ping' });
+          clients[2].barrier();
           await expect.poll(() => clients[2].messages.at(-1)?.type).toBe('pong');
           expect(clients[2].state()).toEqual(before);
           expect(

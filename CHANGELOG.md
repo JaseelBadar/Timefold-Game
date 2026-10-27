@@ -1,5 +1,12 @@
 # Changelog
 
+## Durable Object quota repair, 2026-10-27
+
+- Replace five/30-second room sweeps with actual timer, expiry, authentication, socket liveness and lobby reservation deadlines. Empty, abandoned and won rooms stop polling; obsolete legacy alarms repair themselves on next delivery.
+- Use hibernation runtime heartbeat replies every 15 seconds with a 45-second silence deadline. Keep recovery, same-seat reconnect, explicit resume, action deduplication and private clues authoritative. Avoid heartbeat, duplicate-action, upgrade and unchanged-alarm room writes.
+- Add virtual-day request/storage regression tests and real-workerd liveness/authentication/reconnect coverage. Restrict public automation to one two-context smoke; keep the full suite local and in CI.
+- Document metering, normal-game/idle budgets and outage limits in `docs/REQUEST_BUDGET.md`.
+
 ## Independent audit fixes, 2026-10-27
 
 - Put server-confirmed sequence mismatch feedback beside its input, retain the draft, announce the result and keep the entire form visible.

@@ -2,6 +2,8 @@
 
 Updated 27 October 2026 (India). Branch: `work/leave-the-light-on`. Baseline main: `34977a14e55f443dc3a7269e33d03a1d5ccd59af`.
 
+**Request-budget incident repair:** event-driven room alarms and runtime heartbeat replies are implemented. Both typechecks, build and all 23 real local browser/protocol cases passed; 63 unit cases pass, including virtual-day resource bounds and recovery. The public target now permits only one bounded smoke. Publication, hosted CI and the same isolated preview update are in progress; current service remains subject to the reported reset at 28 October 00:00 UTC / 05:30 India. See the newest TEST_REPORT section and `REQUEST_BUDGET.md`. Historical application/deployment/CI details below describe earlier revisions.
+
 Audit fixes are saved as `a4ca7b4a6a661985c2fb4d43ca2e5b0c468694a5` in [draft PR #1](https://github.com/JaseelBadar/Timefold-Game/pull/1), and that application commit is deployed to the same isolated preview. Main is unchanged. [Hosted CI](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40451804058) is still running at this update; local and public full gates passed as recorded below.
 
 ## Independent audit fixes
