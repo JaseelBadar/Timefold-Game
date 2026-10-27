@@ -21,13 +21,27 @@ The five reported defects are fixed in this revision: sequence errors are local 
 
 The first sandboxed browser run could not start Wrangler's loopback inspector (EACCES); the authorized local execution passed. The first expanded gate found keyboard test setup pressing Enter during the existing cooldown; tests now await enabled state. Further checks exposed sticky-button focus scrolling caused by a page-wide scroll offset and inline results falling just below the viewport. The offset now applies to puzzle controls and the complete sequence form scrolls into view with breathing room. Relay records/restores scroll, and tests preserve focus on surviving controls. A draft unit assertion also matched the digits in 480000 rather than a stored input string; it now checks the quoted input. The final clean gate above follows these corrections; earlier failed runs are not counted as passes.
 
-Public redeployment and verification for this revision are pending below. Previous deployment evidence is retained as history.
+### Public deployment and verification
+
+- Application commit: `a4ca7b4a6a661985c2fb4d43ca2e5b0c468694a5`, published to the existing PR #1 branch. The GitHub tree matched the staged local tree exactly; the resulting commit was hash-verified before importing it locally. No force-push or history replacement occurred.
+- Same public URL: https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/
+- Immutable deployment: https://e20deaff-timefold-game.jaseel-timefold.workers.dev/
+- Deployment ID: `e20deaff-e070-4d8f-932d-4b2169a163c3`, number 3, tag `a4ca7b4`; deployed **27 October 2026, 10:20:47 IST**.
+- Preview ID `455ac0f1f38b4adf87416c7ad7e06e83`, isolated Room namespace `0a3951b1c47f48a3827d7676aff9812e` and migration `v1` were retained. Before/after parent Worker metadata is identical, including `deployed_on: null`.
+- Official Wrangler Preview updated the named preview. The first attempt failed with Cloudflare HTTP 500/code 10013 at the asset-upload session before publication; the second attempt succeeded. This deployment retry is separate from the browser suite, which used **zero test retries**.
+- Trusted HTTPS health and immutable homepage returned 200. Health returned `{"ok":true}` and `X-Robots-Tag: noindex`. All **16 publicly served files matched the tested local build byte for byte**, including fonts, licenses, JS, CSS and favicon.
+- Full public Playwright suite: **21/21 passed in one complete run, 3.4 minutes, zero failures and zero retries**. The exact repository tests ran with TIMEFOLD_BASE_URL against real public HTTPS/WSS; no copied/altered assertions, mocked transport, fabricated state or TLS bypass. Independent browser contexts completed both party sizes and role-swapping replay; all four new 320/390px gameplay checks and all four deterministic ordering/rejection cases passed publicly.
+- Public screenshots visually inspected: desktop Power, phone landing/Wall, 320px two-player mismatch, 390px three-player mismatch and three-player ending. Inline errors are readable beside retained input, the communication row remains reachable and the ending names the actual feed/cover, bridge/lens and sequence contributions.
+- Evidence retained under ignored `.tools/audit-local-results/`, `.tools/audit-public-results/`, `.tools/audit-public-run.log`, `.tools/audit-public-build-verification.json` and `.tools/preview-metadata-audit-{before,after}.json`. Authenticated traces are disabled. No session tokens were committed, exposed in snapshots or placed in URLs.
+- GitHub-hosted CI for this code commit is still in progress at report time: [run 40451804058](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40451804058). Its dependency install passed; Chromium installation was still running at the latest check. This is not claimed as a hosted CI pass.
+
+Previous deployment records below are historical and are superseded by this verification. PR #1 stays a draft and unmerged. No production deployment, automatic deployment, paid integration or competition submission was performed.
 
 **Remaining release gates:** physical phones and separate networks; Safari/Firefox; screen-reader interaction with actual assistive technology; fresh human pairs/trios for comprehension, pacing and enjoyment; cloud hibernation/wake and active-session rollout; long-duration expiry and sustained load. DOM live-region semantics and keyboard automation do not establish screen-reader or human-playtest quality. No competition submission or merge is authorized by this work.
 
-## Local Windows preview redeployment, 27 October 2026
+## Historical Windows preview redeployment, 27 October 2026
 
-The same public Preview now serves PR #1 head **`d2ee0bb36c190e1eb111481e5b13cabdcbdcc81c`**, including mobile Relay fix **`94d5d2a810adb7ba3be40390e4061e5b6e4eb572`**. The remote PR head was checked again after deployment and remained `d2ee0bb`. No application or test source was changed during this deployment task.
+At that earlier redeployment, the same public Preview served PR #1 head **`d2ee0bb36c190e1eb111481e5b13cabdcbdcc81c`**, including mobile Relay fix **`94d5d2a810adb7ba3be40390e4061e5b6e4eb572`**. The remote PR head was checked again after deployment and remained `d2ee0bb`. No application or test source was changed during this deployment task.
 
 - Public URL: https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/
 - Immutable URL: https://06771e0f-timefold-game.jaseel-timefold.workers.dev/
@@ -54,7 +68,7 @@ The same public Preview now serves PR #1 head **`d2ee0bb36c190e1eb111481e5b13cab
 
 The public suite used copies of the checked-out integration tests in ignored `.tools/public-tests/`. Only the HTTPS/WSS target, removal of the local server, larger public-network timeouts and output configuration changed. Independent Chromium contexts completed two- and three-player games and unanimous role-swapping replay. Private clues, text-only relay, wrong inputs, late join, refresh/offline recovery, untimed play, keyboard/reduced motion, capacity, duplicate sequences, forged sessions and HTTP validation ran against the actual public Worker and Durable Object. No mocked transport, insecure TLS override or fabricated room state was used. Public traces were disabled to avoid persisting authenticated request payloads.
 
-### Remaining public test assertion flake
+### Historical public test assertion flake — resolved by the audit revision above
 
 `tests/e2e/protocol.spec.ts` sends valid feed/bridge actions and a forged feed action concurrently over three independent sockets, then requires the forged rejection message to contain `1986`. Across sockets the arrival order is unspecified. If valid actions first advance the room to Wall, the server correctly rejects the forged action with `This station is not available now.` instead of `Only 1986 can use this control.` The original first run timed out on that message assertion; valid state had already reached Wall with feed C. The unchanged test passed on retry.
 
