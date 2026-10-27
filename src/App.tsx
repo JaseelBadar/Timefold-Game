@@ -9,6 +9,7 @@ import {
 } from '../shared/game-types';
 import { useRoom } from './useRoom';
 import { RoomScene } from './RoomScene';
+import { preferredSceneQuality } from './scene-quality';
 
 const eras = { 1986: 'The beginning', 2026: 'The repair', 2066: 'What remains' };
 const stages = {
@@ -479,6 +480,7 @@ export function App() {
   const [code, setCode] = useState(invite);
   const [copyStatus, setCopyStatus] = useState('');
   const [message, setMessage] = useState('');
+  const [sceneQuality, setSceneQuality] = useState(preferredSceneQuality);
   const [hideClock, setHideClock] = useState(() => remembered('timefold.hideClock'));
   const [now, setNow] = useState(Date.now());
   const [offset, setOffset] = useState(0);
@@ -541,7 +543,11 @@ export function App() {
     );
     if (document.activeElement === document.body || !document.activeElement?.isConnected)
       target?.focus({ preventScroll: true });
-    target?.scrollIntoView({ block: 'start' });
+    // Keep the consequence visible; focus still announces the new station.
+    const framing = ['power', 'wall', 'door', 'exit'].includes(view.stage)
+      ? document.querySelector('.play-heading')
+      : target;
+    framing?.scrollIntoView({ block: 'start' });
   }, [view?.runId, view?.stage]);
   const unread = view?.relay.filter((m) => m.id > unreadAt && m.name !== me?.name).length ?? 0;
   const act = (a: GameAction) => game.act(a);
@@ -618,7 +624,7 @@ export function App() {
                   <span>1986 → 2026 → 2066</span>
                   <span>ONE ROOM. THREE LIVES.</span>
                 </div>
-                <RoomScene year={1986} preview />
+                <RoomScene quality={sceneQuality} year={1986} preview />
                 <p>Someone in another year is waiting for your light.</p>
               </div>
             </section>
@@ -917,7 +923,7 @@ export function App() {
                               <b>{era}</b>
                               <span>{player?.name ?? 'The year between you'}</span>
                             </figcaption>
-                            <RoomScene year={era} game={view} />
+                            <RoomScene quality={sceneQuality} year={era} game={view} />
                             <p>
                               {era === 1986
                                 ? 'A small repair.'
@@ -977,7 +983,7 @@ export function App() {
                         <span>OBSERVATION ROOM / {year}</span>
                         <span>{view.feed ? `FEED ${view.feed} CONNECTED` : 'NO CURRENT'}</span>
                       </div>
-                      <RoomScene year={year} game={view} />
+                      <RoomScene quality={sceneQuality} year={year} game={view} />
                       <div className="team-presence">
                         {game.room!.players.map((p) => (
                           <span key={p.id} className={p.connected ? '' : 'absent'}>
@@ -1012,6 +1018,22 @@ export function App() {
                             }}
                           />{' '}
                           Hide my countdown
+                        </label>
+                        <label className="check-label">
+                          <input
+                            type="checkbox"
+                            checked={sceneQuality === 'simple'}
+                            onChange={(e) => {
+                              const quality = e.target.checked ? 'simple' : 'full';
+                              setSceneQuality(quality);
+                              try {
+                                localStorage.setItem('timefold.sceneQuality', quality);
+                              } catch {
+                                /* local preference only */
+                              }
+                            }}
+                          />{' '}
+                          Simpler lighting
                         </label>
                         <p>
                           Time stops when paused. After eight minutes, you can continue without a

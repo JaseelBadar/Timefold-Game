@@ -954,20 +954,6 @@ footer {
   font-size: 9px;
   letter-spacing: 1.7px;
 }
-.wire-light {
-  transition: stroke 0.35s;
-}
-.beam {
-  animation: reveal 0.35s ease-out;
-}
-@keyframes reveal {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 0.28;
-  }
-}
 @media (min-width: 1600px) {
   .landing {
     padding-top: 90px;
@@ -1446,37 +1432,6 @@ footer {
   }
 }
 
-/* A single current arrives, then settles. No looping effects or gameplay delay. */
-.current-arrival {
-  stroke-dasharray: 1;
-  animation: current-arrives 1.6s ease-out both;
-  pointer-events: none;
-}
-.lamp-pool {
-  animation: lamp-arrives 1.8s ease-out both;
-}
-@keyframes current-arrives {
-  0% {
-    stroke-dashoffset: 1;
-    opacity: 1;
-  }
-  65% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-}
-@keyframes lamp-arrives {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 0.24;
-  }
-}
 .ending-connection {
   color: #d9c48a;
   font-size: 18px;
@@ -1539,8 +1494,182 @@ footer {
     max-width: 65%;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .current-arrival {
+
+/* Engraved framing, mineral surfaces, one warm light. */
+.theatre-scene {
+  border: 0;
+  background: #101a1d;
+  isolation: isolate;
+  contain: paint;
+}
+.play-grid {
+  grid-template-columns: minmax(0, 1.5fr) minmax(350px, 1fr);
+  gap: 32px;
+}
+.room-panel {
+  top: 76px;
+}
+.room-panel > .art-caption {
+  color: #bec7b7;
+  padding: 10px 0;
+  margin: 0;
+  border-top: 1px solid #626f60;
+  font-size: 10px;
+}
+.station {
+  border-top: 3px solid var(--era-accent);
+  box-shadow: inset 0 0 0 1px #ffffff22;
+}
+.station-top {
+  border-bottom: 1px solid #899587;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+.station h2 {
+  letter-spacing: -0.035em;
+}
+.choices button,
+.wall-grid > button {
+  box-shadow: inset 0 -3px 0 #1b302015;
+}
+.choices button[aria-pressed='true'],
+.wall-grid .selected {
+  box-shadow: inset 0 2px 4px #0004;
+}
+.timeline-effect {
+  background: #fff8da55;
+  padding: 12px 14px;
+}
+.landing-art .theatre-scene {
+  transform: none;
+}
+.ending-triptych {
+  gap: 12px;
+}
+.ending-triptych figure {
+  border-top-color: #c6a769;
+}
+.conduit-echo {
+  opacity: 0;
+}
+.scene-light-arrival .conduit-echo {
+  animation: conduit-remembers 700ms ease-out;
+}
+.scene-light-arrival .lamp-halo,
+.scene-light-arrival .lamp-spill,
+.scene-light-arrival .lamp-pool,
+.scene-light-arrival .lit-wall-edge {
+  animation: light-takes-shape 1200ms 180ms ease-out backwards;
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+}
+.projection-arrival {
+  animation: light-through-wall 900ms ease-out;
+}
+.door-light {
+  animation: light-through-wall 1200ms ease-out;
+}
+.door-leaf {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+}
+.door-leaf.opens {
+  transform: skewY(20deg) scaleX(0.62);
+  animation: door-opens 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes door-opens {
+  from {
+    transform: none;
+  }
+}
+@keyframes conduit-remembers {
+  0% {
     opacity: 0;
   }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes light-takes-shape {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes light-through-wall {
+  from {
+    opacity: 0;
+  }
+}
+/* Optional paint layers only. Clues and final lighting states remain identical. */
+.theatre-scene[data-quality='simple'] .scene-detail {
+  display: none;
+}
+.theatre-scene[data-quality='simple'] * {
+  animation: none !important;
+}
+@media (max-width: 1000px) and (min-width: 761px) {
+  .play-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(310px, 1fr);
+    gap: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .play-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .play-grid .room-panel > .room-scene {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 1000 / 640;
+    object-fit: contain;
+  }
+  .room-panel > .art-caption {
+    font-size: 9px;
+    padding: 8px 0 2px;
+  }
+  .station {
+    padding-top: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theatre-scene * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .room-scene {
+    border: 1px solid CanvasText;
+  }
+  .choices button,
+  .wall-grid > button,
+  .station {
+    box-shadow: none;
+  }
+  .choices button[aria-pressed='true'],
+  .wall-grid .selected {
+    outline: 3px solid Highlight;
+  }
+}
+.play-heading {
+  scroll-margin-top: 72px;
+}
+/* The escape is a coda. The countdown and puzzle navigation have finished. */
+.play-heading[data-stage='won'] {
+  padding: 20px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.play-heading[data-stage='won'] h1 {
+  font-size: 26px;
+  margin-bottom: 0;
+}
+.play-heading[data-stage='won'] .time-controls,
+.play-heading[data-stage='won'] ~ .progress,
+.play-heading[data-stage='won'] ~ .game-event {
+  display: none;
 }

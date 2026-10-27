@@ -34,7 +34,7 @@ const fonts =
 const rooms = [1986, 2026, 2066]
   .map(
     (year) =>
-      `<figure><div class="year">${year}</div>${renderToStaticMarkup(React.createElement(RoomScene, { year, preview: true }))}<figcaption>${year === 1986 ? 'REPAIR THE PAST' : year === 2026 ? 'CARRY THE LIGHT' : 'REVEAL THE FUTURE'}</figcaption></figure>`,
+      `<figure><div class="year">${year}</div>${renderToStaticMarkup(React.createElement(RoomScene, { year, preview: true }), { identifierPrefix: `cover-${year}-` })}<figcaption>${year === 1986 ? 'REPAIR THE PAST' : year === 2026 ? 'CARRY THE LIGHT' : 'REVEAL THE FUTURE'}</figcaption></figure>`,
   )
   .join('');
 const html = `<!doctype html><html><meta charset="utf-8"><title>TIMEFOLD cover</title><style>${fonts}
