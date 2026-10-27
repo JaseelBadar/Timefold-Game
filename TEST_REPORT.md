@@ -22,7 +22,15 @@ The current Workers type version installed is `5.20261025.1`; relevant hibernati
 
 ### Commit, CI and preview
 
-Pending publication of this repair. The authorized target remains draft PR #1 on `work/leave-the-light-on`, and only the existing `leave-the-light-on-test` Preview. Preview ID `455ac0f1f38b4adf87416c7ad7e06e83`, Room namespace `0a3951b1c47f48a3827d7676aff9812e` and migration `v1` were confirmed from live Cloudflare metadata before publication; parent Worker's production `deployed_on` is null. Final CI, deployment identity, namespace continuity and any bounded smoke result will be recorded below. No merge, purchase or production deployment is authorized.
+Application fix committed and pushed as **`3d80ec4360ca7a29cbea15795484483fa34a788d`** to draft PR #1. Both hosted runs for that exact commit passed: [pull-request CI](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40455246536) and [push CI](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40455241415). The PR job confirms formatting and the complete local gate on GitHub's Linux runner.
+
+The SAME isolated Preview was successfully updated using official `wrangler preview --name leave-the-light-on-test --ignore-base-config --tag 3d80ec4`, after a final passing dry run. Deployment **`4df51bc5-8177-49d8-ae61-9a2b05754fb4`**, immutable [deployment URL](https://4df51bc5-timefold-game.jaseel-timefold.workers.dev/), named [preview URL](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/). Live before/after metadata confirms unchanged Preview ID `455ac0f1f38b4adf87416c7ad7e06e83`, Room namespace `0a3951b1c47f48a3827d7676aff9812e` and migration `v1`. Parent Worker metadata is identical, including production `deployed_on: null`.
+
+Public homepage, immutable homepage and `/api/health` returned 200 with normal trusted TLS validation; health includes `X-Robots-Tag: noindex`. All **16 publicly served build files match the tested local build byte for byte**. This verifies delivery, not restored Durable Object availability.
+
+The bounded public smoke was attempted **once, zero retries**. It failed before a room was created: the actual UI alert was **“Exceeded allowed volume of requests in Durable Objects free tier.”** The test waited for connection for 30 seconds, then closed both independent contexts. No further public room attempts were made. Multiplayer verification on the new cloud deployment remains **BLOCKED by the existing quota until reset**, not passed. No comprehensive public suite was run. Local comprehensive multiplayer and exact-commit CI are passing.
+
+Ignored evidence: `.tools/preview-metadata-quota-{before,after}.json`, `.tools/quota-preview-verification.json`, `.tools/quota-preview-dry-run/` and `.tools/quota-public-smoke-results/` (including the actual quota alert in `error-context.md`). No bearer credentials are committed or logged. No merge, purchase, quota increase, production deployment or automatic deployment was performed. Documentation follow-up commits contain these results; the preview intentionally serves the verified application commit above.
 
 ## Independent audit remediation, 27 October 2026
 

@@ -2,7 +2,7 @@
 
 **Same room. Eighty years apart.** A cooperative escape for two or three people on separate phones or laptops. Restore a circuit in 1986, open a path through the wall, and decode the light in 2066. Every player holds a piece the others need.
 
-Built for the Handshake x OpenAI Multiplayer Game Challenge. Target submission: October 29, 2026. **[Public testing preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev)** is available at application commit `a4ca7b4`. This is an isolated preview, not the final release or a submitted entry.
+Built for the Handshake x OpenAI Multiplayer Game Challenge. Target submission: October 29, 2026. **[Public testing preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev)** serves application commit `3d80ec4`, including the Durable Object request-budget repair. Cloud multiplayer is currently blocked by the already-exhausted free allowance until the reported reset at **28 October 2026, 00:00 UTC / 05:30 India**. This is an isolated preview, not the final release or a submitted entry.
 
 ## Play locally
 
