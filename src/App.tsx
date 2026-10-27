@@ -177,9 +177,9 @@ function Station({
     </div>
   );
   return (
-    <div className={`station era-${year}`}>
+    <div className={`station era-${year}`} data-stage={stage}>
       <div className="station-top">
-        <span className="eyebrow">YOUR VIEW / {year}</span>
+        <span className="eyebrow">FIELD NOTES / {year}</span>
         <span className="private-label">Describe this to your team</span>
       </div>
       <h2 tabIndex={-1} data-stage-focus>
@@ -552,7 +552,7 @@ export function App() {
   const unread = view?.relay.filter((m) => m.id > unreadAt && m.name !== me?.name).length ?? 0;
   const act = (a: GameAction) => game.act(a);
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${game.session ? 'in-room' : ''}`} data-quality={sceneQuality}>
       <header className="masthead">
         <a href="/" className="brand" aria-label="TIMEFOLD home">
           <svg width="25" height="29" viewBox="0 0 25 29" aria-hidden="true">
@@ -751,9 +751,18 @@ export function App() {
                   {TIMELINES.map((t) => {
                     const p = game.room?.players.find((p) => p.timeline === t);
                     return (
-                      <article className={`era-${t}`} key={t} data-testid={`timeline-${t}`}>
+                      <article
+                        className={`era-${t}`}
+                        key={t}
+                        data-testid={`timeline-${t}`}
+                        data-occupied={!!p}
+                        data-ready={!!p && view.ready.includes(p.id)}
+                      >
                         <span className="eyebrow">{eras[t]}</span>
                         <strong className="year">{t}</strong>
+                        <div className="year-room" aria-hidden="true">
+                          <RoomScene quality="simple" year={t} preview />
+                        </div>
                         <div className="player-name">
                           {p?.name ?? 'An open year'} {p?.id === me?.id && <small>YOU</small>}
                         </div>
@@ -986,9 +995,16 @@ export function App() {
                       <RoomScene quality={sceneQuality} year={year} game={view} />
                       <div className="team-presence">
                         {game.room!.players.map((p) => (
-                          <span key={p.id} className={p.connected ? '' : 'absent'}>
+                          <span
+                            key={p.id}
+                            className={p.connected ? '' : 'absent'}
+                            data-self={p.id === me.id}
+                          >
                             <b>{p.timeline}</b>
-                            {p.name}
+                            <span>
+                              {p.name}
+                              {p.id === me.id ? ' · you' : ''}
+                            </span>
                             <small>
                               {p.connected
                                 ? view.exitReady.includes(p.id)

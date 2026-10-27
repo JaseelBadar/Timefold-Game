@@ -1,0 +1,651 @@
+/* The observation desk: quiet shell, luminous room, tangible evidence. */
+.app-shell {
+  width: min(1520px, 100%);
+  padding-inline: clamp(24px, 4vw, 64px);
+}
+.masthead {
+  min-height: 76px;
+}
+.brand {
+  font-size: 17px;
+  letter-spacing: 3.5px;
+}
+.edition {
+  letter-spacing: 1.8px;
+}
+.landing {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  gap: 24px;
+  padding-block: 50px 42px;
+}
+.landing h1 {
+  font-size: clamp(68px, 7.4vw, 112px);
+}
+.landing .eyebrow {
+  margin-bottom: 24px;
+}
+.landing-art {
+  margin-top: 0;
+}
+.landing-art > p {
+  text-align: left;
+  padding-left: 3%;
+  font-size: 20px;
+}
+.landing-art .art-caption {
+  padding-inline: 3%;
+}
+.entry {
+  padding-top: 32px;
+}
+.primary,
+.secondary,
+.relay-trigger {
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 #fff2,
+    0 3px 0 #050d0e;
+}
+.primary:active,
+.secondary:active,
+.relay-trigger:active {
+  box-shadow:
+    inset 0 1px 0 #0002,
+    0 1px 0 #050d0e;
+}
+.in-room .masthead {
+  min-height: 60px;
+}
+.in-room .edition {
+  font-size: 10px;
+}
+.room-toolbar {
+  padding-block: 4px;
+  border-bottom: 0;
+}
+.room-toolbar strong {
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+.room-toolbar .quiet {
+  font-size: 13px;
+}
+.room-toolbar .eyebrow {
+  font-size: 10px;
+}
+.copy-status:empty {
+  display: none;
+}
+.room-actions {
+  border-top: 1px solid #53696370;
+}
+.relay-trigger {
+  background: #d9c799;
+  color: #182d2d;
+  border-color: #d9c799;
+  font-weight: 500;
+}
+.relay-trigger:hover {
+  background: #f0ddb0;
+}
+.play-heading {
+  padding: 22px 0 14px;
+}
+.play-heading h1 {
+  font-size: 36px;
+  margin: 0;
+}
+.play-heading .eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  margin-bottom: 6px;
+}
+.time-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.timer {
+  font-size: 32px;
+}
+.time-controls .quiet {
+  font-size: 13px;
+}
+.progress {
+  border-top: 0;
+}
+.progress span {
+  padding: 10px 4px;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.progress b {
+  font-size: 12px;
+}
+.game-event {
+  padding: 12px 0 16px;
+  min-height: 52px;
+  font-size: 15px;
+}
+.play-grid {
+  grid-template-columns: minmax(0, 1.75fr) minmax(330px, 0.9fr);
+  gap: 28px;
+}
+.room-panel > .art-caption {
+  border: 0;
+  padding: 8px 3% 9px;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+.team-presence {
+  justify-content: stretch;
+  padding: 16px 3%;
+  gap: 18px;
+}
+.team-presence > span {
+  flex: 1;
+  border-top: 2px solid #586d67;
+  padding-top: 12px;
+  font-size: 14px;
+}
+.team-presence > span[data-self='true'] {
+  border-color: #dfc283;
+}
+.team-presence b {
+  font-size: 30px;
+}
+.team-presence small {
+  font-size: 12px;
+}
+.settings {
+  padding-inline: 3%;
+}
+.station {
+  background: none;
+  color: #f0e7d6;
+  border: 0;
+  border-left: 1px solid #536963;
+  box-shadow: none;
+  padding: 0 0 0 28px;
+}
+.station-top {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 6px 0 12px;
+  margin-bottom: 18px;
+  border-color: #536963;
+}
+.station-top .eyebrow {
+  color: #dfc283;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+}
+.private-label {
+  color: #b6c4bf;
+  opacity: 1;
+}
+.station h2 {
+  font-size: 32px;
+  margin-bottom: 14px;
+}
+.station .handoff {
+  color: #bdcbc6;
+  font-size: 15px;
+  border: 0;
+  padding: 0;
+  margin-bottom: 18px;
+}
+.station .instruction {
+  font-size: 16px;
+  border-color: #536963;
+  padding-bottom: 16px;
+}
+.station h3 {
+  font-size: 17px;
+  margin-top: 24px;
+}
+.station .discovery,
+.station .map-clue,
+.station .routing,
+.station .projection {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 18px;
+  border: 0;
+  border-top: 3px solid var(--era-accent);
+  box-shadow: 3px 3px 0 #080e1066;
+}
+.station .discovery {
+  margin: 20px 0;
+}
+.station .discovery > span {
+  font-size: 11px;
+}
+.station .discovery small {
+  font-size: 13px;
+}
+.station .discovery .routing {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.station .map-clue h3 {
+  margin: 0 0 16px;
+}
+.station .map-clue + .map-clue {
+  margin-top: 18px;
+}
+.station .map-clue .map-list {
+  margin-bottom: 0;
+}
+.station .routing > div:last-child {
+  border-bottom: 0;
+}
+.station .choices button {
+  color: #e9ddc5;
+  background: #253b3d;
+  border: 1px solid #718780;
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 #ffffff25,
+    0 3px 0 #071113;
+}
+.station .choices button[aria-pressed='true'] {
+  background: #e1cea0;
+  color: #192e30;
+  border-color: #e1cea0;
+  box-shadow: inset 0 2px 3px #0003;
+}
+.station .choices button:not(:disabled):not([aria-disabled='true']):hover {
+  outline-color: #dfc283;
+}
+.feed-choices small {
+  font-size: 10px;
+}
+.station .primary {
+  color: #182d2d;
+  background: #dfc283;
+  border-color: #dfc283;
+}
+.station .primary:not(:disabled):not([aria-disabled='true']):hover {
+  background: #f3da9f;
+}
+.station .code-form input {
+  background: #0c171a;
+  color: #f0e7d6;
+  border-color: #91a49c;
+}
+.station .timeline-effect {
+  background: #233b37;
+  border-color: #dfc283;
+  color: #e7ddc6;
+  margin-bottom: 18px;
+}
+.station .notice {
+  color: #f0dfbe;
+  border-color: #c6a96e;
+}
+.notes {
+  margin-top: 24px;
+  border-color: #536963;
+}
+.station .notes p {
+  color: #bdcbc6;
+  font-size: 14px;
+}
+.hint-panel {
+  padding-left: 28px;
+}
+.hint-panel span {
+  font-size: 11px;
+}
+.lobby-intro {
+  padding-top: 36px;
+  gap: 48px;
+}
+.lobby-intro h1 {
+  font-size: clamp(40px, 4.5vw, 64px);
+}
+.players {
+  border: 0;
+  background: none;
+  gap: 24px;
+}
+.players article {
+  position: relative;
+  padding: 18px 0;
+  border-top: 1px solid #83928a;
+  background: none;
+  color: #f0e7d6;
+}
+.players article[data-ready='true'] {
+  border-top-color: #dfc283;
+}
+.players .eyebrow {
+  color: #b6c4bf;
+}
+.year {
+  font-size: 64px;
+  line-height: 1.15;
+  margin-top: 8px;
+}
+.year-room {
+  margin: 8px 0 20px;
+}
+.year-room .room-scene {
+  width: 100%;
+  height: auto;
+}
+.players article[data-occupied='false'] .year-room {
+  opacity: 0.5;
+}
+.players p {
+  color: #b6c4bf;
+  font-size: 14px;
+}
+.players article[data-ready='true'] .player-name::before {
+  content: '✓';
+  color: #dfc283;
+  margin-right: 8px;
+}
+.lobby-controls {
+  border-top: 1px solid #536963;
+  padding-top: 24px;
+}
+.relay-dialog {
+  background: #17292b;
+  border: 1px solid #8e9c8e;
+  border-top: 3px solid #dfc283;
+  padding: 28px;
+}
+.relay-heading .eyebrow {
+  color: #dfc283;
+  font-size: 10px;
+}
+.relay-log {
+  background: #0e1c1f;
+  padding: 18px;
+  border-bottom: 1px solid #536963;
+}
+.relay-message {
+  border-left: 2px solid #b69e68;
+}
+.relay-message span {
+  color: #d6c393;
+  font-size: 12px;
+}
+.ending {
+  padding-top: 36px;
+}
+.ending-triptych figure {
+  border-top: 0;
+}
+.ending-triptych figcaption b {
+  font-size: 46px;
+}
+.ending-contributions {
+  border-top: 0;
+}
+/* Entrance motion settles once. No timers, network traffic or idle animation. */
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell:not([data-quality='simple']) .play-grid > div:not(.room-panel),
+  .app-shell:not([data-quality='simple']) .lobby {
+    animation: desk-arrives 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .app-shell:not([data-quality='simple']) .relay-dialog[open] {
+    animation: relay-opens 180ms ease-out;
+  }
+}
+@keyframes desk-arrives {
+  from {
+    transform: translateY(8px);
+  }
+}
+@keyframes relay-opens {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .play-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+    gap: 20px;
+  }
+  .station {
+    padding-left: 20px;
+  }
+  .hint-panel {
+    padding-left: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .app-shell {
+    padding-inline: 20px;
+  }
+  .masthead,
+  .in-room .masthead {
+    min-height: 60px;
+  }
+  .landing {
+    grid-template-columns: 1fr;
+    padding-block: 30px 24px;
+    gap: 24px;
+  }
+  .landing h1 {
+    font-size: clamp(68px, 14vw, 90px);
+  }
+  .landing-art {
+    margin-inline: -10px;
+  }
+  .landing-art > p {
+    font-size: 18px;
+  }
+  .facts {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    gap: 10px;
+  }
+  .facts span + span {
+    padding-left: 10px;
+  }
+  .room-toolbar > div {
+    gap: 8px;
+  }
+  .room-toolbar .eyebrow {
+    font-size: 9px;
+  }
+  .room-toolbar strong {
+    font-size: 14px;
+  }
+  .room-toolbar .quiet {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .play-heading {
+    padding: 14px 0 8px;
+  }
+  .play-heading .eyebrow {
+    font-size: 10px;
+    margin-bottom: 0;
+  }
+  .time-controls {
+    gap: 4px;
+  }
+  .timer {
+    font-size: 28px;
+  }
+  .progress span {
+    flex-direction: row;
+    gap: 6px;
+    padding-block: 10px;
+    letter-spacing: 0;
+  }
+  .progress b {
+    font-size: 12px;
+  }
+  .game-event {
+    font-size: 15px;
+    padding-block: 12px;
+  }
+  .play-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .room-panel > .art-caption {
+    font-size: 9px;
+    padding: 4px 0;
+    margin-top: 0;
+  }
+  .play-grid .room-panel > .room-scene {
+    width: calc(100% + 24px);
+    max-width: none;
+    margin-inline: -12px;
+  }
+  .station {
+    padding: 18px 0 0;
+    border-left: 0;
+    border-top: 1px solid #536963;
+  }
+  .station-top {
+    margin-bottom: 16px;
+    padding-top: 0;
+    border: 0;
+  }
+  .station h2 {
+    font-size: 34px;
+  }
+  .station .handoff {
+    font-size: 16px;
+  }
+  .station .instruction {
+    font-size: 16px;
+  }
+  .hint-panel {
+    padding-left: 0;
+  }
+  .team-presence {
+    padding: 8px 0 18px;
+    gap: 14px;
+  }
+  .team-presence b {
+    font-size: 28px;
+  }
+  .team-presence > span {
+    font-size: 13px;
+  }
+  .settings {
+    padding-inline: 0;
+  }
+  .lobby-intro {
+    gap: 0;
+    padding-top: 28px;
+  }
+  .players {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .players article {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    column-gap: 18px;
+    padding: 18px 0;
+  }
+  .players .eyebrow {
+    grid-column: 2;
+    font-size: 10px;
+  }
+  .players .year {
+    grid-column: 2;
+    font-size: 38px;
+    margin: 4px 0 8px;
+  }
+  .year-room {
+    grid-column: 1;
+    grid-row: 1 / 5;
+    align-self: center;
+    margin: 0;
+  }
+  .players .player-name {
+    grid-column: 2;
+    font-size: 17px;
+  }
+  .players .player-name small {
+    display: inline;
+    margin-left: 6px;
+    font-size: 9px;
+  }
+  .players p {
+    grid-column: 2;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .lobby-controls {
+    margin-top: 10px;
+  }
+  .relay-dialog {
+    padding: 20px;
+    max-height: calc(100dvh - 24px);
+  }
+  .relay-log {
+    padding: 14px;
+  }
+  .ending-triptych figcaption b {
+    font-size: 38px;
+  }
+  footer {
+    font-size: 9px;
+    line-height: 1.8;
+  }
+}
+@media (max-width: 360px) {
+  .app-shell {
+    padding-inline: 16px;
+  }
+  .brand {
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+  .masthead > .quiet {
+    font-size: 13px;
+  }
+  .room-toolbar strong {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+  }
+  .progress span {
+    gap: 4px;
+    font-size: 9px;
+  }
+  .progress b {
+    font-size: 11px;
+  }
+  .play-heading .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .players article {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 0 14px;
+  }
+  .station .discovery,
+  .station .map-clue,
+  .station .routing,
+  .station .projection {
+    padding: 14px;
+  }
+}
+@media (forced-colors: active) {
+  .station,
+  .players article,
+  .team-presence > span {
+    border-color: CanvasText;
+  }
+  .station .choices button[aria-pressed='true'] {
+    outline: 3px solid Highlight;
+  }
+}
