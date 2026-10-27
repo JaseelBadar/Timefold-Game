@@ -244,3 +244,9 @@ Scripted correctness checks are not human evidence of enjoyment, comprehension, 
 - Replay has three authored configurations and rotated roles. It is finite content, not demonstrated long-term replayability.
 
 See `docs/STATUS.md` for design differences, operational state, and next release actions.
+
+## Cinematic prototype, 28 October 2026
+
+Isolated branch `design/cinematic-room`, based on `229c86a`. After workspace recovery, both typechecks, 67 unit tests and 25 local browser/integration tests passed with zero retries. New checks cover reduced motion, capability fallbacks, preserved private clues, a remote light effect staying in frame, no visual socket traffic, unique SVG definitions and the group ending. All existing escape/replay/recovery and protocol-ordering coverage remains.
+
+[Design review and raw evidence](docs/design/REVIEW.md) records before/after renders, three repeated frame-timing samples per scenario and phase, actual bundle sizes, recommendations and device limitations. All game execution used local workerd. No public tests, deployment, merge or Cloudflare resource mutation occurred. Prior uncommitted artifacts were lost on reset and regenerated; this evidence supersedes preliminary figures from that earlier workspace.
