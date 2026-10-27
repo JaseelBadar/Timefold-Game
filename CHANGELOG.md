@@ -48,3 +48,9 @@
 ### Scope
 
 - Phase 1 multiplayer foundation only. Full puzzles and public Cloudflare deployment are not included.
+
+## Creative refinement, 27 October
+
+- Current travels along the room's wire and settles into lamplight, with reduced-motion support.
+- Shared ending brings all three years and open doors into one composition, retaining named contributions and unanimous replay.
+- Added an offline, reproducible 1800 × 1200 cover, submission copy and quota-aware October 28 verification handoff.

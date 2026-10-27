@@ -1,3 +1,15 @@
+# Creative refinement verification, 27 October 2026
+
+Based on remote PR head a748a73742b4b5c5123abd19f2101c09ef144b7b, including the quota repair. Added finite current/lamplight reveal and a three-era open-door ending. Existing handoffs, feedback, focus recovery, named receipts and contributions were already implemented and preserved. No Worker, protocol, puzzle or infrastructure change.
+
+Local gate passed before workspace reset: both typechecks, 63 unit tests, production build, all 23 real local Worker/browser tests (2.2 minutes), zero retries. Ending assertions cover three lit, open-door illustrations in pair/trio mobile flows. Reviewed actual desktop gameplay and 320px ending screenshots, plus the 1800 × 1200 cover. The reset restored an old snapshot before commit; changes were reconstructed from recorded edits, and the reconstructed final candidate passed a fresh complete run: both typechecks, 63 unit tests, build and 23 browser/integration tests in 2.0 minutes, zero retries. Formatting also passed.
+
+The initial local attempt was stopped after failures revealed that old generated index.html/assets were being served. Moving the stale dist directory aside and running the entire clean gate resolved this. Failed/interrupted attempt is not counted as passing. Workspace-only Chromium and network-interface preload were required, as documented in earlier reports; hosted CI uses the normal browser installation.
+
+No Cloudflare requests, public multiplayer tests, deployment, purchase, merge or submission were performed. Public verification remains blocked by the reported daily quota until October 28 00:00 UTC / 05:30 India. Exact bounded steps: submission/VERIFICATION-HANDOFF.md. Human comprehension, enjoyment, voluntary replay, physical devices and assistive technology remain unverified. These refinements are design judgments, not evidence of a higher competition score.
+
+---
+
 # Playable game verification
 
 ## Release-blocking request-budget repair, 27 October 2026

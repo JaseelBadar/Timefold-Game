@@ -1445,3 +1445,102 @@ footer {
     font-size: 13px;
   }
 }
+
+/* A single current arrives, then settles. No looping effects or gameplay delay. */
+.current-arrival {
+  stroke-dasharray: 1;
+  animation: current-arrives 1.6s ease-out both;
+  pointer-events: none;
+}
+.lamp-pool {
+  animation: lamp-arrives 1.8s ease-out both;
+}
+@keyframes current-arrives {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  65% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes lamp-arrives {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.24;
+  }
+}
+.ending-connection {
+  color: #d9c48a;
+  font-size: 18px;
+  margin: 24px 0 36px;
+}
+.ending-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0 auto 36px;
+}
+.ending-triptych figure {
+  margin: 0;
+  min-width: 0;
+  border-top: 1px solid #cbb77f;
+  padding-top: 18px;
+}
+.ending-triptych figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.ending-triptych figcaption b {
+  font:
+    36px 'Newsreader',
+    Georgia,
+    serif;
+}
+.ending-triptych figcaption span {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.ending .ending-triptych .room-scene {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.ending-triptych figure > p {
+  font:
+    italic 20px/1.4 'Newsreader',
+    Georgia,
+    serif;
+  margin: 18px 0;
+  color: #d9c48a;
+}
+@media (max-width: 600px) {
+  .ending-triptych {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 390px;
+  }
+  .ending-triptych figcaption {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    text-align: right;
+  }
+  .ending-triptych figcaption span {
+    max-width: 65%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .current-arrival {
+    opacity: 0;
+  }
+}

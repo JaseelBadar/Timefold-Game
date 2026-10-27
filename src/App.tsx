@@ -907,13 +907,27 @@ export function App() {
                       <br />
                       <em>You still found a way.</em>
                     </h2>
-                    <div className="ending-years">
-                      {game.room!.players.map((p) => (
-                        <span key={p.id}>
-                          {p.name}
-                          <b>{p.timeline}</b>
-                        </span>
-                      ))}
+                    <p className="ending-connection">One light. Eighty years. Every door open.</p>
+                    <div className="ending-triptych" aria-label="All three years, connected">
+                      {TIMELINES.map((era) => {
+                        const player = game.room!.players.find((p) => p.timeline === era);
+                        return (
+                          <figure key={era}>
+                            <figcaption>
+                              <b>{era}</b>
+                              <span>{player?.name ?? 'The year between you'}</span>
+                            </figcaption>
+                            <RoomScene year={era} game={view} />
+                            <p>
+                              {era === 1986
+                                ? 'A small repair.'
+                                : era === 2026
+                                  ? 'A path through time.'
+                                  : 'A way out, together.'}
+                            </p>
+                          </figure>
+                        );
+                      })}
                     </div>
                     <div className="ending-contributions">
                       {game.room!.players.map((p) => {
@@ -937,7 +951,6 @@ export function App() {
                         );
                       })}
                     </div>
-                    <RoomScene year={year} game={view} />
                     <p className="ending-line">Leave the light on. Someone else may need it.</p>
                     <p className="muted">
                       Active time {clock(view.elapsedMs)}

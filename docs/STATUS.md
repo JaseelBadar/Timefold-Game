@@ -1,3 +1,15 @@
+# Creative candidate handoff, 27 October 2026
+
+The current PR candidate adds finite light-arrival motion and a chronological three-era ending, preserving the existing audit fixes and resource-budget repair. Submission cover and copy are in submission/. Confirm successful final-head CI before publishing this candidate.
+
+**Not deployed.** The existing preview still contains the earlier quota-repair application. No public testing was performed during this task. Tomorrow starts at the reported quota reset, 28 October 00:00 UTC / 05:30 India. Follow submission/VERIFICATION-HANDOFF.md: exact candidate deployment to the same isolated Preview, one bounded smoke, then at most one supervised three-seat escape if usage is healthy. No full public regression run.
+
+Release blockers: public availability/verification after quota reset; fresh-player clarity and enjoyment; real-device/browser validation. Do not merge or submit until the candidate's public check succeeds. Target submission October 29.
+
+Earlier handoff follows as historical evidence, not the deployment status of this creative candidate.
+
+---
+
 # Current handoff
 
 Updated 27 October 2026 (India). Branch: `work/leave-the-light-on`. Baseline main: `34977a14e55f443dc3a7269e33d03a1d5ccd59af`.

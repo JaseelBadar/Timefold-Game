@@ -12,6 +12,7 @@ export function RoomScene({
 }) {
   const lit =
     preview ||
+    game?.stage === 'won' ||
     (!!game &&
       (year === 1986
         ? !!game.feed
@@ -88,6 +89,17 @@ export function RoomScene({
         stroke={lit ? '#f2cc79' : game?.feed ? '#b98741' : '#718276'}
         strokeWidth="4"
       />
+      {lit && !preview && (
+        <path
+          key={`current-${year}-${game?.runId}`}
+          className="current-arrival"
+          d={`M215 382H308V${game?.bridge === 'LOWER' ? 308 : 245}H359`}
+          pathLength="1"
+          fill="none"
+          stroke="#fff2bf"
+          strokeWidth="7"
+        />
+      )}
       <g stroke={ink} strokeWidth="2">
         <rect x="124" y="360" width="133" height="107" rx="2" fill="#6b7c6e" />
         <rect x="133" y="370" width="115" height="72" fill="#b7baa1" />
@@ -141,7 +153,17 @@ export function RoomScene({
           );
         })}
       </g>
-      {lit && <ellipse cx="646" cy="478" rx="90" ry="19" fill="#ead18a" opacity=".24" />}
+      {lit && (
+        <ellipse
+          className="lamp-pool"
+          cx="646"
+          cy="478"
+          rx="90"
+          ry="19"
+          fill="#ead18a"
+          opacity=".24"
+        />
+      )}
       <path d="M645 345V465M616 467H676" stroke={ink} strokeWidth="9" />
       <ellipse cx="645" cy="346" rx="34" ry="13" fill="#b7a274" stroke={ink} strokeWidth="2" />
       <path

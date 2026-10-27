@@ -413,6 +413,9 @@ for (const count of [2, 3])
             await page.keyboard.press('Enter');
           }
           for (const page of pages) {
+            await expect(page.locator('.ending-triptych figure')).toHaveCount(3);
+            await expect(page.locator('.ending-triptych .is-lit')).toHaveCount(3);
+            await expect(page.locator('.ending-triptych svg[aria-label*="open"]')).toHaveCount(3);
             await expect(page.locator('.ending-contributions')).toContainText('Ada');
             await expect(page.locator('.ending-contributions')).toContainText('connected the feed');
             await expect(page.locator('.ending-contributions')).toContainText(
