@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ComponentProps } from 'react';
 import { TIMELINES, type Timeline } from '../shared/protocol';
 import {
   cellName,
@@ -21,6 +21,23 @@ const stages = {
 };
 const clock = (ms: number) =>
   `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+// Keep the action's focus target while the server acknowledges it. Native disabled
+// buttons lose focus in browsers; aria-disabled also keeps waiting controls discoverable.
+function ActionButton({ disabled, onClick, ...props }: ComponentProps<'button'>) {
+  return (
+    <button
+      {...props}
+      aria-disabled={disabled || undefined}
+      onClick={(event) => {
+        if (disabled) {
+          event.preventDefault();
+          return;
+        }
+        onClick?.(event);
+      }}
+    />
+  );
+}
 function remembered(key: string) {
   try {
     return localStorage.getItem(key) === 'true';
@@ -60,12 +77,14 @@ function MapClue({
   open,
   onOpen,
   disabled = false,
+  error,
 }: {
   title: string;
   cells: number[];
   open?: number | null;
   onOpen?: (n: number) => void;
   disabled?: boolean;
+  error?: string;
 }) {
   return (
     <section className="map-clue">
@@ -73,7 +92,7 @@ function MapClue({
       <div className="wall-grid">
         {Array.from({ length: 9 }, (_, i) =>
           onOpen ? (
-            <button
+            <ActionButton
               key={i}
               type="button"
               aria-label={`${cellName(i)}, ${cells.includes(i) ? (open === i ? 'open' : 'removable') : 'fixed cover'}`}
@@ -86,7 +105,7 @@ function MapClue({
                 {Math.floor(i / 3) + 1}.{(i % 3) + 1}
               </span>
               <b>{open === i ? 'OPEN' : cells.includes(i) ? 'LATCH' : 'FIXED'}</b>
-            </button>
+            </ActionButton>
           ) : (
             <div key={i} className={cells.includes(i) ? 'marked' : ''}>
               <span>
@@ -97,6 +116,11 @@ function MapClue({
           ),
         )}
       </div>
+      {error && (
+        <p className="error control-feedback" role="alert">
+          {error}
+        </p>
+      )}
       <p className="map-key">Rows: top to bottom. Columns: left to right.</p>
       <p className="map-list">{cells.map(cellName).join(' / ')}</p>
     </section>
@@ -108,17 +132,36 @@ function Station({
   people,
   act,
   disabled,
+  actionError,
+  checking,
+  names,
 }: {
   view: GameView;
   year: Timeline;
   people: number;
   act: (a: GameAction) => void;
   disabled: boolean;
+  actionError: string;
+  checking: boolean;
+  names: Partial<Record<Timeline, string>>;
 }) {
   const c = view.clues,
     stage = view.stage;
   const [code, setCode] = useState('');
   const [localError, setLocalError] = useState('');
+  const codeInput = useRef<HTMLInputElement>(null);
+  const sequenceForm = useRef<HTMLFormElement>(null);
+  const mismatch = view.sequenceResult && !view.sequenceResult.matched;
+  const codeError =
+    localError ||
+    actionError ||
+    (mismatch
+      ? 'The sequence did not match. Check the first symbol, the movements, then the original key.'
+      : '');
+  useEffect(() => {
+    if (codeError && !checking) sequenceForm.current?.scrollIntoView({ block: 'nearest' });
+  }, [codeError, checking, view.sequenceResult?.sequence]);
+  const person = (era: Timeline) => `${names[era] ?? 'Your teammate'} in ${era}`;
   const middle = people === 2 ? 2066 : 2026;
   const routing = (
     <div className="routing">
@@ -138,7 +181,39 @@ function Station({
         <span className="eyebrow">YOUR VIEW / {year}</span>
         <span className="private-label">Describe this to your team</span>
       </div>
-      <h2>{stages[stage]}</h2>
+      <h2 tabIndex={-1} data-stage-focus>
+        {stages[stage]}
+      </h2>
+      <p className="handoff">
+        {stage === 'power'
+          ? year === 1986
+            ? `You choose the feed. ${person(2066)} has the surviving coil${people === 3 ? `; ${person(2026)} has the routing chart` : '; your maintenance copy translates it'}.`
+            : year === 2026
+              ? `${person(2066)} needs your bridge. Tell ${person(1986)} which feed matches the surviving coil.`
+              : `Tell ${person(1986)} which coil survived. ${people === 2 ? 'You also set the bridge.' : `${person(2026)} needs the intact conduit.`}`
+          : stage === 'wall'
+            ? year === 1986
+              ? `Only you can open a cover. Compare your maps with ${people === 2 ? person(2066) : 'the other years'}, then share its inscription.`
+              : `Send your map to ${person(1986)}.${year === middle ? ' You aim the lens once the right cover opens.' : ` ${person(2026)} aims the lens.`}`
+            : year === 1986
+              ? `${person(2066)} needs your first symbol and digit key to read the projection.`
+              : year === 2026
+                ? `${person(2066)} needs your frame movements to read the symbols in order.`
+                : `You enter the sequence. Ask ${person(1986)} for the first symbol and digit key${people === 3 ? `, and ${person(2026)} for the frame movements` : '; use your lens frame to find the order'}.`}
+      </p>
+      {view.effect && (
+        <div className="timeline-effect" role="status" aria-live="polite" key={view.effect.id}>
+          <span>
+            {view.effect.name} · {view.effect.year} → across the fold
+          </span>
+          <p>{view.effect.text}</p>
+        </div>
+      )}
+      {actionError && stage === 'power' && (
+        <p className="error" role="alert">
+          {actionError}
+        </p>
+      )}
       {stage === 'power' && (
         <>
           <p className="instruction">Restore a continuous light to the future lamp.</p>
@@ -148,7 +223,7 @@ function Station({
               <p>Ask the other years which feed will reach the surviving coil.</p>
               <div className="choices feed-choices">
                 {(['A', 'B', 'C', 'D'] as const).map((value) => (
-                  <button
+                  <ActionButton
                     key={value}
                     disabled={disabled}
                     aria-pressed={view.feed === value}
@@ -157,7 +232,7 @@ function Station({
                   >
                     {value}
                     <small>FEED</small>
-                  </button>
+                  </ActionButton>
                 ))}
               </div>
             </>
@@ -165,7 +240,11 @@ function Station({
           {c.routing && (
             <>
               <h3>{people === 2 ? '2026 maintenance copy' : 'The routing chart'}</h3>
-              <p>Ask 2066 which coil survived. Tell 1986 the matching feed.</p>
+              <p>
+                {people === 2
+                  ? 'Ask 2066 which coil survived. Use this copy to choose the matching feed.'
+                  : 'Ask 2066 which coil survived. Tell 1986 the matching feed.'}
+              </p>
               {routing}
             </>
           )}
@@ -187,14 +266,14 @@ function Station({
               <h3>{people === 2 ? 'The inherited bridge' : 'The conduit bridge'}</h3>
               <div className="choices">
                 {(['UPPER', 'LOWER'] as const).map((value) => (
-                  <button
+                  <ActionButton
                     key={value}
                     aria-pressed={view.bridge === value}
                     disabled={disabled}
                     onClick={() => act({ kind: 'bridge', value })}
                   >
                     {value}
-                  </button>
+                  </ActionButton>
                 ))}
               </div>
             </>
@@ -212,6 +291,7 @@ function Station({
               cells={c.removable}
               open={view.shutter}
               disabled={disabled}
+              error={localError || actionError}
               onOpen={(value) => {
                 if (c.removable!.includes(value)) {
                   setLocalError('');
@@ -249,14 +329,14 @@ function Station({
               </p>
               <div className="choices">
                 {(['WINDOW', 'DOOR'] as const).map((value) => (
-                  <button
+                  <ActionButton
                     key={value}
                     aria-pressed={view.lens === value}
                     disabled={disabled || !view.aperture}
                     onClick={() => act({ kind: 'lens', value })}
                   >
                     {value}
-                  </button>
+                  </ActionButton>
                 ))}
               </div>
             </>
@@ -316,40 +396,63 @@ function Station({
                 ))}
               </div>
               <form
+                className="sequence-entry"
+                ref={sequenceForm}
                 onSubmit={(event) => {
                   event.preventDefault();
+                  if (disabled) return;
                   if (!/^[0-9]{4}$/.test(code)) {
                     setLocalError('Enter exactly four digits.');
+                    codeInput.current?.focus();
                     return;
                   }
                   setLocalError('');
                   act({ kind: 'code', value: code });
+                  codeInput.current?.focus();
                 }}
               >
                 <label htmlFor="door-code">Four-digit sequence</label>
                 <div className="code-form">
                   <input
                     id="door-code"
+                    ref={codeInput}
                     inputMode="numeric"
                     autoComplete="off"
                     maxLength={4}
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
-                    disabled={disabled}
+                    readOnly={checking}
+                    aria-invalid={!!codeError}
+                    aria-describedby="sequence-feedback"
                   />
-                  <button className="primary" disabled={disabled}>
+                  <ActionButton className="primary" disabled={disabled}>
                     Test sequence
-                  </button>
+                  </ActionButton>
+                </div>
+                <div
+                  id="sequence-feedback"
+                  className="control-feedback"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  {checking ? (
+                    <p role="status">Checking the sequence…</p>
+                  ) : codeError ? (
+                    <p
+                      key={view.sequenceResult?.sequence ?? codeError}
+                      className="error"
+                      role="alert"
+                    >
+                      {codeError}
+                    </p>
+                  ) : (
+                    <p>Four digits. Your sequence stays here while you compare clues.</p>
+                  )}
                 </div>
               </form>
             </>
           )}
         </>
-      )}
-      {localError && (
-        <p className="error" role="alert">
-          {localError}
-        </p>
       )}
       <details className="notes">
         <summary>Your field notes</summary>
@@ -382,6 +485,8 @@ export function App() {
   const [unreadAt, setUnreadAt] = useState(0);
   const relay = useRef<HTMLDialogElement>(null);
   const relayLog = useRef<HTMLDivElement>(null);
+  const relayTrigger = useRef<HTMLButtonElement>(null);
+  const relayScroll = useRef({ x: 0, y: 0 });
   const view = game.room?.game;
   const me = game.room?.players.find((p) => p.id === game.session?.playerId);
   const year = me?.timeline ?? 1986;
@@ -396,6 +501,9 @@ export function App() {
     if (view) setOffset(Date.now() - view.serverNow);
   }, [view]);
   useEffect(() => {
+    setUnreadAt(0);
+  }, [view?.runId]);
+  useEffect(() => {
     if (relay.current?.open) {
       setUnreadAt(view?.relay.at(-1)?.id ?? 0);
       relayLog.current?.scrollTo({ top: relayLog.current.scrollHeight });
@@ -405,6 +513,7 @@ export function App() {
   const left = view ? Math.max(0, view.remainingMs - (view.running ? elapsed : 0)) : 0;
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    if (game.busy) return;
     void game.enter(name, mode === 'join' ? code : undefined);
   };
   async function copyInvite() {
@@ -416,8 +525,9 @@ export function App() {
     }
   }
   function openRelay() {
+    relayScroll.current = { x: scrollX, y: scrollY };
     relay.current?.showModal();
-    document.getElementById('relay-text')?.focus();
+    document.getElementById('relay-text')?.focus({ preventScroll: true });
     setUnreadAt(view?.relay.at(-1)?.id ?? 0);
   }
   useEffect(() => {
@@ -425,13 +535,13 @@ export function App() {
   }, [invite, game.session]);
   useEffect(() => {
     if (!view) return;
-    const selector =
-      view.stage === 'lobby'
-        ? '.room-toolbar'
-        : matchMedia('(max-width: 760px)').matches
-          ? '.game-event'
-          : '.play-heading';
-    document.querySelector(selector)?.scrollIntoView({ block: 'start' });
+    if (relay.current?.open) return;
+    const target = document.querySelector<HTMLElement>(
+      view.stage === 'lobby' ? '.lobby h1' : '[data-stage-focus]',
+    );
+    if (document.activeElement === document.body || !document.activeElement?.isConnected)
+      target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'start' });
   }, [view?.runId, view?.stage]);
   const unread = view?.relay.filter((m) => m.id > unreadAt && m.name !== me?.name).length ?? 0;
   const act = (a: GameAction) => game.act(a);
@@ -451,7 +561,7 @@ export function App() {
         </a>
         <span className="edition">AN EXPERIMENT IN FINDING EACH OTHER</span>
         {game.session && (
-          <button
+          <ActionButton
             className="quiet"
             onClick={() => {
               if (
@@ -465,7 +575,7 @@ export function App() {
             }}
           >
             {game.connection === 'ended' ? 'Return home' : 'Leave room'}
-          </button>
+          </ActionButton>
         )}
       </header>
       <main>
@@ -517,22 +627,21 @@ export function App() {
                 <p className="eyebrow">FIND YOUR PEOPLE</p>
                 <h2>
                   A room for you.
-                  <br />A code for them.
+                  <br /> A code for them.
                 </h2>
                 <p>
                   Sit together, use a call, or type in the relay.
-                  <br />
-                  You do not need fast hands. You need each other.
+                  <br /> You do not need fast hands. You need each other.
                 </p>
               </div>
               <div className="entry-form">
                 <div className="mode-tabs">
-                  <button aria-pressed={mode === 'create'} onClick={() => setMode('create')}>
+                  <ActionButton aria-pressed={mode === 'create'} onClick={() => setMode('create')}>
                     Create room
-                  </button>
-                  <button aria-pressed={mode === 'join'} onClick={() => setMode('join')}>
+                  </ActionButton>
+                  <ActionButton aria-pressed={mode === 'join'} onClick={() => setMode('join')}>
                     Join room
-                  </button>
+                  </ActionButton>
                 </div>
                 <form onSubmit={submit}>
                   <div className="entry-fields">
@@ -545,7 +654,7 @@ export function App() {
                         placeholder="What should we call you?"
                         required
                         value={name}
-                        disabled={game.busy}
+                        readOnly={game.busy}
                         onChange={(e) => setName(e.target.value)}
                       />
                     </div>
@@ -561,16 +670,16 @@ export function App() {
                           maxLength={12}
                           required
                           value={code}
-                          disabled={game.busy}
+                          readOnly={game.busy}
                           onChange={(e) => setCode(e.target.value.toUpperCase())}
                         />
                       </div>
                     )}
                   </div>
-                  <button className="primary" disabled={game.busy}>
+                  <ActionButton className="primary" disabled={game.busy}>
                     {game.busy ? 'Connecting…' : mode === 'create' ? 'Create a room' : 'Enter room'}
                     <span aria-hidden="true">↗</span>
-                  </button>
+                  </ActionButton>
                 </form>
               </div>
             </section>
@@ -581,41 +690,47 @@ export function App() {
               <div>
                 <span className="eyebrow">ROOM</span>
                 <strong data-testid="room-code">{game.session.code}</strong>
-                <button className="quiet" onClick={() => void copyInvite()}>
+                <ActionButton className="quiet" onClick={() => void copyInvite()}>
                   Copy invitation
-                </button>
+                </ActionButton>
                 <span className="copy-status" role="status">
                   {copyStatus}
                 </span>
               </div>
-              <div className="room-actions">
-                <span
-                  className={`connection ${game.connection === 'online' ? 'online' : ''}`}
-                  role="status"
-                >
-                  {game.connection === 'online'
-                    ? 'Link established'
-                    : game.connection === 'ended'
-                      ? 'Connection ended'
-                      : 'Reconnecting… your place is held'}
-                </span>
-                <button
-                  className="relay-trigger"
-                  onClick={openRelay}
-                  aria-haspopup="dialog"
-                  aria-controls="relay-dialog"
-                >
-                  Open relay{unread > 0 ? ` (${unread} unread)` : ''}
-                  <span aria-hidden="true">↗</span>
-                </button>
-              </div>
+            </div>
+            <div className="room-actions" aria-label="Room communication">
+              <span
+                className={`connection ${game.connection === 'online' ? 'online' : ''}`}
+                role="status"
+              >
+                {game.connection === 'online'
+                  ? 'Link established'
+                  : game.connection === 'ended'
+                    ? 'Connection ended'
+                    : 'Reconnecting… your place is held'}
+              </span>
+              <ActionButton
+                ref={relayTrigger}
+                className="relay-trigger"
+                onClick={openRelay}
+                aria-haspopup="dialog"
+                aria-controls="relay-dialog"
+              >
+                Open relay{unread > 0 ? ` (${unread} unread)` : ''}
+                <span aria-hidden="true">↗</span>
+              </ActionButton>
+              <span className="sr-only" role="status" aria-live="polite">
+                {unread > 0
+                  ? `${unread} unread relay ${unread === 1 ? 'message' : 'messages'}`
+                  : ''}
+              </span>
             </div>
             {view?.stage === 'lobby' ? (
               <section className="lobby">
                 <div className="lobby-intro">
                   <div>
                     <p className="eyebrow">BEFORE THE EXPERIMENT</p>
-                    <h1>
+                    <h1 tabIndex={-1}>
                       Find each other
                       <br />
                       <em>across time.</em>
@@ -659,8 +774,14 @@ export function App() {
                       <input
                         type="checkbox"
                         checked={!view.timed}
-                        disabled={locked || view.hostId !== me?.id}
-                        onChange={(e) => act({ kind: 'timed', value: !e.target.checked })}
+                        aria-disabled={locked || view.hostId !== me?.id}
+                        onClick={(e) => {
+                          if (locked || view.hostId !== me?.id) e.preventDefault();
+                        }}
+                        onChange={(e) => {
+                          if (!locked && view.hostId === me?.id)
+                            act({ kind: 'timed', value: !e.target.checked });
+                        }}
                       />{' '}
                       Untimed play{' '}
                       <span>
@@ -669,24 +790,24 @@ export function App() {
                           : 'Take as long as you need'}
                       </span>
                     </label>
-                    <button
+                    <ActionButton
                       className="quiet"
                       disabled={locked || connected < 2}
                       onClick={() => act({ kind: 'rotate' })}
                     >
                       Swap years
-                    </button>
+                    </ActionButton>
                   </div>
                   <div className="start-actions">
-                    <button
+                    <ActionButton
                       className="secondary"
                       disabled={locked}
                       onClick={() => act({ kind: 'ready', value: !view.ready.includes(me!.id) })}
                     >
                       {view.ready.includes(me?.id ?? '') ? 'Not ready' : 'I am ready'}
-                    </button>
+                    </ActionButton>
                     {view.hostId === me?.id ? (
-                      <button
+                      <ActionButton
                         className="primary"
                         disabled={
                           locked ||
@@ -696,7 +817,7 @@ export function App() {
                         onClick={() => act({ kind: 'start' })}
                       >
                         Begin experiment <span aria-hidden="true">↗</span>
-                      </button>
+                      </ActionButton>
                     ) : (
                       <p className="muted">The room host starts when everyone is ready.</p>
                     )}
@@ -720,7 +841,7 @@ export function App() {
                       {hideClock ? 'Time hidden' : view.timed ? clock(left) : 'Untimed'}
                     </div>
                     {view.stage !== 'won' && (
-                      <button
+                      <ActionButton
                         className="quiet"
                         disabled={
                           locked ||
@@ -730,7 +851,7 @@ export function App() {
                         onClick={() => act({ kind: view.paused ? 'resume' : 'pause' })}
                       >
                         {view.paused ? 'Continue together' : 'Pause'}
-                      </button>
+                      </ActionButton>
                     )}
                   </div>
                 </div>
@@ -769,19 +890,19 @@ export function App() {
                   <div className="notice">
                     <h2>The window closed.</h2>
                     <p>Your progress is safe. Stay a little longer.</p>
-                    <button
+                    <ActionButton
                       className="primary"
                       disabled={locked || connected !== game.room?.players.length}
                       onClick={() => act({ kind: 'continue' })}
                     >
                       Continue without timer
-                    </button>
+                    </ActionButton>
                   </div>
                 )}
                 {view.stage === 'won' ? (
                   <section className="ending">
                     <p className="eyebrow">THE EXPERIMENT IS COMPLETE</p>
-                    <h2>
+                    <h2 tabIndex={-1} data-stage-focus>
                       You never shared a year.
                       <br />
                       <em>You still found a way.</em>
@@ -794,13 +915,35 @@ export function App() {
                         </span>
                       ))}
                     </div>
+                    <div className="ending-contributions">
+                      {game.room!.players.map((p) => {
+                        const actions =
+                          view.contributions.find((c) => c.playerId === p.id)?.actions ?? [];
+                        const words = {
+                          feed: 'connected the feed that lit the future lamp',
+                          bridge: 'restored the conduit bridge',
+                          shutter: 'opened the cover that let the light through',
+                          lens: 'aimed the lens that revealed the symbols in 2066',
+                          code: 'entered the sequence that released every door',
+                        };
+                        return (
+                          <p key={p.id}>
+                            <b>{p.id === me.id ? `${p.name}, you` : p.name}</b>{' '}
+                            {actions.length
+                              ? actions.map((a) => words[a]).join('; ')
+                              : 'stood with the others as the doors opened'}
+                            .
+                          </p>
+                        );
+                      })}
+                    </div>
                     <RoomScene year={year} game={view} />
                     <p className="ending-line">Leave the light on. Someone else may need it.</p>
                     <p className="muted">
                       Active time {clock(view.elapsedMs)}
                       {view.extraTime ? ' · Finished with extra time' : ''}
                     </p>
-                    <button
+                    <ActionButton
                       className="primary"
                       disabled={locked}
                       onClick={() => act({ kind: 'restart' })}
@@ -808,7 +951,7 @@ export function App() {
                       {view.votes.includes(me.id)
                         ? 'Cancel replay vote'
                         : 'Swap years and play again'}
-                    </button>
+                    </ActionButton>
                     <p className="muted">
                       {view.votes.length}/{connected} replay votes. Three puzzle configurations, a
                       new perspective each time.
@@ -861,7 +1004,7 @@ export function App() {
                           Time stops when paused. After eight minutes, you can continue without a
                           timer. Reduced motion follows your device setting.
                         </p>
-                        <button
+                        <ActionButton
                           className="quiet"
                           disabled={locked}
                           onClick={() => act({ kind: 'restart' })}
@@ -869,7 +1012,7 @@ export function App() {
                           {view.votes.includes(me.id)
                             ? 'Cancel restart vote'
                             : 'Vote to return to lobby'}
-                        </button>
+                        </ActionButton>
                         <p>
                           {view.votes.length} restart votes. Everyone connected must agree. Missing
                           players have a 90-second return window.
@@ -880,7 +1023,7 @@ export function App() {
                       {view.stage === 'exit' ? (
                         <section className={`station era-${year}`}>
                           <p className="eyebrow">THE FINAL CONNECTION</p>
-                          <h2>
+                          <h2 tabIndex={-1} data-stage-focus>
                             There is room
                             <br />
                             for everyone.
@@ -889,7 +1032,7 @@ export function App() {
                             The future lock has released every door across the fold. Stand at your
                             door and wait for the others.
                           </p>
-                          <button
+                          <ActionButton
                             className="primary"
                             disabled={disabled}
                             onClick={() =>
@@ -897,7 +1040,7 @@ export function App() {
                             }
                           >
                             {view.exitReady.includes(me.id) ? 'Step back' : 'Stand at the door'}
-                          </button>
+                          </ActionButton>
                           <p>
                             {view.exitReady.length}/{game.room!.players.length} at the door. No fast
                             tapping needed.
@@ -911,12 +1054,23 @@ export function App() {
                           people={game.room!.players.length}
                           act={act}
                           disabled={disabled}
+                          actionError={
+                            ['code', 'shutter', 'feed', 'bridge', 'lens'].includes(
+                              game.errorKind ?? '',
+                            )
+                              ? game.error
+                              : ''
+                          }
+                          checking={game.pending && game.pendingKind === 'code'}
+                          names={Object.fromEntries(
+                            game.room!.players.map((p) => [p.timeline, p.name]),
+                          )}
                         />
                       )}
                       {(['power', 'wall', 'door'] as string[]).includes(view.stage) && (
                         <section className="hint-panel">
                           {view.hint && <p role="status">{view.hint}</p>}
-                          <button
+                          <ActionButton
                             className="quiet"
                             disabled={locked || view.hintLevel >= 3}
                             onClick={() => act({ kind: 'hint', stage: view.stage as PuzzleStage })}
@@ -928,7 +1082,7 @@ export function App() {
                                 : view.hintLevel === 2
                                   ? 'Reveal this step’s solution'
                                   : 'Solution revealed'}
-                          </button>
+                          </ActionButton>
                           <span>{view.hintLevel}/3 · Shared with everyone</span>
                         </section>
                       )}
@@ -946,19 +1100,23 @@ export function App() {
               ref={relay}
               className="relay-dialog"
               aria-labelledby="relay-title"
+              onClose={() => {
+                relayTrigger.current?.focus({ preventScroll: true });
+                window.scrollTo(relayScroll.current.x, relayScroll.current.y);
+              }}
             >
               <div className="relay-heading">
                 <div>
                   <p className="eyebrow">WORDS TRAVEL BOTH WAYS</p>
                   <h2 id="relay-title">The relay</h2>
                 </div>
-                <button
+                <ActionButton
                   className="quiet"
                   onClick={() => relay.current?.close()}
                   aria-label="Close relay"
                 >
                   Close
-                </button>
+                </ActionButton>
               </div>
               <div
                 className="relay-log"
@@ -985,9 +1143,10 @@ export function App() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  if (message.trim()) {
+                  if (!locked && message.trim()) {
                     act({ kind: 'chat', text: message });
                     setMessage('');
+                    document.getElementById('relay-text')?.focus();
                   }
                 }}
               >
@@ -1000,20 +1159,26 @@ export function App() {
                     onChange={(e) => setMessage(e.target.value)}
                     autoComplete="off"
                   />
-                  <button className="primary" disabled={locked || !message.trim()}>
+                  <ActionButton className="primary" disabled={locked || !message.trim()}>
                     Send
-                  </button>
+                  </ActionButton>
                 </div>
                 <small>{message.length}/240 · Only people in this room can read this.</small>
+                {game.errorKind === 'chat' && game.error && (
+                  <p className="error" role="alert">
+                    {game.error}
+                  </p>
+                )}
               </form>
             </dialog>
           </>
         )}
-        {game.error && (
-          <p className="error global-error" role="alert">
-            {game.error}
-          </p>
-        )}
+        {game.error &&
+          !['code', 'shutter', 'feed', 'bridge', 'lens', 'chat'].includes(game.errorKind ?? '') && (
+            <p className="error global-error" role="alert">
+              {game.error}
+            </p>
+          )}
       </main>
       <footer>
         <span>TIMEFOLD / LEAVE THE LIGHT ON</span>

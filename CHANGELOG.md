@@ -1,5 +1,14 @@
 # Changelog
 
+## Independent audit fixes, 2026-10-27
+
+- Put server-confirmed sequence mismatch feedback beside its input, retain the draft, announce the result and keep the entire form visible.
+- Keep Relay and unread notices reachable in a compact sticky row; preserve puzzle scroll position and composer/launcher focus. Reset unread tracking on replay.
+- Retain focus during pending actions, cooldown, pause and errors; name the next station when a control is replaced.
+- Correct mobile sentence spacing and the two-player routing instruction. Add named, role-specific information handoffs.
+- Show persisted cause-and-effect receipts for real puzzle actions and ending acknowledgements based on server-recorded contributions.
+- Replace the ordering-sensitive protocol expectation with explicit processing-order/rejection coverage. Add two/three-player keyboard and 320/390px regressions, using the same tests for public verification with zero retries.
+
 ## UI refinement, 2026-10-27
 
 - Moved Relay into the room toolbar, removing puzzle overlap at every scroll position.

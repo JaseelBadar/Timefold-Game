@@ -1,7 +1,7 @@
 import { test, expect, type APIRequestContext } from '@playwright/test';
 import { generateToken, type RoomSnapshot, type ServerMessage } from '../../shared/protocol';
 
-const base = 'http://127.0.0.1:8788';
+const base = process.env.TIMEFOLD_BASE_URL ?? 'http://127.0.0.1:8788';
 async function create(request: APIRequestContext) {
   const token = generateToken();
   const response = await request.post('/api/rooms', { data: { name: 'Ada', token } });
@@ -185,8 +185,36 @@ test('real game protocol keeps clues private and serializes simultaneous permitt
     await expect.poll(() => clients[0].state()?.game?.stage).toBe('wall');
     expect(clients[0].state()?.game?.feed).toBe('C');
     await expect
-      .poll(() => clients[2].messages.some((m) => m.type === 'error' && m.message.includes('1986')))
+      .poll(() =>
+        clients[2].messages.some(
+          (m) =>
+            m.type === 'error' &&
+            ['Only 1986 can use this control.', 'This station is not available now.'].includes(
+              m.message,
+            ),
+        ),
+      )
       .toBe(true);
+    // Across independent sockets either rejection is valid. A ping on that same
+    // socket is a processing barrier; rejection must not consume sequence 2.
+    clients[2].send({ type: 'ping' });
+    await expect.poll(() => clients[2].messages.at(-1)?.type).toBe('pong');
+    expect(clients[2].messages.filter((m) => m.type === 'state').at(-1)?.acknowledgedSequence).toBe(
+      1,
+    );
+    expect(clients[2].state()?.game?.feed).toBe('C');
+    expect(clients[2].state()?.game?.bridge).toBe('UPPER');
+    clients[2].send({
+      type: 'action',
+      runId,
+      sequence: 2,
+      action: { kind: 'chat', text: 'Still here.' },
+    });
+    await expect
+      .poll(
+        () => clients[2].messages.filter((m) => m.type === 'state').at(-1)?.acknowledgedSequence,
+      )
+      .toBe(2);
     clients[0].send({ type: 'action', runId, sequence: 3, action: { kind: 'feed', value: 'A' } });
     clients[0].send({ type: 'ping' });
     await expect.poll(() => clients[0].messages.at(-1)?.type).toBe('pong');
@@ -201,3 +229,83 @@ test('real game protocol keeps clues private and serializes simultaneous permitt
     for (const c of clients) c.socket.close();
   }
 });
+
+for (const order of ['feed-first', 'bridge-first'] as const)
+  for (const rejectAt of ['power', 'wall'] as const)
+    test('authoritative ' + order + ' with forged action at ' + rejectAt, async ({ request }) => {
+      const a = await create(request),
+        b = await join(request, a.code, 'Lin'),
+        c = await join(request, a.code, 'Sam');
+      const clients = await Promise.all([a, b, c].map((p) => connect(a.code, p.token)));
+      try {
+        await expect
+          .poll(() => clients[0].state()?.players.filter((p) => p.connected).length)
+          .toBe(3);
+        const runId = clients[0].state()!.game!.runId;
+        for (const client of clients)
+          client.send({
+            type: 'action',
+            runId,
+            sequence: 1,
+            action: { kind: 'ready', value: true },
+          });
+        await expect.poll(() => clients[0].state()?.game?.ready.length).toBe(3);
+        clients[0].send({ type: 'action', runId, sequence: 2, action: { kind: 'start' } });
+        await expect.poll(() => clients[2].state()?.game?.stage).toBe('power');
+        async function reject() {
+          const before = clients[2].state()!;
+          clients[2].send({
+            type: 'action',
+            runId,
+            sequence: 2,
+            action: { kind: 'feed', value: 'A' },
+          });
+          await expect
+            .poll(() => clients[2].messages.filter((m) => m.type === 'error').at(-1)?.message)
+            .toBe(
+              rejectAt === 'power'
+                ? 'Only 1986 can use this control.'
+                : 'This station is not available now.',
+            );
+          clients[2].send({ type: 'ping' });
+          await expect.poll(() => clients[2].messages.at(-1)?.type).toBe('pong');
+          expect(clients[2].state()).toEqual(before);
+          expect(
+            clients[2].messages.filter((m) => m.type === 'state').at(-1)?.acknowledgedSequence,
+          ).toBe(1);
+        }
+        if (rejectAt === 'power') await reject();
+        const first = order === 'feed-first' ? 0 : 1;
+        const send = (i: number) =>
+          clients[i].send({
+            type: 'action',
+            runId,
+            sequence: i === 0 ? 3 : 2,
+            action: i === 0 ? { kind: 'feed', value: 'C' } : { kind: 'bridge', value: 'UPPER' },
+          });
+        send(first);
+        await expect
+          .poll(() => clients[2].state()?.game?.[first === 0 ? 'feed' : 'bridge'])
+          .toBe(first === 0 ? 'C' : 'UPPER');
+        expect(clients[2].state()?.game?.stage).toBe('power');
+        send(1 - first);
+        await expect.poll(() => clients[2].state()?.game?.stage).toBe('wall');
+        expect(clients[2].state()?.game?.feed).toBe('C');
+        expect(clients[2].state()?.game?.bridge).toBe('UPPER');
+        if (rejectAt === 'wall') await reject();
+        clients[2].send({
+          type: 'action',
+          runId,
+          sequence: 2,
+          action: { kind: 'chat', text: 'Sequence remains usable.' },
+        });
+        await expect
+          .poll(
+            () =>
+              clients[2].messages.filter((m) => m.type === 'state').at(-1)?.acknowledgedSequence,
+          )
+          .toBe(2);
+      } finally {
+        for (const client of clients) client.socket.close();
+      }
+    });

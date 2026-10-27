@@ -7,6 +7,14 @@ export type Bridge = 'UPPER' | 'LOWER';
 export type Direction = 'WINDOW' | 'DOOR';
 export type Axis = 'COLUMN' | 'ROW';
 export type PuzzleStage = 'power' | 'wall' | 'door';
+export type Contribution = 'feed' | 'bridge' | 'shutter' | 'lens' | 'code';
+export interface TimelineEffect {
+  id: number;
+  playerId: string;
+  name: string;
+  year: Timeline;
+  text: string;
+}
 export interface RelayMessage {
   id: number;
   name: string;
@@ -48,6 +56,9 @@ export interface GameView {
   lens: Direction | null;
   aperture: boolean;
   event: string;
+  effect: TimelineEffect | null;
+  sequenceResult: { sequence: number; matched: boolean } | null;
+  contributions: { playerId: string; actions: Contribution[] }[];
   relay: RelayMessage[];
   hintLevel: number;
   hint: string | null;

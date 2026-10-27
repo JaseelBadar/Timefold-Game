@@ -223,3 +223,58 @@ it('storage roundtrip retains clocks, private clues, controls, and duplicate sup
   expect(restored.game.feed).toBe('C');
   expect(gameView(restored, restored.members[1], s.online, 7000).clues.coil).toBe('WAVE');
 });
+
+for (const count of [2, 3])
+  it(count + ' player receipts and ending credit come only from accepted actions', () => {
+    const s = setup(count),
+      g = s.room.game!,
+      future = s.players.at(-1)!,
+      middle = 1;
+    expect(g.effect).toBeNull();
+    expect(() => s.send(count - 1, { kind: 'feed', value: 'A' })).toThrow('1986');
+    expect(g.effect).toBeNull();
+    expect(g.contributions).toEqual({});
+    s.send(0, { kind: 'feed', value: 'A' });
+    expect(g.effect?.text).toContain('still needs');
+    expect(g.contributions).toEqual({});
+    complete(s);
+    const v = gameView(s.room, future, s.online, 2000);
+    expect(v.sequenceResult?.matched).toBe(true);
+    expect(v.effect?.text).toContain('every year');
+    expect(v.contributions.find((c) => c.playerId === s.players[0].id)?.actions).toEqual([
+      'feed',
+      'shutter',
+    ]);
+    expect(v.contributions.find((c) => c.playerId === s.players[middle].id)?.actions).toEqual(
+      count === 2 ? ['bridge', 'lens', 'code'] : ['bridge', 'lens'],
+    );
+    const receipt = g.effect;
+    s.send(0, { kind: 'chat', text: 'We made it.' });
+    expect(g.effect).toEqual(receipt);
+    const restored = JSON.parse(JSON.stringify(s.room));
+    expect(gameView(restored, future, s.online, 2000).contributions).toEqual(v.contributions);
+    s.players.forEach((_, i) => s.send(i, { kind: 'restart' }));
+    expect(s.room.game!.contributions).toEqual({});
+    expect(s.room.game!.effect).toBeNull();
+  });
+it('wrong code produces an authoritative private receipt without credit or storing input', () => {
+  const s = setup(3);
+  s.send(0, { kind: 'feed', value: 'C' });
+  s.send(1, { kind: 'bridge', value: 'UPPER' });
+  s.send(0, { kind: 'shutter', value: 5 });
+  s.send(1, { kind: 'lens', value: 'WINDOW' });
+  const effect = s.room.game!.effect;
+  s.send(2, { kind: 'code', value: '0000' });
+  const result = { sequence: s.players[2].lastSequence, matched: false };
+  expect(gameView(s.room, s.players[2], s.online, 2000).sequenceResult).toEqual(result);
+  expect(gameView(s.room, s.players[0], s.online, 2000).sequenceResult).toBeNull();
+  expect(gameView(s.room, s.players[2], s.online, 2000).contributions).toEqual([]);
+  expect(s.room.game!.contributions?.[s.players[2].id]).toBeUndefined();
+  expect(s.room.game!.effect).toEqual(effect);
+  expect(JSON.stringify(s.room.game)).not.toContain('"0000"');
+  delete s.room.game!.effect;
+  delete s.room.game!.contributions;
+  delete s.room.game!.sequenceResult;
+  expect(gameView(s.room, s.players[2], s.online, 2000).sequenceResult).toBeNull();
+  expect(gameView(s.room, s.players[2], s.online, 2000).effect).toBeNull();
+});

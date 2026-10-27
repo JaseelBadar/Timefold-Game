@@ -1,12 +1,82 @@
 # Playable game verification
 
+## Independent audit remediation, 27 October 2026
+
+The five reported defects are fixed in this revision: sequence errors are local to the input and announced; Relay remains reachable while scrolling; focus survives waiting/error states and has a named destination after station replacement; mobile sentence spacing and the two-player self-directed instruction are corrected; protocol ordering is tested explicitly with no retries. Named handoffs, persisted puzzle-action consequences and server-recorded ending contributions strengthen cooperation without new mechanics.
+
+### Fresh local gate
+
+- Both frontend/shared/test and Worker TypeScript checks: PASS.
+- Vitest: **36/36 passed**, two files, 196 ms.
+- Production build: PASS; JS 258.26 kB / 80.88 kB gzip; CSS 20.03 kB / 5.15 kB gzip.
+- Playwright against the real local Worker and Durable Object: **21/21 passed in one complete run, 58.5 s, zero retries**.
+- Formatting: PASS with `prettier --check . --end-of-line auto` (existing Windows CRLF checkout).
+- Preview deployment dry run: PASS; 34.37 KiB Worker / 9.62 KiB gzip; existing Room and Assets bindings, 18 asset files read.
+- Independent Chromium contexts completed two- and three-player games and replay. Four added full gameplay cases cover both party sizes at 320/390px, keyboard submission, actual waiting-state focus, malformed and server-rejected sequences with retained input, visible inline alerts, Relay unread arrival while scrolled, modal keyboard navigation, Escape/focus/scroll return and unread counts after replay. Existing 320/390/844px grid hit-target and overflow checks remain.
+- Four deterministic raw WebSocket cases force feed-first/bridge-first orders and forged rejection at Power/Wall. Each verifies unchanged authoritative state, unconsumed sequence and later successful reuse. The separate concurrent case validates only the two legitimate rejection reasons, correct final controls and sequence reuse. No retries or mocked transports are used.
+- Unit coverage verifies real contribution credit, no credit for rejected/unsuccessful actions, private mismatch receipts without storing submitted input, replay reset and old stored records without the new optional fields.
+- Actual local screenshots inspected: desktop Power, phone Power/Wall, 320px two-player mismatch, 390px three-player mismatch and 320px three-player ending. The sequence input and result are together in the viewport; the sticky communication row leaves puzzle cells reachable. Original room art, era surfaces and typography remain.
+
+### Failures found and corrected during implementation
+
+The first sandboxed browser run could not start Wrangler's loopback inspector (EACCES); the authorized local execution passed. The first expanded gate found keyboard test setup pressing Enter during the existing cooldown; tests now await enabled state. Further checks exposed sticky-button focus scrolling caused by a page-wide scroll offset and inline results falling just below the viewport. The offset now applies to puzzle controls and the complete sequence form scrolls into view with breathing room. Relay records/restores scroll, and tests preserve focus on surviving controls. A draft unit assertion also matched the digits in 480000 rather than a stored input string; it now checks the quoted input. The final clean gate above follows these corrections; earlier failed runs are not counted as passes.
+
+Public redeployment and verification for this revision are pending below. Previous deployment evidence is retained as history.
+
+**Remaining release gates:** physical phones and separate networks; Safari/Firefox; screen-reader interaction with actual assistive technology; fresh human pairs/trios for comprehension, pacing and enjoyment; cloud hibernation/wake and active-session rollout; long-duration expiry and sustained load. DOM live-region semantics and keyboard automation do not establish screen-reader or human-playtest quality. No competition submission or merge is authorized by this work.
+
+## Local Windows preview redeployment, 27 October 2026
+
+The same public Preview now serves PR #1 head **`d2ee0bb36c190e1eb111481e5b13cabdcbdcc81c`**, including mobile Relay fix **`94d5d2a810adb7ba3be40390e4061e5b6e4eb572`**. The remote PR head was checked again after deployment and remained `d2ee0bb`. No application or test source was changed during this deployment task.
+
+- Public URL: https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/
+- Immutable URL: https://06771e0f-timefold-game.jaseel-timefold.workers.dev/
+- Deployment ID: `06771e0f-c63c-4091-a38c-10f5c844e433`, number 2, tag `d2ee0bb`.
+- Deployment time: **27 October 2026, 05:19:48 IST**.
+- Existing Preview ID `455ac0f1f38b4adf87416c7ad7e06e83` and Room namespace `0a3951b1c47f48a3827d7676aff9812e` were retained; migration remains `v1`.
+- Parent Worker metadata was identical before and after deployment, including `deployed_on: null`. No production release, purchase, merge, push or automatic deployment was performed.
+
+### Fresh automated and public results
+
+| Check                                       | Actual result                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Locked dependency install                   | PASS, repository-local npm `ci`; no dependency changes                                                                                                                                                                                                                                                             |
+| Frontend/shared/tests and Worker TypeScript | PASS, both checks, no diagnostics                                                                                                                                                                                                                                                                                  |
+| Vitest                                      | **33/33 passed**, 2 files, 266 ms                                                                                                                                                                                                                                                                                  |
+| Vite production build                       | PASS; JS 253.99 kB / 79.58 kB gzip; CSS 18.35 kB / 4.78 kB gzip                                                                                                                                                                                                                                                    |
+| Local Playwright against real Worker/DO     | **13/13 passed**, one complete run, 36.4 s                                                                                                                                                                                                                                                                         |
+| Formatting                                  | Default check flagged Windows checkout CRLF endings in 23 files (`core.autocrlf=true`); `prettier --check . --end-of-line auto` passed. No formatting/source rewrite was made.                                                                                                                                     |
+| Deployment package dry run                  | PASS; 32.15 KiB Worker / 9.04 KiB gzip, 18 files read, Room and Assets bindings                                                                                                                                                                                                                                    |
+| Public HTTPS and build identity             | Homepage, immutable homepage and health returned 200 using normal trusted TLS verification; health was `{"ok":true}` with `X-Robots-Tag: noindex`. All **16 publicly served files matched the local build byte for byte**, including JS, CSS, fonts, licenses and favicon.                                         |
+| Public multiplayer/protocol suite           | **12 passed, 1 failed on the first complete run** (1.9 min). The unchanged final case passed when rerun alone (2.7 s; runner 3.1 s). All 13 scenarios therefore passed across runs, with the assertion flake described below; this is not a claim of a clean 13/13 public run.                                     |
+| Public phone/layout                         | PASS at **320/390/844 px**: every wall-cell center remained reachable, Relay stayed above the grid, no horizontal overflow, composer focus and Escape/focus return worked. Desktop Power and phone Wall screenshots were visually reviewed. A separate retained-screenshot run also passed (9.7 s; runner 10.2 s). |
+| Git whitespace                              | PASS after documentation updates                                                                                                                                                                                                                                                                                   |
+
+The public suite used copies of the checked-out integration tests in ignored `.tools/public-tests/`. Only the HTTPS/WSS target, removal of the local server, larger public-network timeouts and output configuration changed. Independent Chromium contexts completed two- and three-player games and unanimous role-swapping replay. Private clues, text-only relay, wrong inputs, late join, refresh/offline recovery, untimed play, keyboard/reduced motion, capacity, duplicate sequences, forged sessions and HTTP validation ran against the actual public Worker and Durable Object. No mocked transport, insecure TLS override or fabricated room state was used. Public traces were disabled to avoid persisting authenticated request payloads.
+
+### Remaining public test assertion flake
+
+`tests/e2e/protocol.spec.ts` sends valid feed/bridge actions and a forged feed action concurrently over three independent sockets, then requires the forged rejection message to contain `1986`. Across sockets the arrival order is unspecified. If valid actions first advance the room to Wall, the server correctly rejects the forged action with `This station is not available now.` instead of `Only 1986 can use this control.` The original first run timed out on that message assertion; valid state had already reached Wall with feed C. The unchanged test passed on retry.
+
+Three additional diagnostic public runs accepted either legitimate rejection message while retaining privacy, duplicate-suppression and authoritative-state assertions and checking that the rejected player's acknowledged sequence stayed at 1. **All three passed** (9.7 s total); one observed the stage rejection and two observed the role rejection. This demonstrates the ordering-dependent test expectation and rejection without mutation or sequence consumption. The repository test was left unchanged so this remains a concrete test-maintenance follow-up, not a silently weakened passing gate. No application defect was demonstrated by these runs.
+
+### Local access, evidence and limits
+
+Official local Windows Wrangler 4.152.0 browser OAuth succeeded with `account:read`, `user:read`, `workers_scripts:write` and the automatic refresh scope. The browser needed its authorization page reopened once. The previous Work environment restriction was not repeated. Wrangler credentials remain under ignored `.wrangler/config`; no bearer credentials were printed or committed. Wrangler warns that unrelated default scopes are absent; the narrow scopes successfully read metadata and updated the authorized Preview.
+
+The clean local repository initially pointed to main `34977a1`; shell fetch could not authenticate to GitHub. The authenticated GitHub connector supplied the six exact remote commits, trees and missing blobs. All 69 imported objects were hash-verified before writing Git metadata, and the real remote branch was checked out with complete ancestry. Main and existing history were preserved. The ignored overlay reconstructs the documented `previews.durable_objects.bindings`; before/after API reads confirm the same isolated namespace. Only `wrangler preview --name leave-the-light-on-test --ignore-base-config --tag d2ee0bb` published anything; `deploy` was used only with `--dry-run`.
+
+Ignored reproducibility/evidence files include `.tools/wrangler.preview.json`, `.tools/preview-metadata-before.json`, `.tools/preview-metadata-after.json`, `.tools/public-build-verification.json`, `.tools/playwright.public.config.ts`, `.tools/public-render-results/` and `.tools/.tools/diagnostic-results.json`. Screenshot evidence is retained in `.tools/public-render-results/`. GitHub PR #1 remains a draft and unmerged. This report and `docs/STATUS.md` were updated locally after deploying the exact remote commit; documentation was not pushed.
+
+**Still unverified:** physical devices, separate real networks, Safari/Firefox, screen readers, human comprehension/pacing/enjoyment, cloud hibernation/wake and active-session deployment rollover, long-duration expiry, sustained load and billing-plan reads. Namespace continuity does not establish active-session rollover behavior. The earlier mobile Relay overlap is now fixed and verified in the live Preview at the tested emulated widths.
+
 ## UI refinement, 27 October 2026
 
 Moved Relay into the room toolbar so it cannot cover puzzle cells. The dialog focuses the composer, supports Escape/focus return, announces messages through a labelled log, and allows drafting during pending actions or reconnection. Long names wrap and the chat input can shrink on narrow screens. Puzzle rules and server behavior are unchanged.
 
 Verification: both TypeScript checks, 33 unit tests, production build, all 13 browser tests (36.0 s), and deployment dry run passed. The rendered-screen case now checks every wall-cell hit target at 320/390/844 px, launcher/grid separation, dialog focus and Escape return. Desktop Power and phone Wall screenshots were visually inspected. A first regression run caught a disabled-composer focus failure; enabling local drafting resolved it, and the complete gate then passed. Public redeployment verification follows in the handoff.
 
-Public preview verification updated **27 October 2026 (India)**. Local/CI baseline evidence below remains dated 26 October. The deployed application is exactly `470b9b8a9771aac5d652a1a91488c605480876bc`; subsequent documentation does not redeploy it.
+The historical public verification below concerns the previous `470b9b8a9771aac5d652a1a91488c605480876bc` deployment. The latest Windows redeployment and its results are recorded above.
 
 Verified on **26 October 2026** in the ChatGPT Work Linux workspace, branch `work/leave-the-light-on`, based on `34977a1`. This report covers the full game. The [Phase 1 report](https://github.com/JaseelBadar/Timefold-Game/blob/34977a14e55f443dc3a7269e33d03a1d5ccd59af/TEST_REPORT.md) remains in history.
 
@@ -36,7 +106,7 @@ Initial attempts failed before reaching gameplay due to missing proxy configurat
 
 Before publication, the local check command exited 0, unit output showed 33 passes and Playwright's last-run file reported passed; the captured terminal log ended after case 12, so it is not used as standalone proof of a fresh complete 13-case log. The earlier complete local 13-case run and [CI for the exact approved commit](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40261792162) provide that baseline evidence. The deployment overlay dry run passed: 32.23 KiB Worker / 9.05 KiB gzip, 18 asset files, Room and Assets bindings.
 
-**Visual follow-up:** the floating Relay button can overlap the lower wall grid at some phone scroll positions. Scrolling and the equivalent written cell list retain access, and mobile completion passed. Reposition the control before final release. This is not a production-only regression; no application source change or replacement deployment was made during this verification.
+**Historical visual follow-up, now resolved:** the old floating Relay button overlapped the lower wall grid at some phone scroll positions. The latest Windows redeployment includes `94d5d2a` and verifies the toolbar layout publicly, as recorded above.
 
 Official Wrangler device OAuth resolved the connector's authorization loop. The preview's namespace and migration were returned in Cloudflare deployment metadata. No purchase, subscription upgrade, PR merge, automatic deployment, or production deployment was performed. The token cannot read billing subscriptions (403), so no independent billing-plan confirmation is claimed. Physical devices, separate real networks, Safari/Firefox, assistive technology, human enjoyment/comprehension, cloud restart/rollover, and sustained load remain unverified.
 

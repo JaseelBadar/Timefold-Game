@@ -232,6 +232,8 @@ test('rendered desktop and phone screens have no overflow or browser errors', as
     await a.evaluate(() => document.fonts.ready);
     await a.screenshot({ path: testInfo.outputPath('landing-desktop.png'), fullPage: true });
     await b.goto('/');
+    await expect(b.locator('.entry-heading h2')).toHaveText(/you\.\s+A code/);
+    await expect(b.locator('.entry-heading > p').last()).toHaveText(/relay\.\s+You/);
     await b.evaluate(() => document.fonts.ready);
     await b.screenshot({ path: testInfo.outputPath('landing-phone.png'), fullPage: true });
     const code = await create(a);
@@ -287,3 +289,161 @@ test('rendered desktop and phone screens have no overflow or browser errors', as
     await phone.close();
   }
 });
+
+for (const count of [2, 3])
+  for (const width of [320, 390])
+    test(
+      count + ' players: keyboard, inline errors and reachable relay at ' + width + 'px',
+      async ({ browser }, testInfo) => {
+        const { contexts, pages } = await party(browser, count);
+        const [past, middle] = pages,
+          future = pages.at(-1)!;
+        try {
+          for (const page of pages) await page.setViewportSize({ width, height: 844 });
+          if (count === 2) {
+            await expect(past.locator('.station')).not.toContainText('Tell 1986 the matching feed');
+            await expect(past.locator('.handoff')).toContainText('Lin in 2066');
+          }
+          const feed = past.getByRole('button', { name: 'Connect feed A', exact: true });
+          await expect(feed).toBeEnabled();
+          await feed.evaluate((button) => {
+            new MutationObserver(() => {
+              if (button.getAttribute('aria-disabled') === 'true')
+                button.setAttribute(
+                  'data-focused-while-waiting',
+                  String(document.activeElement === button),
+                );
+            }).observe(button, { attributes: true, attributeFilter: ['aria-disabled'] });
+          });
+          await feed.focus();
+          await past.keyboard.press('Enter');
+          await expect(feed).toHaveAttribute('aria-pressed', 'true');
+          await expect(feed).toBeFocused();
+          await expect(feed).toHaveAttribute('data-focused-while-waiting', 'true');
+          await expect(future.locator('.timeline-effect')).toContainText('Ada');
+          await expect(future.locator('.timeline-effect')).toContainText('Feed A is connected');
+          await past.getByRole('button', { name: 'Connect feed C', exact: true }).click();
+          await middle.getByRole('button', { name: 'UPPER', exact: true }).click();
+          for (const page of pages)
+            await expect(page.locator('[data-stage-focus]')).toHaveText('Make a window');
+          await expect(past.locator('[data-stage-focus]')).toBeFocused();
+          const fixed = past.getByRole('button', {
+            name: 'Top row, center column, fixed cover',
+            exact: true,
+          });
+          await expect(fixed).toBeEnabled();
+          await fixed.focus();
+          await past.keyboard.press('Enter');
+          await expect(past.getByRole('alert')).toContainText('cover is fixed');
+          await expect(past.getByRole('alert')).toBeInViewport();
+          await expect(fixed).toBeFocused();
+          // The receiver stays deep in its puzzle while a teammate sends a real message.
+          await future.locator('.notes summary').scrollIntoViewIfNeeded();
+          const launcher = future.getByRole('button', { name: /Open relay/ });
+          await expect(launcher).toBeInViewport();
+          await past.getByRole('button', { name: /Open relay/ }).click();
+          await past
+            .getByLabel('Message to the other years')
+            .fill('Compare the middle right cover.');
+          await past.getByRole('button', { name: 'Send', exact: true }).click();
+          await expect(past.getByLabel('Message to the other years')).toBeFocused();
+          await past.keyboard.press('Escape');
+          await expect(launcher).toHaveText(/1 unread/);
+          await expect(launcher).toBeInViewport();
+          const scrollBefore = await future.evaluate(() => scrollY);
+          await launcher.focus();
+          await future.keyboard.press('Enter');
+          const dialog = future.getByRole('dialog');
+          await expect(future.getByLabel('Message to the other years')).toBeFocused();
+          await expect(dialog.getByRole('log')).toContainText('Compare the middle right cover.');
+          await future.keyboard.press('Shift+Tab');
+          await expect(dialog.getByRole('button', { name: 'Close relay' })).toBeFocused();
+          await future.keyboard.press('Escape');
+          await expect(launcher).toBeFocused();
+          expect(Math.abs((await future.evaluate(() => scrollY)) - scrollBefore)).toBeLessThan(3);
+          await past
+            .getByRole('button', { name: 'Middle row, right column, removable', exact: true })
+            .click();
+          await expect(future.locator('.timeline-effect')).toContainText('future lens');
+          await middle.getByRole('button', { name: 'WINDOW', exact: true }).click();
+          await expect(future.locator('[data-stage-focus]')).toHaveText('Read the light');
+          await expect(count === 2 ? future.locator('[data-stage-focus]') : launcher).toBeFocused();
+          const input = future.getByLabel('Four-digit sequence');
+          await input.evaluate((element) => {
+            new MutationObserver(() => {
+              if (element.hasAttribute('readonly'))
+                element.setAttribute(
+                  'data-focused-while-checking',
+                  String(document.activeElement === element),
+                );
+            }).observe(element, { attributes: true, attributeFilter: ['readonly'] });
+          });
+          const testSequence = future.getByRole('button', { name: 'Test sequence', exact: true });
+          await expect(testSequence).toBeEnabled();
+          await input.fill('12');
+          await input.press('Enter');
+          await expect(future.getByRole('alert')).toHaveText('Enter exactly four digits.');
+          await expect(input).toBeFocused();
+          await expect(input).toHaveValue('12');
+          await input.fill('0000');
+          await input.press('Enter');
+          await expect(future.getByRole('alert')).toContainText('sequence did not match');
+          await expect(future.getByRole('alert')).toBeInViewport({ ratio: 1 });
+          await expect(input).toHaveValue('0000');
+          await expect(input).toBeFocused();
+          await expect(input).toHaveAttribute('data-focused-while-checking', 'true');
+          await expect(input).toHaveAttribute('aria-invalid', 'true');
+          await expect(input).toHaveAttribute('aria-describedby', 'sequence-feedback');
+          await future.screenshot({
+            path: testInfo.outputPath('sequence-error-' + count + '-' + width + '.png'),
+          });
+          await future.getByRole('button', { name: 'Test sequence', exact: true }).click();
+          await expect(future.getByRole('alert')).toContainText('sequence did not match');
+          await expect(future.getByRole('alert')).toBeInViewport();
+          await expect(input).toBeFocused();
+          await input.fill('4792');
+          await expect(testSequence).toBeEnabled();
+          await input.press('Enter');
+          await expect(future.locator('[data-stage-focus]')).toContainText('for everyone');
+          for (const page of pages) {
+            await expect(
+              page.getByRole('button', { name: 'Stand at the door', exact: true }),
+            ).toBeEnabled();
+            await page.getByRole('button', { name: 'Stand at the door', exact: true }).focus();
+            await page.keyboard.press('Enter');
+          }
+          for (const page of pages) {
+            await expect(page.locator('.ending-contributions')).toContainText('Ada');
+            await expect(page.locator('.ending-contributions')).toContainText('connected the feed');
+            await expect(page.locator('.ending-contributions')).toContainText(
+              'entered the sequence',
+            );
+            expect(
+              await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+            ).toBe(true);
+          }
+          await expect(future.locator('.ending-contributions')).toContainText(
+            count === 2 ? 'Lin, you' : 'Sam, you',
+          );
+          await future.screenshot({
+            path: testInfo.outputPath('ending-' + count + '-' + width + '.png'),
+            fullPage: true,
+          });
+          for (const page of pages)
+            await page
+              .getByRole('button', { name: 'Swap years and play again', exact: true })
+              .click();
+          await expect(
+            future.getByRole('button', { name: 'I am ready', exact: true }),
+          ).toBeVisible();
+          await past.getByRole('button', { name: /Open relay/ }).click();
+          await past.getByLabel('Message to the other years').fill('A new year, together.');
+          await past.getByRole('button', { name: 'Send', exact: true }).click();
+          await expect(future.getByRole('button', { name: /Open relay/ })).toContainText(
+            '1 unread',
+          );
+        } finally {
+          for (const context of contexts) await context.close();
+        }
+      },
+    );

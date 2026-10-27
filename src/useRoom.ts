@@ -46,6 +46,7 @@ export function useRoom() {
   const [room, setRoom] = useState<RoomSnapshot | null>(null);
   const [connection, setConnection] = useState<Connection>('connecting');
   const [error, setError] = useState('');
+  const [errorKind, setErrorKind] = useState<GameAction['kind'] | null>(null);
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState(false);
   const [coolingDown, setCoolingDown] = useState(false);
@@ -120,6 +121,9 @@ export function useRoom() {
           firstSnapshot = false;
         } else if (message.type === 'error') {
           setError(message.message);
+          setErrorKind(
+            pendingRef.current?.type === 'action' ? pendingRef.current.action.kind : null,
+          );
           clearPending();
           if (message.fatal) {
             terminal = true;
@@ -158,6 +162,7 @@ export function useRoom() {
     }
     setRoom(null);
     setError('');
+    setErrorKind(null);
     const offline = () => {
       setConnection('reconnecting');
       socket?.close(4000, 'Device went offline.');
@@ -179,6 +184,7 @@ export function useRoom() {
   async function enter(nameInput: string, codeInput?: string) {
     setBusy(true);
     setError('');
+    setErrorKind(null);
     try {
       const name = normalizeName(nameInput);
       const code = codeInput?.replace(/\s/g, '').toUpperCase();
@@ -220,6 +226,7 @@ export function useRoom() {
     )
       return;
     setError('');
+    setErrorKind(null);
     const sequence = ackRef.current + 1;
     const message: PendingAction =
       action && room?.game
@@ -229,6 +236,7 @@ export function useRoom() {
       sessionStorage.setItem(PENDING_KEY, JSON.stringify({ playerId: session!.playerId, message }));
     } catch {
       setError('Browser storage is unavailable. Reload before sending another signal.');
+      setErrorKind(action?.kind ?? null);
       return;
     }
     pendingRef.current = message;
@@ -243,6 +251,7 @@ export function useRoom() {
     setSession(null);
     setRoom(null);
     setError('');
+    setErrorKind(null);
     setPending(false);
   }
   return {
@@ -250,8 +259,10 @@ export function useRoom() {
     room,
     connection,
     error,
+    errorKind,
     busy,
     pending,
+    pendingKind: pendingRef.current?.type === 'action' ? pendingRef.current.action.kind : null,
     coolingDown,
     enter,
     signal: () => transmit(),

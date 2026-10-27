@@ -7,6 +7,7 @@ import {
   type GameView,
   type PuzzleStage,
   type Stage,
+  type Contribution,
 } from './game-types';
 import { PUZZLES, solution } from './puzzles';
 
@@ -33,6 +34,9 @@ export interface GameData {
   relay: GameView['relay'];
   nextMessage: number;
   hints: Record<PuzzleStage, number>;
+  effect?: GameView['effect'];
+  sequenceResult?: GameView['sequenceResult'];
+  contributions?: Record<string, Contribution[]>;
 }
 export function newGame(config = 0, timed = true): GameData {
   return {
@@ -58,6 +62,9 @@ export function newGame(config = 0, timed = true): GameData {
     relay: [],
     nextMessage: 1,
     hints: { power: 0, wall: 0, door: 0 },
+    effect: null,
+    sequenceResult: null,
+    contributions: {},
   };
 }
 export function ensureGame(room: RoomData): GameData {
@@ -246,6 +253,7 @@ export function applyGameAction(
         typeof action.value === 'string' && /^[0-9]{4}$/.test(action.value),
         'Enter exactly four digits.',
       );
+      g.sequenceResult = { sequence: sequence as number, matched: action.value === solution(p) };
       if (action.value === solution(p)) {
         g.stage = 'exit';
         g.event = 'The lock releases across the fold. Everyone, stand at the door.';
@@ -330,6 +338,50 @@ export function applyGameAction(
     g.stage = 'door';
     g.event = 'The wall opens into light. Four symbols appear in 2066.';
   }
+  // A compact receipt of a real accepted puzzle action, persisted with the room.
+  // Chat, hints and presence updates must not overwrite the last physical change.
+  if (['feed', 'bridge', 'shutter', 'lens', 'code'].includes(action.kind)) {
+    const text =
+      action.kind === 'feed'
+        ? g.stage === 'wall'
+          ? 'The feed completes the circuit. The lamp in 2066 is lit.'
+          : `Feed ${g.feed} is connected. The future circuit still needs a matching bridge.`
+        : action.kind === 'bridge'
+          ? g.stage === 'wall'
+            ? 'The bridge completes the circuit. The lamp in 2066 is lit.'
+            : `The ${g.bridge?.toLowerCase()} bridge is set. The circuit does not yet reach the future lamp.`
+          : action.kind === 'shutter'
+            ? g.shutter === p.shutter
+              ? 'The cover opens a light path to the future lens. Its inscription is now readable in 1986.'
+              : 'A cover opened in 1986, but the light path is still blocked in later years.'
+            : action.kind === 'lens'
+              ? g.stage === 'door'
+                ? 'The lens sends four symbols onto the wall in 2066.'
+                : 'The lens moved, but the beam misses the projection wall in 2066.'
+              : g.sequenceResult?.matched
+                ? 'The sequence releases the doors in every year.'
+                : null;
+    if (text)
+      g.effect = {
+        id: room.revision + 1,
+        playerId: member.id,
+        name: member.name,
+        year: member.timeline,
+        text,
+      };
+    const credit = (id: string | undefined, kind: Contribution) => {
+      if (!id) return;
+      const actions = ((g.contributions ??= {})[id] ??= []);
+      if (!actions.includes(kind)) actions.push(kind);
+    };
+    if (g.stage === 'wall' && (action.kind === 'feed' || action.kind === 'bridge')) {
+      credit(room.members.find((m) => m.timeline === 1986)?.id, 'feed');
+      credit(room.members.find((m) => m.timeline === middle)?.id, 'bridge');
+    }
+    if (action.kind === 'shutter' && g.shutter === p.shutter) credit(member.id, 'shutter');
+    if (action.kind === 'lens' && g.stage === 'door') credit(member.id, 'lens');
+    if (action.kind === 'code' && g.stage === 'exit') credit(member.id, 'code');
+  }
   member.lastSequence = sequence as number;
   room.revision++;
 }
@@ -406,6 +458,15 @@ export function gameView(
     lens: member.timeline === 1986 ? null : g.lens,
     aperture: g.shutter === p.shutter,
     event: g.event,
+    effect: g.effect ?? null,
+    sequenceResult: member.timeline === 2066 ? (g.sequenceResult ?? null) : null,
+    contributions:
+      g.stage === 'won'
+        ? Object.entries(g.contributions ?? {}).map(([playerId, actions]) => ({
+            playerId,
+            actions,
+          }))
+        : [],
     relay: g.relay,
     hintLevel: level,
     hint: level ? hints[stage][level - 1] : null,
