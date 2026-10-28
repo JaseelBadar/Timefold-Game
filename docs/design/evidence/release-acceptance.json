@@ -1,0 +1,257 @@
+{
+  "date": "2026-10-29",
+  "candidate": "e6d956729cb66975a7937257f46462ed36a40627",
+  "base": "dfc1b525f49395cfbbfb02efe3179aa1c2ebc81d",
+  "branch": "integration/diorama-game",
+  "hostedCI": {
+    "run": 40746012952,
+    "status": "success",
+    "url": "https://github.com/JaseelBadar/Timefold-Game/actions/runs/40746012952"
+  },
+  "local": {
+    "typechecks": "passed",
+    "unitTests": 63,
+    "playwright": {
+      "passed": 24,
+      "failed": 0,
+      "retries": 0,
+      "duration": "2.4 minutes",
+      "transport": "real local workerd with independent browser contexts"
+    },
+    "formatting": "passed"
+  },
+  "quota": {
+    "before": {
+      "observedAt": "2026-10-28T18:32:42.896Z",
+      "viewer": {
+        "accounts": [
+          {
+            "durableObjectsInvocationsAdaptiveGroups": [
+              {
+                "dimensions": {
+                  "date": "2026-10-28",
+                  "namespaceId": "0a3951b1c47f48a3827d7676aff9812e"
+                },
+                "sum": { "requests": 28 }
+              }
+            ],
+            "workersInvocationsAdaptive": [
+              {
+                "dimensions": { "date": "2026-10-28" },
+                "sum": { "errors": 0, "requests": 6 }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-10-28T18:39:40.084Z",
+      "viewer": {
+        "accounts": [
+          {
+            "durableObjectsInvocationsAdaptiveGroups": [
+              {
+                "dimensions": {
+                  "date": "2026-10-28",
+                  "namespaceId": "0a3951b1c47f48a3827d7676aff9812e"
+                },
+                "sum": { "requests": 28 }
+              }
+            ],
+            "workersInvocationsAdaptive": [
+              {
+                "dimensions": { "date": "2026-10-28" },
+                "sum": { "errors": 0, "requests": 12 }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "caveat": "Raw analytics are delayed, are not billing equivalents, and do not verify SQLite row/storage counters."
+  },
+  "humanAcceptance": {
+    "iPhoneSafari": "pending",
+    "freshPairAndTrio": "pending"
+  },
+  "recommendation": {
+    "supervisedPreview": "GO",
+    "finalRelease": "NO-GO pending human acceptance"
+  },
+  "publicSmoke": {
+    "origin": "https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev",
+    "started": "2026-10-28T18:37:41.764Z",
+    "rooms": 1,
+    "contexts": 2,
+    "retries": 0,
+    "counts": {
+      "http": 36,
+      "api": 2,
+      "asset": 34,
+      "failedResponses": 0,
+      "browserErrors": 0,
+      "socketFrames": 21,
+      "auth": 3,
+      "action": 15,
+      "ping": 1,
+      "other": 2,
+      "external": 0
+    },
+    "checks": [
+      "two independent contexts, private gameplay, desktop and phone",
+      "refresh and explicit resume",
+      "relay, all puzzle stages, light arrival settles, wrong-code keyboard recovery, shared three-era ending, no overflow",
+      "unanimous replay swaps roles",
+      "explicit leave attempted for every context"
+    ],
+    "idleObservation": {
+      "milliseconds": 2200,
+      "http": 0,
+      "actions": 0,
+      "frames": 0
+    },
+    "passed": true,
+    "finished": "2026-10-28T18:38:00.200Z"
+  },
+  "delivery": {
+    "origin": "https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev",
+    "deployment": "3b88723b-5200-4de2-82dd-847abd38a6ef",
+    "immutable": "https://3b88723b-timefold-game.jaseel-timefold.workers.dev",
+    "tag": "e6d956729cb66975a7937257f46462ed36a40627",
+    "preview": "455ac0f1f38b4adf87416c7ad7e06e83",
+    "namespace": "0a3951b1c47f48a3827d7676aff9812e",
+    "migration": "v1",
+    "parentWorkerUnchanged": true,
+    "productionDeployedOn": null,
+    "health": 200,
+    "noindex": "noindex",
+    "tlsVerification": "Node default trusted certificate validation",
+    "immutableHome": 200,
+    "assets": [
+      {
+        "path": "favicon.svg",
+        "sha256": "3f74147d599287c8d50cd1d41ededb110f4b32b7608d4bc4ec2eb3d8410d1a35",
+        "bytes": 170
+      },
+      {
+        "path": "IBM-PLEX-SANS-LICENSE.txt",
+        "sha256": "a8b8906fa622f65203a8c4eb7b467967c7823f4445ed7f05bd378d6b9ecf9b5d",
+        "bytes": 4522
+      },
+      {
+        "path": "index.html",
+        "sha256": "d9884d26fd573ab62a959e9a28267e77e3fedcc43542fcdd043e38b0c075807f",
+        "bytes": 711
+      },
+      {
+        "path": "NEWSREADER-LICENSE.txt",
+        "sha256": "8fbd537281798f723f20c4022187367639e1472bc521a3512938709daa0ec64b",
+        "bytes": 4613
+      },
+      {
+        "path": "assets/index-C8d3sNZ-.js",
+        "sha256": "15619db2ae493e54fc1ff32f28350337d4f3aa54e525db8e4aaf3765532ecef0",
+        "bytes": 254940
+      },
+      {
+        "path": "assets/index-F35l6dqG.css",
+        "sha256": "bf9da12748a982eb0d7a0b0e7c56f1aa5830318841939d352a06b781aa07c84b",
+        "bytes": 31637
+      },
+      {
+        "path": "proof/1986-dark.webp",
+        "sha256": "7d686a217030bcb27b191c1cd08e9128a499d45431bc56b81bef3ce1e4263b7c",
+        "bytes": 206268
+      },
+      {
+        "path": "proof/1986.webp",
+        "sha256": "8b177fcb02aa3288d83893290e92f2302ee4b004c703c326cc9438982efed7ef",
+        "bytes": 320190
+      },
+      {
+        "path": "proof/2026-dark.webp",
+        "sha256": "699a226b6530f5ec48143354926da3d066b9df147426c67a5fd87f2728310d9a",
+        "bytes": 261690
+      },
+      {
+        "path": "proof/2026-lit.webp",
+        "sha256": "f2c0bf807353a2814639076031da71e0347175a50ca6972b71361b536dadce42",
+        "bytes": 262030
+      },
+      {
+        "path": "proof/2066-dark.webp",
+        "sha256": "6cfdf71fc49a9b7e2d7e4cc9cc412aae82325eaa5442d8bfd826dfce12c15c9d",
+        "bytes": 326486
+      },
+      {
+        "path": "proof/2066-lit.webp",
+        "sha256": "38f81e2faf8102e76bd7048a4d0be0793758cec9ec42ddaaa2d1b62fae489431",
+        "bytes": 316526
+      },
+      {
+        "path": "proof/fonts/alegreya-italic.woff2",
+        "sha256": "78ce3c80536c335afac4d711df274c60c9464afec0ccad8d5aa54a4a58ebd341",
+        "bytes": 23492
+      },
+      {
+        "path": "proof/fonts/alegreya-regular.woff2",
+        "sha256": "6a14986de40ee2e2fe90cc4dbb01323bc58efa90ea7246820ffac95069e18c3d",
+        "bytes": 22944
+      },
+      {
+        "path": "proof/fonts/barlow-condensed-medium.woff2",
+        "sha256": "2eb5adf106a3dc2daa0c4d393d4c5fd019ec24e47c452b3fd6ee5374d983080e",
+        "bytes": 23200
+      },
+      {
+        "path": "proof/fonts/OFL-Alegreya.txt",
+        "sha256": "0383de94cd3effe8202205a5bc0b541b0c6f882192507e58145dcf882d2ac298",
+        "bytes": 4488
+      },
+      {
+        "path": "proof/fonts/OFL-Barlow.txt",
+        "sha256": "b4cc842153e834885f3f9385ce26de4e1213d3ffbe473a6c0519e5522a8e3608",
+        "bytes": 4470
+      }
+    ]
+  },
+  "performance": {
+    "metrics": [
+      {
+        "frames": 133,
+        "meanMs": 16.665172932330833,
+        "p95Ms": 16.700000000000728,
+        "over25": 0
+      },
+      {
+        "frames": 133,
+        "meanMs": 16.66606015037594,
+        "p95Ms": 16.700000000000728,
+        "over25": 0
+      }
+    ],
+    "animationRequests": [0, 0, 0],
+    "errors": []
+  },
+  "lightArrival": [
+    {
+      "frames": 132,
+      "meanMs": 16.665909090909096,
+      "p95Ms": 16.800000000000182,
+      "over25": 0
+    },
+    {
+      "frames": 132,
+      "meanMs": 16.66586363636364,
+      "p95Ms": 16.700000000000728,
+      "over25": 0
+    },
+    {
+      "frames": 132,
+      "meanMs": 16.66560606060606,
+      "p95Ms": 16.700000000000273,
+      "over25": 0
+    }
+  ]
+}

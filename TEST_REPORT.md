@@ -1,3 +1,39 @@
+# Complete diorama release preparation — 29 October 2026
+
+**Engineering GO for the isolated preview; final-release NO-GO pending real-iPhone/Safari and fresh-player acceptance.** Exact checklist and sign-off fields: [submission/RELEASE-ACCEPTANCE.md](submission/RELEASE-ACCEPTANCE.md). Those human checks have not been run.
+
+## Candidate, CI and delivery
+
+- Integration base `dfc1b525f49395cfbbfb02efe3179aa1c2ebc81d`; verified/deployed candidate **`e6d956729cb66975a7937257f46462ed36a40627`**. Fixed the nine evidence JSON files identified by failed run `40662661013`, preserving every parsed evidence value. The integration test now formats generated JSON through the already installed Prettier dependency. No product code, dependencies, shared rules, Worker or infrastructure configuration changed in this release-preparation task.
+- **Hosted CI PASS:** [run 40746012952](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40746012952), push of that exact SHA. Both formatting and the complete gate passed. Local evidence regenerated afterward remains Prettier compliant.
+- [Live isolated preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/), [immutable deployment](https://3b88723b-timefold-game.jaseel-timefold.workers.dev/). Deployment **`3b88723b-5200-4de2-82dd-847abd38a6ef`**, number 6, **29 October 2026, 00:06:15 IST**; full source SHA is the deployment tag. Existing Preview ID `455ac0f1f38b4adf87416c7ad7e06e83`, Room namespace `0a3951b1c47f48a3827d7676aff9812e` and migration `v1` are retained. Before/after parent Worker metadata is identical, including production `deployed_on: null`.
+- Trusted HTTPS health/immutable homepage pass, health has `X-Robots-Tag: noindex`. **All 17 served files match the tested local build byte for byte**, including all six WebP plates, local fonts/licenses, JS and CSS. Entry assets: `index-C8d3sNZ-.js` / `index-F35l6dqG.css`. Worker packaging: 36.95 KiB / 10.18 KiB gzip; cloud startup 2ms.
+
+## Independent local acceptance
+
+- Both TypeScript checks, **63/63 unit tests**, production build and **24/24 Playwright tests pass**, zero retries, one complete **2.4-minute** browser run. Real local workerd/Durable Objects and independent contexts; no mocked multiplayer transport.
+- Two/three-player completion and role-swapping replay; all three eras and puzzle stages; private clues and inherited two-player clues; Relay, wrong-code keyboard recovery, focus, hints, untimed mode, 320/390px controls, refresh/offline recovery and explicit resume. Real-socket tests cover unauthenticated/forged/replayed/concurrent actions and runtime heartbeat deadlines. Virtual-day lifecycle tests preserve bounded won/empty/abandoned-room alarms and unchanged-state storage behavior.
+- Fresh integration captures cover onboarding, lobby and every stage/ending in 1986/2026/2066. Seven axe WCAG 2/2.1 A/AA scans report **zero violations**, with 1–3 items per scan requiring human review. Visually inspected desktop 1986 Wall, phone 2066 Sequence and 2026 ending, then actual public phone light/ending. Automated scans do not certify assistive-technology usability.
+- Fresh idle desktop/phone p95 frame intervals **16.7ms**, three real power-arrival samples worst p95 **16.8ms**, **zero intervals over 25ms**, and zero HTTP requests during the idle samples. Headless Chromium/rAF scheduling is not physical-phone GPU presentation; these are short samples, not load/soak evidence. All transitions in the bounded smoke settle.
+
+## ONE bounded public multiplayer smoke
+
+**PASS, one attempt, zero retries**, **00:07:41–00:08:00 IST**. One room, two independent Chromium contexts (1440px desktop and 390px touch/mobile emulation). Verified creation/join, ready/start, private view, synchronized stages, refresh/same-seat reconnect and explicit resume, Relay, light arrival, all puzzles, wrong-code keyboard recovery, three-era open-door escape, unanimous replay/role swap and no overflow. Both clients explicitly left, returned to entry and closed. No additional public room or public regression suite ran. The richer smoke was rehearsed locally; the short startup-only repository smoke was not additionally run.
+
+Measured transport: **36 HTTP/resource requests** (2 membership API + 34 document/static), **3 socket connections/authentications**, **21 outgoing frames** (3 auth, 15 actions, 1 heartbeat, 2 leaves), **zero failed HTTP responses, browser exceptions or external-origin requests**. A separate 2.2-second idle observation recorded **zero HTTP requests, actions or socket frames**. Automatic stop budgets were 100 HTTP/resource requests, 80 socket frames and 150 seconds; none triggered. Asset verification added 19 HTTP requests and no room operations. These counts are transport observations, not billing equivalents.
+
+## Quota and preserved fallbacks
+
+At **00:02:42 IST**, authenticated account-wide analytics for the current UTC day (28 October; midnight India does not reset the UTC quota) showed **28 raw Durable Object requests**, **6 Worker requests, 0 errors**. The earlier runaway-alarm fix remains byte-identical to `229c86a` in `worker/`, `shared/`, `src/useRoom.ts` and `wrangler.jsonc`; alarms select real deadlines and canonical heartbeats use runtime auto-response. The very low full-day request volume is consistent with the repair. No per-frame transport or runtime AI call exists in the integrated scene. See [request accounting](docs/REQUEST_BUDGET.md) and [Cloudflare analytics semantics](https://developers.cloudflare.com/durable-objects/observability/metrics-and-analytics/).
+
+Immediate post-smoke analytics were delayed (28 raw DO / 7 Worker / 0 errors). At **00:09:40 IST**, roughly 100 seconds after smoke cleanup, the account reported **28 raw DO / 12 Worker / 0 errors**: six additional Worker invocations, consistent with health, membership and upgrades; DO ingestion had not yet advanced. Do not interpret that unchanged DO aggregate as zero smoke activity. Successful room writes and complete gameplay show no quota block; observed traffic is bounded with no immediate anomaly. Analytics are not exact enforcement/billing counters; exact post-smoke DO totals, SQLite rows/storage and prolonged cloud lifecycle remain unverified. No quota increase or paid plan was purchased. Machine-readable observations, public request counts and all served-file hashes: [release evidence](docs/design/evidence/release-acceptance.json).
+
+The supplied fallback commit `229c86aaf17a33d0aef2f9307724b28a22adf418`, existing local `work/leave-the-light-on` ref at `a748a73742b4b5c5123abd19f2101c09ef144b7b`, all prior preview deployments and named pre-integration report stash are preserved. No production deployment, PR merge or contest submission occurred. Updated screenshots/measurements are a fresh run; prior evidence values remain in Git history. Local ignored metadata, asset hashes, bounded-smoke source/results and quota responses use `.tools/diorama-*` and `.tools/preview-metadata-diorama-*`; no session tokens are included. This task's local gate, rehearsal, deployment and public smoke had no failed attempts.
+
+Remaining release blockers are the two unsigned human acceptance gates; any reproducible core-game, privacy, recovery, mobile-control or quota defect found there also blocks promotion. Physical Android/Firefox, hardware GPU timing, sustained load, long cloud soak and active-session rollout are explicit residual risks.
+
+---
+
 # Creative refinement verification, 27 October 2026
 
 Based on remote PR head a748a73742b4b5c5123abd19f2101c09ef144b7b, including the quota repair. Added finite current/lamplight reveal and a three-era open-door ending. Existing handoffs, feedback, focus recovery, named receipts and contributions were already implemented and preserved. No Worker, protocol, puzzle or infrastructure change.

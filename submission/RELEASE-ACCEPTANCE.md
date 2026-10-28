@@ -1,0 +1,35 @@
+# TIMEFOLD final human acceptance — 29 October 2026
+
+Engineering candidate: `e6d956729cb66975a7937257f46462ed36a40627`, `integration/diorama-game`. [Hosted CI](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40746012952) passes. Use the [isolated preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/). Automated results and deployment identity: [TEST_REPORT.md](../TEST_REPORT.md).
+
+**GO for supervised preview play. Final release recommendation remains NO-GO until the two human gates below are signed off.** These checks are prepared, not executed. Chromium emulation and axe cannot certify real Safari or human comprehension.
+
+Use one short supervised room: begin as a fresh pair, then invite a third player in the replay lobby to check all three seats. Include a real iPhone running Safari and separate devices/connections. Check account usage before/after; stop on quota errors, a request surge, repeated disconnects or blocked gameplay. Explicitly Leave room on every client and close the tabs afterward. Do not run another automated public suite.
+
+## Gate 1: real iPhone / Safari
+
+- [ ] Record iPhone model, iOS/Safari version, network, viewport/orientation and date. Confirm all six room plates/fonts load; check light arrival and open-door ending for blank frames or distracting hitches.
+- [ ] Create/join by invitation, ready and start. Reach every control at narrow portrait width and in landscape, with Safari's toolbars visible. No horizontal clipping; sticky Relay must not cover clues or active controls.
+- [ ] Complete Power → Wall → Sequence → Together. Numeric keyboard must leave the input, error and submit action reachable. Enter a wrong code, retain it, correct it and escape. Check text zoom, focus visibility and usable touch targets.
+- [ ] Open/send/close Relay with the keyboard up; regain the previous control and scroll position. With VoiceOver, verify control names, private clues, stage/error announcements and dialog focus. Resolve applicable axe manual-review items; record any usability failure.
+- [ ] Refresh during play and briefly background Safari. Rejoin the same seat, preserve accepted actions, observe pause and explicitly resume together. A conservative pause after prolonged backgrounding is expected; a duplicate seat, lost progress or silent stall is a blocker.
+- [ ] Check all three ending panels/names/contributions, unanimous replay, changed roles and clean explicit leave.
+
+Sign-off: **PENDING** — tester/device/build, failures and evidence: ____________________
+
+## Gate 2: fresh-player comprehension
+
+- [ ] Let an unfamiliar pair begin without puzzle coaching. Record time to first useful action, misunderstood instructions, requests for help and any inactive player.
+- [ ] Observe that players exchange their different clues, find Relay, understand effects arriving in another year and recover from a wrong code. Record hints used and any facilitator intervention.
+- [ ] After escape, ask each player what their action changed and whether they would choose to replay. Record their words without inferring enjoyment from completion.
+- [ ] Replay in the same room with a third participant, ready all three seats and confirm everyone has a useful contribution and their own clues. Record any confusion in the unoccupied-era clue inheritance from the earlier pair round.
+
+Sign-off: **PENDING** — participants, completion/interventions, replay interest: ____________________
+
+## Exact release blockers and limits
+
+1. **OPEN:** no recorded real-iPhone Safari/VoiceOver completion of Gate 1.
+2. **OPEN:** no recorded fresh-pair/trio acceptance of Gate 2.
+3. **Conditional blocker:** any reproducible loss of private-clue isolation, authoritative progress, recoverability, reachable controls, core assets or stable quota usage found during these checks. Fix and rerun the affected local regressions before promotion.
+
+Physical Android/Firefox, hardware GPU frame presentation, sustained load, long cloud soak and active-session rollout remain unverified risks. Exact billed Durable Object/SQLite totals can lag analytics. No production release, merge or contest submission is performed by this checklist; preserve `229c86a`, the existing fallback ref, prior preview deployments and the named pre-integration stash.
