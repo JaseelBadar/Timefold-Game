@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TIMEFOLD Â· Visual approval</title>
+    <style>
+      @font-face {
+        font-family: Alegreya;
+        src: url('/proof/fonts/alegreya-regular.woff2');
+      }
+      @font-face {
+        font-family: Barlow;
+        src: url('/proof/fonts/barlow-condensed-medium.woff2');
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #101719;
+        color: #f1e6ce;
+        font:
+          19px/1.55 Alegreya,
+          Georgia,
+          serif;
+      }
+      main {
+        max-width: 1300px;
+        margin: auto;
+        padding: 36px 24px;
+      }
+      header {
+        border-bottom: 1px solid #796a52;
+        padding-bottom: 30px;
+      }
+      h1 {
+        font-size: clamp(40px, 6vw, 70px);
+        font-weight: 400;
+        line-height: 1.05;
+        margin: 20px 0;
+      }
+      h2 {
+        font-weight: 400;
+        font-size: 34px;
+        margin: 0 0 20px;
+      }
+      a {
+        color: #e4bd85;
+        text-underline-offset: 5px;
+      }
+      a:focus-visible {
+        outline: 3px solid #e4bd85;
+        outline-offset: 4px;
+      }
+      .label,
+      figcaption,
+      nav {
+        font:
+          16px/1.5 Barlow,
+          sans-serif;
+        letter-spacing: 0.06em;
+      }
+      .label {
+        color: #e4bd85;
+      }
+      p {
+        max-width: 760px;
+      }
+      nav {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        margin: 24px 0;
+      }
+      section {
+        padding: 36px 0;
+        border-bottom: 1px solid #796a526b;
+        scroll-margin-top: 20px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+        background: #1b2524;
+        padding: 16px;
+      }
+      figcaption {
+        margin-bottom: 12px;
+        color: #dbc7a5;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: 460px;
+        object-fit: contain;
+        object-position: top;
+        background: #0b1113;
+      }
+      .chapters {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .chapters img {
+        height: 260px;
+      }
+      .phone img {
+        height: 500px;
+      }
+      .note {
+        color: #c5b89e;
+        font-size: 17px;
+      }
+      .badge {
+        border-left: 3px solid #d8ac78;
+        padding-left: 18px;
+      }
+      footer {
+        padding-block: 30px;
+      }
+      @media (max-width: 720px) {
+        .grid,
+        .chapters {
+          grid-template-columns: 1fr;
+        }
+        .chapters img {
+          height: auto;
+        }
+        img {
+          height: 400px;
+        }
+        main {
+          padding: 24px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="label">TIMEFOLD / SPATIAL PRESENTATION</p>
+        <h1>Step into the room.</h1>
+        <p>
+          The approved cinematic direction, carried into an immersive backdrop, layered room
+          windows, recessed instruments and tactile controls.
+        </p>
+        <p class="badge">
+          Visual review · 29 October 2026<br />Isolated revision from 6748d3d. No deployment or
+          merge.
+        </p>
+        <nav>
+          <a href="http://127.0.0.1:8796/">Play locally</a><a href="#comparisons">Before / after</a
+          ><a href="../../../SPATIAL_REVIEW.md">Review notes</a>
+        </nav>
+        <p class="note">
+          Move the pointer across the room in the playable preview to see parallax. Phones and
+          reduced-motion devices remain still. Original 1536 × 1024 artwork; layered 2.5D
+          presentation, not new 4K assets or a freely navigable 3D world.
+        </p>
+        <p class="note">
+          Gameplay screenshots below contain clues. Click an image for full-size inspection.
+        </p>
+      </header>
+      <div id="comparisons">
+        <section>
+          <h2>Landing · desktop</h2>
+          <div class="grid">
+            <figure>
+              <figcaption>Before · approved cinematic revision</figcaption>
+              <a href="../cinematic/after/landing-desktop.png" target="_blank" rel="noopener"
+                ><img
+                  src="../cinematic/after/landing-desktop.png"
+                  alt="Landing · desktop — Before · approved cinematic revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+            <figure>
+              <figcaption>After · spatial revision</figcaption>
+              <a href="landing-desktop.png" target="_blank" rel="noopener"
+                ><img
+                  src="landing-desktop.png"
+                  alt="Landing · desktop — After · spatial revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+          </div>
+        </section>
+        <section>
+          <h2>Landing · phone</h2>
+          <div class="grid">
+            <figure>
+              <figcaption>Before · approved cinematic revision</figcaption>
+              <a href="../cinematic/after/landing-mobile.png" target="_blank" rel="noopener"
+                ><img
+                  src="../cinematic/after/landing-mobile.png"
+                  alt="Landing · phone — Before · approved cinematic revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+            <figure>
+              <figcaption>After · spatial revision</figcaption>
+              <a href="landing-mobile.png" target="_blank" rel="noopener"
+                ><img
+                  src="landing-mobile.png"
+                  alt="Landing · phone — After · spatial revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+          </div>
+        </section>
+        <section>
+          <h2>Opening · desktop</h2>
+          <div class="grid">
+            <figure>
+              <figcaption>Before · approved cinematic revision</figcaption>
+              <a href="../cinematic/after/opening-1-desktop.png" target="_blank" rel="noopener"
+                ><img
+                  src="../cinematic/after/opening-1-desktop.png"
+                  alt="Opening · desktop — Before · approved cinematic revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+            <figure>
+              <figcaption>After · spatial revision</figcaption>
+              <a href="opening-1-desktop.png" target="_blank" rel="noopener"
+                ><img
+                  src="opening-1-desktop.png"
+                  alt="Opening · desktop — After · spatial revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+          </div>
+        </section>
+        <section>
+          <h2>How to play · phone</h2>
+          <div class="grid">
+            <figure>
+              <figcaption>Before · approved cinematic revision</figcaption>
+              <a
+                href="../cinematic/after/opening-2-mobile-reading.png"
+                target="_blank"
+                rel="noopener"
+                ><img
+                  src="../cinematic/after/opening-2-mobile-reading.png"
+                  alt="How to play · phone — Before · approved cinematic revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+            <figure>
+              <figcaption>After · spatial revision</figcaption>
+              <a href="opening-2-mobile-reading.png" target="_blank" rel="noopener"
+                ><img
+                  src="opening-2-mobile-reading.png"
+                  alt="How to play · phone — After · spatial revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+          </div>
+        </section>
+        <section>
+          <h2>Lobby · desktop</h2>
+          <div class="grid">
+            <figure>
+              <figcaption>Before · approved cinematic revision</figcaption>
+              <a href="../cinematic/after/lobby-1986.png" target="_blank" rel="noopener"
+                ><img
+                  src="../cinematic/after/lobby-1986.png"
+                  alt="Lobby · desktop — Before · approved cinematic revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+            <figure>
+              <figcaption>After · spatial revision</figcaption>
+              <a href="lobby-1986.png" target="_blank" rel="noopener"
+                ><img
+                  src="lobby-1986.png"
+                  alt="Lobby · desktop — After · spatial revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+          </div>
+        </section>
+        <section>
+          <h2>Power · desktop</h2>
+          <div class="grid">
+            <figure>
+              <figcaption>Before · approved cinematic revision</figcaption>
+              <a href="../cinematic/after/power-1986.png" target="_blank" rel="noopener"
+                ><img
+                  src="../cinematic/after/power-1986.png"
+                  alt="Power · desktop — Before · approved cinematic revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+            <figure>
+              <figcaption>After · spatial revision</figcaption>
+              <a href="power-1986.png" target="_blank" rel="noopener"
+                ><img
+                  src="power-1986.png"
+                  alt="Power · desktop — After · spatial revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+          </div>
+        </section>
+        <section>
+          <h2>Wall · desktop</h2>
+          <div class="grid">
+            <figure>
+              <figcaption>Before · approved cinematic revision</figcaption>
+              <a href="../cinematic/after/wall-2026.png" target="_blank" rel="noopener"
+                ><img
+                  src="../cinematic/after/wall-2026.png"
+                  alt="Wall · desktop — Before · approved cinematic revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+            <figure>
+              <figcaption>After · spatial revision</figcaption>
+              <a href="wall-2026.png" target="_blank" rel="noopener"
+                ><img
+                  src="wall-2026.png"
+                  alt="Wall · desktop — After · spatial revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+          </div>
+        </section>
+        <section>
+          <h2>Sequence · phone</h2>
+          <div class="grid">
+            <figure>
+              <figcaption>Before · approved cinematic revision</figcaption>
+              <a href="../cinematic/after/sequence-2066.png" target="_blank" rel="noopener"
+                ><img
+                  src="../cinematic/after/sequence-2066.png"
+                  alt="Sequence · phone — Before · approved cinematic revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+            <figure>
+              <figcaption>After · spatial revision</figcaption>
+              <a href="sequence-2066.png" target="_blank" rel="noopener"
+                ><img
+                  src="sequence-2066.png"
+                  alt="Sequence · phone — After · spatial revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+          </div>
+        </section>
+        <section>
+          <h2>Escape · phone</h2>
+          <div class="grid">
+            <figure>
+              <figcaption>Before · approved cinematic revision</figcaption>
+              <a href="../cinematic/after/escape-2066.png" target="_blank" rel="noopener"
+                ><img
+                  src="../cinematic/after/escape-2066.png"
+                  alt="Escape · phone — Before · approved cinematic revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+            <figure>
+              <figcaption>After · spatial revision</figcaption>
+              <a href="escape-2066.png" target="_blank" rel="noopener"
+                ><img
+                  src="escape-2066.png"
+                  alt="Escape · phone — After · spatial revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+          </div>
+        </section>
+        <section>
+          <h2>Ending · desktop</h2>
+          <div class="grid">
+            <figure>
+              <figcaption>Before · approved cinematic revision</figcaption>
+              <a href="../cinematic/after/ending-1986.png" target="_blank" rel="noopener"
+                ><img
+                  src="../cinematic/after/ending-1986.png"
+                  alt="Ending · desktop — Before · approved cinematic revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+            <figure>
+              <figcaption>After · spatial revision</figcaption>
+              <a href="ending-1986.png" target="_blank" rel="noopener"
+                ><img
+                  src="ending-1986.png"
+                  alt="Ending · desktop — After · spatial revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+          </div>
+        </section>
+        <section>
+          <h2>Ending · phone</h2>
+          <div class="grid">
+            <figure>
+              <figcaption>Before · approved cinematic revision</figcaption>
+              <a href="../cinematic/after/ending-2066.png" target="_blank" rel="noopener"
+                ><img
+                  src="../cinematic/after/ending-2066.png"
+                  alt="Ending · phone — Before · approved cinematic revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+            <figure>
+              <figcaption>After · spatial revision</figcaption>
+              <a href="ending-2066.png" target="_blank" rel="noopener"
+                ><img
+                  src="ending-2066.png"
+                  alt="Ending · phone — After · spatial revision"
+                  loading="lazy"
+              /></a>
+            </figure>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <p>
+          Original artwork, puzzle rules, private clues, multiplayer authority and production
+          configuration are preserved. Local verification and device limits are recorded in
+          TEST_REPORT.md.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

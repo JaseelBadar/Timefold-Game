@@ -308,3 +308,28 @@ Final local Chromium observations: opening chapter p95 16.7–16.8 ms across six
 Final build: JS 259.74 kB raw / 80.88 kB gzip; CSS 42.16 kB raw / 10.05 kB gzip. Compared with the previous recorded build, compressed JS increases about 1.28 kB and CSS about 2.08 kB. The room/font payload is unchanged. Node 24.22.1 and Chromium 156.0.8078.4 were used locally. The bundled Node entry points ran the same checks as `npm run check`; the npm command shim was unavailable in the restricted shell. Local browser/server commands required access outside the restricted shell to reach loopback. The first new-test failures were harness issues (CSP-compatible axe injection, innerText comparison and a preference-reset race), corrected before the passing run. No security headers were relaxed.
 
 **Visual approval pending. No deployment, merge, production change or submission.** Help leaves an active timer running and says to use Pause if needed. Real iPhone/Safari, Firefox, screen-reader usability, fresh-player comprehension/enjoyment and production-edge acceptance remain unverified release gates.
+
+# Spatial presentation revision — 29 October 2026, 05:16 IST
+
+Branch `revision/spatial-presentation` starts from the approved cinematic revision `6748d3d`. The landing and full game now share an era backdrop, layered observation windows, physical cases, recessed controls and engraved typography. A browser-only Still scene preference disables parallax. Original artwork/fonts, shared rules, Worker authority, private clue projection, dependencies and deployment configuration are unchanged. No deployment, merge or public room was used.
+
+**Final local gate: PASS.** Repository-wide Prettier, both TypeScript checks, all **63 unit tests**, production build and **30 browser tests**, zero retries. The final browser suite took **2.8 minutes**. Real independent browser contexts exercised complete two/three-player games, all eras/puzzles/ending, private clues, Relay, mobile touch, keyboard, invitation entry, recovery/reconnect, replay and adversarial transport cases. The two new spatial cases verify actual rendered translation, bounded input-driven motion, no idle animation, persisted Still scene, device reduced motion and touch/narrow behavior. The opening checks wait for decoded artwork before screenshots and for modal focus restoration before keyboard activation; the scroll-restoration assertion remains intact.
+
+**13 axe WCAG A/AA scans: zero violations.** Inspected the desktop opening and landing, phone landing/lobby/sequence and complete-game evidence. The gallery has 44 valid image links. [Spatial review and comparison gallery](docs/SPATIAL_REVIEW.md) retain the prior approved evidence as the before version.
+
+Final local headless Chromium measurements:
+
+| Sample                                              | Measured result                                                                       |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Pointer-driven landing parallax, decoded artwork    | 115 measured intervals; p95 16.7 ms; maximum 16.8 ms; zero above 25 ms; no long tasks |
+| Finite lighting arrival, three independent contexts | 133 intervals per context; p95 16.7–16.8 ms; zero above 25 ms                         |
+| Settled desktop/phone room                          | 133 intervals per context; p95 16.7–16.8 ms; zero above 25 ms                         |
+| Idle behavior                                       | No running scene animations; zero sampled animation HTTP requests; no page errors     |
+
+Evidence: `docs/design/evidence/spatial/depth-performance.json`, `lighting-performance.json`, `performance.json`. These bounded measurements meet the local 60 Hz target; they are not a guarantee of zero dropped frames on every device. Cold-start rendering, physical phones, Safari/Firefox, actual screen readers and fresh-player comprehension/enjoyment remain release checks. The original plates are 1536 × 1024; this is layered 2.5D presentation, not native 4K artwork or a rebuilt 3D world.
+
+Final build: JavaScript **261.98 kB raw / 81.50 kB gzip**, CSS **52.12 kB raw / 12.30 kB gzip**. Combined gzip growth over the approved cinematic revision is approximately **2.87 kB**. No new asset files, fonts or dependencies.
+
+Earlier development runs found costly whole-image perspective motion, native Relay positioning overridden by a material rule, and incomplete nested-scene sizing that enlarged phone lobby images. Those were corrected; the final implementation uses small planar translation behind a fixed frame and bounded opacity compositing. One intermediate run also encountered a screenshot file-open error, and another exposed a help-test race between Relay close/focus restoration and automatic click scrolling. The final clean run above follows these corrections; earlier failures are not counted as passes. Hosted CI is triggered by the isolated branch push and is reported separately in the handoff.
+
+---

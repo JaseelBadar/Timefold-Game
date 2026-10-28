@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { RoomScene } from './RoomScene';
+import { SceneMotionControl } from './SceneDepth';
 
 const SEEN_KEY = 'timefold.opening.v1';
 const chapters = [
@@ -165,6 +166,7 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
                 : 'No fast hands needed. Just each other.'}{' '}
               Replay this guide anytime from How to play.
             </p>
+            <SceneMotionControl />
           </section>
         </div>
       </dialog>

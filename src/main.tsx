@@ -4,9 +4,13 @@ import { App } from './App';
 import './styles.css';
 import './game-diorama.css';
 import './opening-guide.css';
+import './spatial.css';
+import { SceneDepthProvider } from './SceneDepth';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <SceneDepthProvider>
+      <App />
+    </SceneDepthProvider>
   </StrictMode>,
 );

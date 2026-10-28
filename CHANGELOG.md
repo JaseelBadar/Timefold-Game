@@ -1,5 +1,11 @@
 # Changelog
 
+## Spatial presentation revision, 2026-10-29
+
+- Extend the approved cinematic direction with an immersive room backdrop, layered parallax, physical frames, recessed stations, tactile controls and engraved type across entry, opening, lobby, gameplay, Relay and ending.
+- Add a persistent Still scene preference. Pointer motion is bounded and input-driven; touch and reduced motion remain still. Preserve native Relay positioning and keyboard/scroll restoration.
+- Reuse all original plates and fonts without new dependencies. Record before/after evidence, local performance, accessibility and full regression results. No deployment or merge.
+
 ## Cinematic field guide and interface revision, 2026-10-29
 
 - Add an optional three-chapter opening using the original diorama plates: different years, complementary private clues, two/three-player roles and Relay. Add replayable How to play in every phase, skip/Escape, focus restoration and reduced motion. Invitations and restored sessions bypass automatic opening.

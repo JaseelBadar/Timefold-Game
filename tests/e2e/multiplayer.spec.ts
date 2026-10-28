@@ -166,6 +166,7 @@ test('untimed, deliberate hint reveal, keyboard and 320px reduced motion complet
   try {
     const code = await create(a);
     await join(b, code, 'Lin');
+    expect(await b.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await a.getByLabel('Untimed play', { exact: false }).click();
     await expect(a.getByLabel('Untimed play', { exact: false })).toBeChecked();
     for (const p of [a, b])

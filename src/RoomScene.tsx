@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import type { GameView } from '../shared/game-types';
 import type { Timeline } from '../shared/protocol';
+import { useSceneDepth } from './SceneDepth';
 const glyphs = { SUN: '☼', WAVE: '≋', LEAF: '♧', STAR: '✧' };
 export const RoomScene = memo(function RoomScene({
   year = 1986,
@@ -11,6 +12,7 @@ export const RoomScene = memo(function RoomScene({
   game?: GameView;
   preview?: boolean;
 }) {
+  const depth = useSceneDepth();
   const lit =
     preview ||
     game?.stage === 'won' ||
@@ -27,73 +29,79 @@ export const RoomScene = memo(function RoomScene({
   const selected = game?.shutter;
   return (
     <div
-      className={`room-scene diorama room-${year} ${lit ? 'is-lit' : ''} ${open ? 'is-open' : ''}`}
+      ref={depth}
+      className={`room-scene diorama scene-stage room-${year} ${lit ? 'is-lit' : ''} ${open ? 'is-open' : ''}`}
       data-year={year}
       data-lit={lit}
       role="img"
       aria-label={`Observation room in ${year}. ${open ? 'The door is open.' : projected ? 'A beam crosses the wall.' : lit ? 'The lamp is lit.' : 'The lamp is dark.'}`}
     >
-      <img
-        src={preview ? light : dark}
-        width="1536"
-        height="1024"
-        alt=""
-        decoding="async"
-        fetchPriority={preview ? 'auto' : 'high'}
-      />
-      {!preview && (
-        <img
-          src={light}
-          width="1536"
-          height="1024"
-          alt=""
-          decoding="async"
-          className={`lit-plate ${lit ? 'visible' : ''}`}
-        />
-      )}
-      {selected != null && (
-        <div
-          className="physical-aperture"
-          style={{
-            left: `${42 + (selected % 3) * 6.9}%`,
-            top: `${20 + Math.floor(selected / 3) * 10.9}%`,
-          }}
-        >
-          <span
-            className="cover-leaf"
-            style={{
-              backgroundImage: `url(${light})`,
-              backgroundPosition: `${(42 + (selected % 3) * 6.9) / 0.936}% ${(20 + Math.floor(selected / 3) * 10.9) / 0.9}%`,
-            }}
+      <div className="scene-rig">
+        <div className="scene-world">
+          <img
+            src={preview ? light : dark}
+            width="1536"
+            height="1024"
+            alt=""
+            decoding="async"
+            fetchPriority={preview ? 'auto' : 'high'}
           />
-          <span className={game?.aperture && lit ? 'aperture-light' : ''} />
+          {!preview && (
+            <img
+              src={light}
+              width="1536"
+              height="1024"
+              alt=""
+              decoding="async"
+              className={`lit-plate ${lit ? 'visible' : ''}`}
+            />
+          )}
+          {selected != null && (
+            <div
+              className="physical-aperture"
+              style={{
+                left: `${42 + (selected % 3) * 6.9}%`,
+                top: `${20 + Math.floor(selected / 3) * 10.9}%`,
+              }}
+            >
+              <span
+                className="cover-leaf"
+                style={{
+                  backgroundImage: `url(${light})`,
+                  backgroundPosition: `${(42 + (selected % 3) * 6.9) / 0.936}% ${(20 + Math.floor(selected / 3) * 10.9) / 0.9}%`,
+                }}
+              />
+              <span className={game?.aperture && lit ? 'aperture-light' : ''} />
+            </div>
+          )}
+          {projected && <div className="optical-path" aria-hidden="true" />}
+          {game?.clues.projection && projected && (
+            <div className="wall-projection" aria-hidden="true">
+              {game.clues.projection.map((s, i) => (
+                <span key={i}>{glyphs[s]}</span>
+              ))}
+            </div>
+          )}
+          {open && (
+            <div className="physical-door">
+              <div className="door-leaf" style={{ backgroundImage: `url(${light})` }} />
+            </div>
+          )}
+          {!preview && (
+            <span className="scene-state" aria-hidden="true">
+              {year} ·{' '}
+              {open
+                ? 'A way out, together'
+                : projected
+                  ? 'The light finds a path'
+                  : lit
+                    ? 'Current restored'
+                    : 'Awaiting current'}
+            </span>
+          )}
         </div>
-      )}
-      {projected && <div className="optical-path" aria-hidden="true" />}
-      {game?.clues.projection && projected && (
-        <div className="wall-projection" aria-hidden="true">
-          {game.clues.projection.map((s, i) => (
-            <span key={i}>{glyphs[s]}</span>
-          ))}
-        </div>
-      )}
-      {open && (
-        <div className="physical-door">
-          <div className="door-leaf" style={{ backgroundImage: `url(${light})` }} />
-        </div>
-      )}
-      {!preview && (
-        <span className="scene-state" aria-hidden="true">
-          {year} ·{' '}
-          {open
-            ? 'A way out, together'
-            : projected
-              ? 'The light finds a path'
-              : lit
-                ? 'Current restored'
-                : 'Awaiting current'}
-        </span>
-      )}
+        <div className="scene-rim" aria-hidden="true" />
+      </div>
     </div>
   );
 });

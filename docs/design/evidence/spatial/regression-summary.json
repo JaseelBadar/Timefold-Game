@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-29",
+  "branch": "revision/spatial-presentation",
+  "base": "6748d3d",
+  "localGate": "passed",
+  "format": "passed",
+  "typechecks": 2,
+  "unitTests": 63,
+  "browserTests": 30,
+  "browserRetries": 0,
+  "browserDurationMinutes": 2.8,
+  "accessibilityScans": 13,
+  "accessibilityViolations": 0,
+  "newDependencies": 0,
+  "newArtwork": 0,
+  "deployed": false,
+  "merged": false,
+  "limits": "Local Chromium and viewport emulation; physical-device, cross-browser and human acceptance remain."
+}

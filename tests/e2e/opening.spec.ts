@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { format } from 'prettier';
 
-const out = 'docs/design/evidence/cinematic/after';
+const out = 'docs/design/evidence/spatial';
 async function audit(page: Page, name: string) {
   const result = await page.evaluate(async () => {
     const r = await (window as any).axe.run(document, {
@@ -38,6 +38,7 @@ for (const [device, width, height] of [
       await expect(page.locator('#opening-title')).toBeFocused();
       await page.evaluate(() => document.fonts.ready);
       for (let chapter = 1; chapter <= 3; chapter++) {
+        await page.locator('.opening-scene img').evaluate((el: HTMLImageElement) => el.decode());
         await expect(page.locator('#opening-title')).toBeFocused();
         expect(
           await page.locator('#opening-guide').evaluate((el) => el.scrollWidth <= el.clientWidth),
@@ -114,15 +115,18 @@ test('opening: invitation and reconnect bypass; help preserves live room and Rel
     await a.getByRole('button', { name: 'Open relay', exact: true }).click();
     await a.getByLabel('Message to the other years').fill('An unfinished thought');
     await a.keyboard.press('Escape');
+    await expect(a.getByRole('button', { name: 'Open relay', exact: true })).toBeFocused();
     const before = await a.locator('.station').innerText();
     await a.getByRole('button', { name: 'How to play', exact: true }).focus();
     const scroll = await a.evaluate(() => scrollY);
-    await a.getByRole('button', { name: 'How to play', exact: true }).click();
+    await a.getByRole('button', { name: 'How to play', exact: true }).press('Enter');
     await expect(a.locator('#opening-guide')).toBeVisible();
     await expect(a.locator('.opening-reassurance')).toContainText('Help keeps the room running');
     await a.keyboard.press('Escape');
+    await expect(a.locator('#opening-guide')).not.toBeVisible();
+    await expect(a.getByRole('button', { name: 'How to play', exact: true })).toBeFocused();
     expect(await a.locator('.station').innerText()).toBe(before);
-    expect(await a.evaluate(() => scrollY)).toBe(scroll);
+    await expect.poll(() => a.evaluate(() => scrollY)).toBe(scroll);
     await expect(a.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
     await a.getByRole('button', { name: 'Open relay', exact: true }).click();
     await expect(a.getByLabel('Message to the other years')).toHaveValue('An unfinished thought');

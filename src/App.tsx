@@ -10,6 +10,7 @@ import {
 import { useRoom } from './useRoom';
 import { RoomScene } from './RoomScene';
 import { OpeningGuide } from './OpeningGuide';
+import { SceneMotionControl } from './SceneDepth';
 
 const eras = { 1986: 'The beginning', 2026: 'The repair', 2066: 'What remains' };
 const stages = {
@@ -547,7 +548,7 @@ export function App() {
   const unread = view?.relay.filter((m) => m.id > unreadAt && m.name !== me?.name).length ?? 0;
   const act = (a: GameAction) => game.act(a);
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-era={year}>
       <header className="masthead">
         <a href="/" className="brand" aria-label="TIMEFOLD home">
           <svg width="25" height="29" viewBox="0 0 25 29" aria-hidden="true">
@@ -617,6 +618,7 @@ export function App() {
                   <span>ANY PHONE OR LAPTOP</span>
                   <span>NO ACCOUNT</span>
                 </div>
+                <SceneMotionControl />
               </div>
               <div className="landing-art">
                 <div className="art-caption">
@@ -1003,6 +1005,7 @@ export function App() {
                       </div>
                       <details className="settings">
                         <summary>Comfort and recovery</summary>
+                        <SceneMotionControl />
                         <label className="check-label">
                           <input
                             type="checkbox"

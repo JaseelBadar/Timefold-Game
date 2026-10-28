@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { format } from 'prettier';
 import { skipOpening } from './guide-helpers';
-const out = 'docs/design/evidence/cinematic/after';
+const out = 'docs/design/evidence/spatial';
 const auditIssues: unknown[] = [];
 async function evidence(name: string, data: unknown) {
   await writeFile(`${out}/${name}.json`, await format(JSON.stringify(data), { parser: 'json' }));
