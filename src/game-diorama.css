@@ -880,9 +880,6 @@ summary:focus-visible {
 .ending-line {
   font-family: Alegreya, serif;
 }
-html {
-  scroll-padding-top: 80px;
-}
 .wall-grid,
 .wall-grid > * {
   scroll-margin-top: 80px;

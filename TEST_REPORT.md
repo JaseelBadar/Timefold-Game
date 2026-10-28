@@ -244,3 +244,15 @@ Scripted correctness checks are not human evidence of enjoyment, comprehension, 
 - Replay has three authored configurations and rotated roles. It is finite content, not demonstrated long-term replayability.
 
 See `docs/STATUS.md` for design differences, operational state, and next release actions.
+
+## Approved diorama complete-game integration — 28 October 2026
+
+Base: protected remote release candidate 229c86a. Experimental 263b432 was pushed and verified before implementation; integration is isolated on integration/diorama-game. The actual multiplayer application uses six approved-direction room plates across 1986/2026/2066, local typography and material controls. No shared or worker code changed. Original uncommitted report edits remain preserved in a named stash.
+
+Both typechecks, all 63 unit tests and the production build passed. The integration browser suite has 24 tests. It includes real independent contexts for two/three-player completion, private clues, Relay, hints, timer modes, recovery, anti-cheat, concurrent actions, replay, keyboard focus and compact layouts. The new audit traverses all three years through every stage and ending, with seven axe WCAG A/AA scans, no violations, real screenshot evidence and private-projection assertions. Final full-suite result is recorded in docs/design/evidence/integration/regression-summary.json.
+
+Inspected actual onboarding, 2026 Wall, 2066 phone sequence and shared personalized ending screenshots. Fixed lobby/Relay text contrast, inherited phone image height limits, and sticky Relay clearance without disrupting scroll restoration. The SVG-specific ending assertion was updated to the accessible image contract.
+
+Six runtime room plates total 1,693,190 bytes; three local fonts total 69,636 bytes. JS is about 254.94 kB raw / 79.60 kB gzip, CSS about 31.63 kB raw / 7.97 kB gzip. Three actual lighting-transition samples and two settled frame samples measured p95 16.8 ms with no interval over 25 ms; no HTTP requests occurred during settled animation observation. Frame observations are headless desktop Chrome evidence, not real-device GPU certification. No visual code creates transport messages, runtime AI requests or continuous animation loops. Reduced motion follows the device preference.
+
+See docs/DIORAMA_INTEGRATION.md for source/asset details, exact scope and remaining release checks. Real phones, Safari/Firefox, screen readers, long soak and production edge operation remain unverified. No deployment, merge, force push or public load testing occurred.

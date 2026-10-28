@@ -1,0 +1,62 @@
+{
+  "base": "229c86a",
+  "branch": "integration/diorama-game",
+  "browser": "Chrome 156.0.8078.47",
+  "typechecks": "app and worker passed",
+  "unitTests": 63,
+  "productionBuild": "passed",
+  "fullBrowserSuite": {
+    "startTime": "2026-10-28T09:10:40.782Z",
+    "duration": 139378.351,
+    "expected": 24,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "accessibility": [
+    {
+      "file": "accessibility-ending-phone.json",
+      "violations": 0,
+      "passes": 22,
+      "manualReviewItems": 3
+    },
+    {
+      "file": "accessibility-lobby-phone.json",
+      "violations": 0,
+      "passes": 22,
+      "manualReviewItems": 3
+    },
+    {
+      "file": "accessibility-onboarding.json",
+      "violations": 0,
+      "passes": 25,
+      "manualReviewItems": 1
+    },
+    {
+      "file": "accessibility-power.json",
+      "violations": 0,
+      "passes": 23,
+      "manualReviewItems": 3
+    },
+    {
+      "file": "accessibility-relay-phone.json",
+      "violations": 0,
+      "passes": 18,
+      "manualReviewItems": 1
+    },
+    {
+      "file": "accessibility-sequence-phone.json",
+      "violations": 0,
+      "passes": 26,
+      "manualReviewItems": 3
+    },
+    {
+      "file": "accessibility-wall-phone.json",
+      "violations": 0,
+      "passes": 23,
+      "manualReviewItems": 3
+    }
+  ],
+  "sharedAndWorkerChanges": 0,
+  "productionDeployment": false
+}
