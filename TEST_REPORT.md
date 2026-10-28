@@ -10,6 +10,10 @@ Recovered the saved `0c6b8eb` checkpoint on `design/cinematic-room`; compared ag
 
 Performance comparison and final evidence are recorded in `docs/design/FINAL-PASS.md`.
 
+Matched same-host performance: all scenarios have worst p95 at or below 16.8ms; unthrottled desktop/phone have zero intervals over 25ms in both builds. CPU4 light intervals over 25ms remain 2 → 2; ending 4 → 3, worst interval 100 → 50.1ms. No meaningful regression observed; this measures browser scheduling with SwiftShader, not physical 60 FPS. Entry assets increase 1,733 gzip bytes (1.96%). All measured animations settle, with no visual-only outgoing socket messages.
+
+Final formatting and production rebuild preserve the tested entry fingerprints (`index-BfVBfth2.js`, `index-DUe_9mky.css`). Explicit JSX whitespace keeps the mobile heading separator stable through formatting.
+
 ---
 
 # Creative refinement verification, 27 October 2026

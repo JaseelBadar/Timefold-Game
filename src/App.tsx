@@ -632,7 +632,7 @@ export function App() {
               <div className="entry-heading">
                 <p className="eyebrow">FIND YOUR PEOPLE</p>
                 <h2>
-                  A room for you. <br /> A code for them.
+                  {'A room for you.'} <br /> A code for them.
                 </h2>
                 <p>
                   Sit together, use a call, or type in the relay.
