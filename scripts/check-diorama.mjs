@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test';
 import { mkdir, writeFile, readdir, stat } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const base = process.env.DIORAMA_URL || 'http://127.0.0.1:5174';
-const out = 'docs/design/evidence/diorama';
+const out = 'docs/design/evidence/diorama-interface';
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({
   headless: true,
@@ -25,7 +25,9 @@ for (const size of [
   page.on('request', (r) => requests.push(r.url()));
   await page.goto(base + '/proof.html');
   await page.locator('.loading').waitFor({ state: 'detached' });
+  await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: `${out}/${size.name}-1986.png`, fullPage: true });
+  await page.getByRole('button', { name: 'Current', exact: true }).click();
   await page.getByRole('button', { name: /^2066/ }).click();
   await page.waitForTimeout(1300);
   await page.screenshot({ path: `${out}/${size.name}-2066-dark.png`, fullPage: true });
@@ -84,15 +86,13 @@ for (const size of [
     });
   }
   assert.equal(requests.length, requestCount, 'No interaction or animation network requests');
-  const images = await page
-    .locator('img')
-    .evaluateAll((imgs) =>
-      imgs.map((i) => ({
-        width: i.naturalWidth,
-        height: i.naturalHeight,
-        loaded: i.complete && i.naturalWidth > 0,
-      })),
-    );
+  const images = await page.locator('img').evaluateAll((imgs) =>
+    imgs.map((i) => ({
+      width: i.naturalWidth,
+      height: i.naturalHeight,
+      loaded: i.complete && i.naturalWidth > 0,
+    })),
+  );
   assert(images.every((i) => i.loaded));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const duration = await page
@@ -100,8 +100,16 @@ for (const size of [
     .first()
     .evaluate((e) => getComputedStyle(e).transitionDuration);
   assert.equal(duration, '0s');
-  await page.getByRole('button', { name: 'Reset study' }).click();
+  await page.getByRole('button', { name: 'Begin again' }).click();
   assert.equal(await page.locator('.room-frame').getAttribute('data-powered'), 'false');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.inspector').isVisible(), false);
+  assert.equal(
+    await page.locator('.notes-toggle').evaluate((e) => e === document.activeElement),
+    true,
+  );
+  await page.getByRole('button', { name: 'Field notes', exact: true }).click();
+  assert.equal(await page.locator('.inspector').isVisible(), true);
   const badOrigins = requests.filter((url) => !url.startsWith(base));
   assert.deepEqual(badOrigins, []);
   assert.deepEqual(errors, []);
@@ -119,8 +127,28 @@ for (const size of [
   });
   await context.close();
 }
-for (const file of await readdir('public/proof'))
-  evidence.assets.push({ file, bytes: (await stat('public/proof/' + file)).size });
+for (const viewport of [
+  { width: 320, height: 568 },
+  { width: 844, height: 390 },
+]) {
+  const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
+  await page.goto(base + '/proof.html');
+  await page.locator('.loading').waitFor({ state: 'detached' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.getByRole('button', { name: 'Current', exact: true }).click();
+  await page.getByRole('button', { name: 'C', exact: true }).click();
+  assert.equal(
+    await page.getByRole('button', { name: 'C', exact: true }).getAttribute('aria-pressed'),
+    'true',
+  );
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await page.screenshot({ path: `${out}/compact-${viewport.width}.png`, fullPage: true });
+  await page.close();
+}
+for (const file of await readdir('public/proof', { recursive: true })) {
+  const info = await stat('public/proof/' + file);
+  if (info.isFile()) evidence.assets.push({ file, bytes: info.size });
+}
 await writeFile(`${out}/measurements.json`, JSON.stringify(evidence, null, 2) + '\n');
 await browser.close();
 console.log(JSON.stringify(evidence, null, 2));

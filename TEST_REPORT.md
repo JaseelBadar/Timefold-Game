@@ -277,3 +277,10 @@ Branch `experiment/room-diorama`, separate `/proof.html`. App and worker typeche
 Six transition samples (three per viewport) recorded p95 frame interval 16.7 ms and no intervals above 25 ms. This is headless Chrome requestAnimationFrame evidence on this computer, not a real phone/GPU presentation benchmark. Three runtime WebPs total 963,202 bytes; source PNGs are retained separately. Reduced motion resolves at 0s. No deployed resources or production branches were changed.
 
 See `docs/design/DIORAMA_PROOF.md` and `docs/design/evidence/diorama/measurements.json`. The artwork is original generated raster imagery, not modeled 3D. Physical cover/lens/door articulation and real-device testing remain incomplete. Existing user changes earlier in this report were preserved.
+
+
+## Diorama interface revision, 28 October 2026
+
+Replaced editorial framing with a full-screen room, custom type treatment, local Alegreya/Barlow Condensed fonts, copper rotary terminals, a dismissible maintenance slip and object navigation. Portrait play pans to objects and reframes the lamp on power restoration. Notes preserve state, close with Escape and restore focus.
+
+Both typechecks, 67 unit tests, production build and all 25 local-workerd Playwright regression tests passed. The proof-specific check completed both era/puzzle flows on desktop and phone, invalid-input feedback, reset, notes focus, reduced motion and no interaction requests. Compact 320×568 and 844×390 controls/overflow checks passed. Final desktop frame samples have p95 16.7, 16.8 and 25.0 ms with seven intervals over 25 ms in total; all three phone-viewport samples have p95 16.7 ms and no intervals over 25 ms. Earlier samples were steadier. This is headless desktop-browser evidence, not physical phone/GPU testing or a constant-60-FPS guarantee. Three local webfonts add 69,636 bytes. Evidence: `docs/design/evidence/diorama-interface/`. No deployment, remote API integration or release branch change.

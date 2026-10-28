@@ -1,0 +1,140 @@
+{
+  "browser": "156.0.8078.47",
+  "base": "http://127.0.0.1:5175",
+  "results": [
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "frameRuns": [
+        {
+          "frames": 201,
+          "meanMs": 10.94577114427861,
+          "p95Ms": 16.700000000000728,
+          "over25ms": 0
+        },
+        {
+          "frames": 162,
+          "meanMs": 13.534567901234565,
+          "p95Ms": 16.80000000000109,
+          "over25ms": 1
+        },
+        {
+          "frames": 132,
+          "meanMs": 16.692424242424238,
+          "p95Ms": 25,
+          "over25ms": 6
+        }
+      ],
+      "images": [
+        {
+          "width": 1536,
+          "height": 1024,
+          "loaded": true
+        },
+        {
+          "width": 1536,
+          "height": 1024,
+          "loaded": true
+        },
+        {
+          "width": 1536,
+          "height": 1024,
+          "loaded": true
+        }
+      ],
+      "errors": [],
+      "requests": 10,
+      "requestsDuringAnimation": 0,
+      "reducedMotionDuration": "0s",
+      "puzzle": "wrong feed, correct feed, bridge, wrong/right cover, lens, wrong/right code, reset passed",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "frameRuns": [
+        {
+          "frames": 204,
+          "meanMs": 10.824509803921568,
+          "p95Ms": 16.700000000000728,
+          "over25ms": 0
+        },
+        {
+          "frames": 201,
+          "meanMs": 10.945273631840797,
+          "p95Ms": 16.700000000000728,
+          "over25ms": 0
+        },
+        {
+          "frames": 203,
+          "meanMs": 10.796226600985221,
+          "p95Ms": 16.700000000000728,
+          "over25ms": 0
+        }
+      ],
+      "images": [
+        {
+          "width": 1536,
+          "height": 1024,
+          "loaded": true
+        },
+        {
+          "width": 1536,
+          "height": 1024,
+          "loaded": true
+        },
+        {
+          "width": 1536,
+          "height": 1024,
+          "loaded": true
+        }
+      ],
+      "errors": [],
+      "requests": 10,
+      "requestsDuringAnimation": 0,
+      "reducedMotionDuration": "0s",
+      "puzzle": "wrong feed, correct feed, bridge, wrong/right cover, lens, wrong/right code, reset passed",
+      "horizontalOverflow": false
+    }
+  ],
+  "assets": [
+    {
+      "file": "1986.webp",
+      "bytes": 320190
+    },
+    {
+      "file": "2066-dark.webp",
+      "bytes": 326486
+    },
+    {
+      "file": "2066-lit.webp",
+      "bytes": 316526
+    },
+    {
+      "file": "fonts\\alegreya-italic.woff2",
+      "bytes": 23492
+    },
+    {
+      "file": "fonts\\alegreya-regular.woff2",
+      "bytes": 22944
+    },
+    {
+      "file": "fonts\\barlow-condensed-medium.woff2",
+      "bytes": 23200
+    },
+    {
+      "file": "fonts\\OFL-Alegreya.txt",
+      "bytes": 4395
+    },
+    {
+      "file": "fonts\\OFL-Barlow.txt",
+      "bytes": 4377
+    }
+  ]
+}

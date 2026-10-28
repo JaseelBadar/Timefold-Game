@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Feed, Bridge, Direction } from '../../shared/game-types';
 import './proof.css';
@@ -27,6 +27,43 @@ function Proof() {
   const [ready, setReady] = useState(0);
   const [quiet, setQuiet] = useState(false);
   const [zoom, setZoom] = useState(false);
+  const [inspecting, setInspecting] = useState(
+    () => !window.matchMedia('(max-width: 760px)').matches,
+  );
+  const roomViewport = useRef<HTMLDivElement>(null);
+  const notesButton = useRef<HTMLButtonElement>(null);
+  const inspect = (index: number) => {
+    setStation(index);
+    setInspecting(true);
+  };
+  const closeNotes = () => {
+    setInspecting(false);
+    notesButton.current?.focus();
+  };
+  useEffect(() => {
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setInspecting(false);
+        notesButton.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', escape);
+    return () => window.removeEventListener('keydown', escape);
+  }, []);
+  useEffect(() => {
+    const frameObject = () => {
+      const viewport = roomViewport.current;
+      if (!viewport || !window.matchMedia('(max-width: 760px)').matches) return;
+      const focalX = powered && station === 0 ? 69 : marks[station].x;
+      viewport.scrollTo({
+        left: zoom ? 0 : (focalX / 100) * viewport.scrollWidth - viewport.clientWidth / 2,
+        behavior: 'instant',
+      });
+    };
+    frameObject();
+    window.addEventListener('resize', frameObject);
+    return () => window.removeEventListener('resize', frameObject);
+  }, [station, zoom, powered]);
   const projected = powered && cover === 5 && lens === 'WINDOW';
   const route = (f: Feed, b: Bridge | null) => {
     setFeed(f);
@@ -54,23 +91,25 @@ function Proof() {
     setMessage('A lamp is burning. Someone will need it eighty years from now.');
   };
   return (
-    <main className={quiet ? 'proof quiet' : 'proof'}>
+    <main
+      className={`${quiet ? 'proof quiet' : 'proof'} ${inspecting ? 'is-inspecting' : ''}`}
+      data-era={year}
+    >
       <header className="masthead">
         <div className="wordmark">
-          TIMEFOLD<span>A room across time</span>
+          TIME<span className="wordmark-fold">FOLD</span>
+          <small>Leave the light on</small>
         </div>
         <div className="edition">
-          Environment study <span>01 / The relay room</span>
+          <span>I</span> The relay room
         </div>
         <button className="text-button" onClick={() => setQuiet(!quiet)} aria-pressed={quiet}>
-          {quiet ? 'Show interface' : 'View artwork'}
+          {quiet ? 'Return to room' : 'Hide interface'}
         </button>
       </header>
       <section className="heading">
-        <div>
-          <p className="eyebrow">Leave the light on</p>
-          <h1>The room that remembers.</h1>
-        </div>
+        <h1 className="sr-only">The relay room — leave the light on</h1>
+        <p className="era-label">Temporal frequency</p>
         <nav className="era-switch" aria-label="Year">
           {([1986, 2066] as const).map((y) => (
             <button
@@ -92,7 +131,7 @@ function Proof() {
         </nav>
       </section>
       <div className="theatre">
-        <div className={`room-viewport ${zoom ? 'zoomed' : ''}`}>
+        <div ref={roomViewport} className={`room-viewport ${zoom ? 'zoomed' : ''}`}>
           <div
             className="room-frame"
             data-year={year}
@@ -138,9 +177,9 @@ function Proof() {
                   style={{ left: `${marks[i].x}%`, top: `${marks[i].y}%` }}
                   aria-label={`Inspect ${name}`}
                   aria-pressed={station === i}
-                  onClick={() => setStation(i)}
+                  onClick={() => inspect(i)}
                 >
-                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  <span aria-hidden="true">·</span>
                   <em>{name}</em>
                 </button>
               ))}
@@ -159,24 +198,36 @@ function Proof() {
             </div>
           </div>
         </div>
-        <aside className="inspector" aria-label="Room interaction">
-          <nav className="station-nav" aria-label="Objects">
-            {stations.map((name, i) => (
-              <button
-                key={name}
-                aria-label={name}
-                title={name}
-                aria-pressed={station === i}
-                onClick={() => setStation(i)}
-              >
-                {String(i + 1).padStart(2, '0')}
-              </button>
-            ))}
-          </nav>
-          <p className="eyebrow">
-            {year} / {String(station + 1).padStart(2, '0')}
-          </p>
-          <h2>{stations[station]}</h2>
+        <nav className="station-nav" aria-label="Objects">
+          {stations.map((name, i) => (
+            <button
+              key={name}
+              aria-label={name}
+              title={name}
+              aria-pressed={station === i}
+              onClick={() => inspect(i)}
+            >
+              <span className="station-number">{['I', 'II', 'III', 'IV'][i]}</span>
+              <span>{name}</span>
+            </button>
+          ))}
+        </nav>
+        <aside className="inspector" aria-label="Room interaction" hidden={!inspecting}>
+          <button className="close-notes" aria-label="Put away field notes" onClick={closeNotes}>
+            ×
+          </button>
+          <div className="paper-heading">
+            <span>Maintenance record</span>
+            <span>No. 0{station + 1}</span>
+          </div>
+          <p className="eyebrow">Observation · {year}</p>
+          <h2>
+            {
+              ['Electrical relay', 'The sealed wall', 'A borrowed light', 'The last threshold'][
+                station
+              ]
+            }
+          </h2>
           {station === 0 && (
             <>
               <p>
@@ -188,16 +239,28 @@ function Proof() {
                 <>
                   <div className="field-note">
                     <span>Routing key · 1986</span>
-                    <p>
-                      Sun / A<br />
-                      Wave / C<br />
-                      Leaf / D<br />
-                      Star / B
-                    </p>
+                    <dl className="routing-key">
+                      <div>
+                        <dt>Sun</dt>
+                        <dd>A</dd>
+                      </div>
+                      <div>
+                        <dt>Wave</dt>
+                        <dd>C</dd>
+                      </div>
+                      <div>
+                        <dt>Leaf</dt>
+                        <dd>D</dd>
+                      </div>
+                      <div>
+                        <dt>Star</dt>
+                        <dd>B</dd>
+                      </div>
+                    </dl>
                   </div>
                   <fieldset disabled={powered}>
                     <legend>Route the current</legend>
-                    <div className="choices">
+                    <div className="choices terminals">
                       {(['A', 'B', 'C', 'D'] as Feed[]).map((f) => (
                         <button key={f} aria-pressed={feed === f} onClick={() => route(f, bridge)}>
                           {f}
@@ -366,29 +429,36 @@ function Proof() {
             <span className={powered ? 'signal on' : 'signal'} />
             {powered ? 'Line continuous' : 'Line awaiting connection'}
           </div>
+          <p className="note-response" aria-hidden="true">
+            {message}
+          </p>
         </aside>
       </div>
-      <footer>
+      <footer className="game-footer">
         <p role="status" aria-live="polite">
           {message}
         </p>
         <div>
           <button
+            className="notes-toggle text-button"
+            ref={notesButton}
+            aria-expanded={inspecting}
+            onClick={() => setInspecting(!inspecting)}
+          >
+            {inspecting ? 'Put away notes' : 'Field notes'}
+          </button>
+          <button
             className="text-button mobile-zoom"
             aria-pressed={zoom}
             onClick={() => setZoom(!zoom)}
           >
-            {zoom ? 'Fit room' : 'Enlarge room'}
+            {zoom ? 'Explore room' : 'See whole room'}
           </button>
           <button className="text-button" onClick={reset}>
-            Reset study
+            Begin again
           </button>
         </div>
       </footer>
-      <p className="study-note">
-        Playable local art study · Two eras, one room · Fixed-camera raster plates · No multiplayer
-        connection
-      </p>
     </main>
   );
 }

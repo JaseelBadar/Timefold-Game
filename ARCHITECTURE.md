@@ -126,3 +126,5 @@ The final interface layer (`src/interface.css`, loaded after the original styles
 ## Isolated diorama visual proof
 
 `experiment/room-diorama` adds `/proof.html` as a separate Vite entry, using original fixed-camera raster plates and event-driven opacity transitions. Its standalone local React state demonstrates the first puzzle configuration without connecting to room transport or importing server puzzle data. The existing multiplayer application and worker are unchanged. Source images, exact generation prompts, encoding script, screenshots, measurements and limitations are recorded in `docs/design/DIORAMA_PROOF.md`.
+
+The diorama interface revision replaces the external sidebar with a screen-filling room and dismissible maintenance notes. Mobile uses native horizontal panning with event-driven object framing; no continuous camera loop exists. Escape restores focus to the notes toggle. Fonts are self-hosted OFL subsets with original TTFs and licenses retained. Screenshot evidence is under `docs/design/evidence/diorama-interface/`.

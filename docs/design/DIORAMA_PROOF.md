@@ -2,6 +2,14 @@
 
 28 October 2026 · `experiment/room-diorama`
 
+## Interface revision
+
+The follow-up removes the webpage header/sidebar arrangement. Desktop now uses a full-screen room, a compact time instrument, lower-edge object navigation and a dismissible maintenance slip. The ink/paper/copper palette and rotary terminal shapes come from the room's machinery. Alegreya regular/italic replaces Georgia; Barlow Condensed Medium replaces Arial. The custom split-baseline wordmark, type sizes and placement are new.
+
+Portrait play uses a horizontally pannable room. Object selection brings its physical location into view, and restored power reframes the lamp. A scrollable notes drawer overlays the environment; it starts closed on phones. “See whole room” provides a complete overview. Escape puts notes away and returns keyboard focus to their toggle. Important action feedback is visible inside the drawer and announced through the live region. No animation loop or network request was added.
+
+Final screenshots and measurements: `docs/design/evidence/diorama-interface/`. Three locally bundled OFL webfonts total 69,636 bytes. The runtime art remains 963,202 bytes. The revised proof adds approximately 10.95 kB JS / 3.65 kB gzip and 16.64 kB CSS / 4.59 kB gzip, plus the existing shared React runtime. The initial measurements below describe the original study; use the new JSON for current frame samples.
+
 ## Decision
 
 **Yes: a major artistic improvement worth finishing before submission.** The artwork has readable architectural depth, convincing contact shadows, coherent timber/brass/glass, a clear window-to-lamp composition and a restrained interface. The future relight reveals material relief instead of applying decorative glow. This proves the visual direction; it is not a submission-ready environment.
@@ -34,8 +42,8 @@ The local demonstration uses a fixed adaptation of the original first puzzle con
 - Materials: walnut joinery, painted green timber, lime plaster, worn brass, ceramic fittings and glass. Pipe runs organize the wall and connect the machinery.
 - Lighting: cool diffuse window light and localized tungsten with warm bounce and material reflections. No animated particles, bloom filter, moving camera or ambient loop.
 - Time: recognizable architecture with future water damage, paint loss, dust, cracked glass and verdigris. No arbitrary science-fiction additions.
-- Typography: restrained Georgia book typography, italic narrative line and compact Arial technical labels. System fonts add no downloads. This is a proof treatment; a custom wordmark and licensed family can follow after art acceptance.
-- Reviewed actual desktop and mobile screenshots. Important objects stay visible; mobile has a full-room view and optional horizontal enlargement. Interactive targets are at least 44px tall.
+- Typography now uses locally bundled Alegreya and Barlow Condensed with a custom wordmark treatment; see the interface revision above.
+- Reviewed actual desktop and mobile screenshots. Desktop retains the full room; phones can pan between objects or choose the complete overview. Primary puzzle controls are at least 44px tall.
 
 Remaining limitations: aging is somewhat evenly distributed; small material/detail drift occurs between generated states. Electrical details are evocative rather than mechanically validated. Covers, lens and lock have functional inspector feedback but do not articulate in the image; the door remains closed after unlock. A production continuation needs controlled object layers or a modeled scene before adding screens. The proof does not claim exact pixel registration.
 
@@ -75,3 +83,5 @@ No requests during interaction/frame samples. No browser errors, missing plates 
 ## Branch preservation
 
 Created from `design/cinematic-room` at `7309af143bf874e4de60fd9df1bde64ea4f24d8c`; that ref was not moved. The local `work/leave-the-light-on` already points to `a748a73742b4b5c5123abd19f2101c09ef144b7b`; the user-specified protected commit `229c86a` remains present. Neither was changed. The pre-existing working change in `TEST_REPORT.md` was preserved.
+
+Latest interface capture: desktop p95 frame intervals 16.7, 16.8 and 25.0 ms, with seven intervals over 25 ms across three samples. Phone viewport p95 is 16.7 ms in all three samples, with none over 25 ms. Earlier samples were steadier; the saved final measurements retain this variation rather than claiming constant 60 FPS. Compact 320×568 and landscape 844×390 control/overflow checks passed. Notes dismissal, keyboard focus return, complete puzzle flow and zero interaction-network checks passed.

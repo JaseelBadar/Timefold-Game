@@ -70,3 +70,9 @@ Layered room perspective, aged era materials, finite lamp and door transitions, 
 - Add a separate playable room study in 1986 and 2066, with original raster environment art, finite tungsten relighting, four interactive stations, mobile layout and reduced motion.
 - Preserve existing game and release refs; no deployment. Include source PNGs, exact prompts, optimized WebP assets, screenshots and measured local performance.
 - Document the raster-only production limitation and missing physical object articulation in `docs/design/DIORAMA_PROOF.md`.
+
+## Diorama game interface, 2026-10-28
+
+- Replace the webpage framing with a full-screen environment, time selector, contextual notes and lower-edge object navigation.
+- Introduce Alegreya/Barlow Condensed, split-baseline wordmark, paper/ink/copper colors, rotary terminals and revised type hierarchy.
+- Add portrait room panning, object framing, complete overview, notes dismissal and keyboard focus restoration. Bundle all fonts locally under OFL licenses.
