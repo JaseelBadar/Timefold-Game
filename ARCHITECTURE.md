@@ -120,3 +120,13 @@ Creative refinement (27 October): the room SVG adds a finite current-arrival and
 ## Approved diorama integration
 
 The complete game renders privacy-filtered GameView state through the memoized raster RoomScene. Original 1986/2026/2066 dark and lit plates, local OFL typography and layered shutter/projection/door effects replace the old SVG room. Server-authoritative controls and all transport/rules remain unchanged. See docs/DIORAMA_INTEGRATION.md for validation, asset budgets and limits.
+
+## Optional opening and field guide, 29 October 2026
+
+OpeningGuide is a presentation-only native modal with three manually advanced chapters. It reuses RoomScene preview plates without a GameView, so it cannot request or render another player's private clues. First direct visits auto-open unless `timefold.opening.v1` is remembered. Any invitation query (`room`, even empty) and any restored session suppress automatic opening. Dismissal is optional; the masthead's How to play button replays the guide in every game phase. Storage failure is caught and never blocks room entry.
+
+The browser provides modal focus containment and Escape. Chapter changes focus their heading; closing restores the previous launcher and scroll position. Reduced motion removes entrance and chapter animation. The guide never sends gameplay actions, pauses a room, changes the invitation URL or resets drafts. During active play it explains that help leaves the room running and tells players to use Pause when needed. The existing authoritative pause/reconnect behavior remains in useRoom and the Worker.
+
+The interface refinement uses the same three local font files and six unchanged environment plates. Alegreya carries narrative and notes; Barlow Condensed carries instruments and controls. Larger text, material colors and shared control states extend through the lobby, all puzzles, Relay, recovery and ending. At narrow widths, room art precedes the station, with roster/recovery after the clues. Review evidence and limits are in docs/CINEMATIC_REVIEW.md.
+
+Static RoomScene previews use one lit plate instead of keeping a dark plate behind a fully opaque lit plate. This avoids redundant image layers in the introduction, landing and lobby. Live gameplay retains its original dark/lit transition and authoritative state mapping.

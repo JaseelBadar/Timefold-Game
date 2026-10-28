@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { skipOpening } from './guide-helpers';
 
 test('bounded public multiplayer smoke: one room, two contexts, explicit leave', async ({
   browser,
@@ -8,6 +9,7 @@ test('bounded public multiplayer smoke: one room, two contexts, explicit leave',
   for (const page of pages) page.on('dialog', (dialog) => dialog.accept());
   try {
     await pages[0].goto('/');
+    await skipOpening(pages[0]);
     await pages[0].getByLabel('Your name', { exact: true }).fill('Smoke Ada');
     await pages[0].getByRole('button', { name: 'Create a room', exact: true }).click();
     await expect(pages[0].getByText('Link established', { exact: true })).toBeVisible();

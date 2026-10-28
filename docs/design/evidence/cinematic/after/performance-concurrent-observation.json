@@ -1,0 +1,77 @@
+{
+  "scope": "Concurrent local observations retained for transparency; taken while the full browser suite was running.",
+  "opening": {
+    "browser": "156.0.8078.4",
+    "observations": [
+      {
+        "device": "desktop",
+        "chapter": 1,
+        "frames": 57,
+        "p95Ms": 49.96800000000002,
+        "over25": 11,
+        "runningGuideAnimations": 0
+      },
+      {
+        "device": "desktop",
+        "chapter": 2,
+        "frames": 72,
+        "p95Ms": 16.799999999999955,
+        "over25": 0,
+        "runningGuideAnimations": 0
+      },
+      {
+        "device": "desktop",
+        "chapter": 3,
+        "frames": 70,
+        "p95Ms": 16.799999999999727,
+        "over25": 1,
+        "runningGuideAnimations": 0
+      },
+      {
+        "device": "phone",
+        "chapter": 1,
+        "frames": 72,
+        "p95Ms": 16.799999999999955,
+        "over25": 0,
+        "runningGuideAnimations": 0
+      },
+      {
+        "device": "phone",
+        "chapter": 2,
+        "frames": 72,
+        "p95Ms": 16.700000000000273,
+        "over25": 0,
+        "runningGuideAnimations": 0
+      },
+      {
+        "device": "phone",
+        "chapter": 3,
+        "frames": 72,
+        "p95Ms": 16.800000000000182,
+        "over25": 0,
+        "runningGuideAnimations": 0
+      }
+    ],
+    "scope": "Headless local Chromium; observations are not real-device certification."
+  },
+  "lighting": [
+    {
+      "frames": 127,
+      "meanMs": 17.453417322834653,
+      "p95Ms": 16.80000000000109,
+      "over25": 5
+    },
+    {
+      "frames": 126,
+      "meanMs": 17.591301587301587,
+      "p95Ms": 16.800000000000182,
+      "over25": 6
+    },
+    {
+      "frames": 126,
+      "meanMs": 17.591079365079363,
+      "p95Ms": 33.30000000000018,
+      "over25": 7
+    }
+  ]
+}

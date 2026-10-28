@@ -1,5 +1,11 @@
 # Changelog
 
+## Cinematic field guide and interface revision, 2026-10-29
+
+- Add an optional three-chapter opening using the original diorama plates: different years, complementary private clues, two/three-player roles and Relay. Add replayable How to play in every phase, skip/Escape, focus restoration and reduced motion. Invitations and restored sessions bypass automatic opening.
+- Refine type sizes, hierarchy, parchment/copper/green materials, selected controls, progress, Relay and ending across the full game. Add era imagery to the lobby; keep mobile clues ahead of roster/recovery.
+- Keep all artwork, dependencies, shared rules, Worker code and deployment configuration unchanged. Add real-browser onboarding/accessibility/reconnect coverage and desktop/phone comparison evidence. Visual approval is pending; no deployment or merge.
+
 ## Durable Object quota repair, 2026-10-27
 
 - Replace five/30-second room sweeps with actual timer, expiry, authentication, socket liveness and lobby reservation deadlines. Empty, abandoned and won rooms stop polling; obsolete legacy alarms repair themselves on next delivery.

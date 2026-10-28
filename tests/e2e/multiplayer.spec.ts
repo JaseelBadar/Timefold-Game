@@ -1,6 +1,8 @@
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
+import { skipOpening } from './guide-helpers';
 async function create(p: Page) {
   await p.goto('/');
+  await skipOpening(p);
   await p.getByLabel('Your name', { exact: true }).fill('Ada');
   await p.getByRole('button', { name: 'Create a room', exact: true }).click();
   await expect(p.getByText('Link established', { exact: true })).toBeVisible();
@@ -229,9 +231,11 @@ test('rendered desktop and phone screens have no overflow or browser errors', as
   }
   try {
     await a.goto('/');
+    await skipOpening(a);
     await a.evaluate(() => document.fonts.ready);
     await a.screenshot({ path: testInfo.outputPath('landing-desktop.png'), fullPage: true });
     await b.goto('/');
+    await skipOpening(b);
     await expect(b.locator('.entry-heading h2')).toHaveText(/you\.\s+A code/);
     await expect(b.locator('.entry-heading > p').last()).toHaveText(/relay\.\s+You/);
     await b.evaluate(() => document.fonts.ready);

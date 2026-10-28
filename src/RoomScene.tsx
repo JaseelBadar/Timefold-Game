@@ -34,21 +34,23 @@ export const RoomScene = memo(function RoomScene({
       aria-label={`Observation room in ${year}. ${open ? 'The door is open.' : projected ? 'A beam crosses the wall.' : lit ? 'The lamp is lit.' : 'The lamp is dark.'}`}
     >
       <img
-        src={dark}
+        src={preview ? light : dark}
         width="1536"
         height="1024"
         alt=""
         decoding="async"
         fetchPriority={preview ? 'auto' : 'high'}
       />
-      <img
-        src={light}
-        width="1536"
-        height="1024"
-        alt=""
-        decoding="async"
-        className={`lit-plate ${lit ? 'visible' : ''}`}
-      />
+      {!preview && (
+        <img
+          src={light}
+          width="1536"
+          height="1024"
+          alt=""
+          decoding="async"
+          className={`lit-plate ${lit ? 'visible' : ''}`}
+        />
+      )}
       {selected != null && (
         <div
           className="physical-aperture"

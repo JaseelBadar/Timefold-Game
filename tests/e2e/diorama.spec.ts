@@ -1,7 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { format } from 'prettier';
-const out = 'docs/design/evidence/integration';
+import { skipOpening } from './guide-helpers';
+const out = 'docs/design/evidence/cinematic/after';
 const auditIssues: unknown[] = [];
 async function evidence(name: string, data: unknown) {
   await writeFile(`${out}/${name}.json`, await format(JSON.stringify(data), { parser: 'json' }));
@@ -70,6 +71,7 @@ test('diorama: real three-year game, private rendering, accessibility and finite
   const shot = async (name: string) => {
     for (let i = 0; i < 3; i++) {
       await pages[i].evaluate(() => document.fonts.ready);
+      await pages[i].evaluate(() => window.scrollTo(0, 0));
       await pages[i].screenshot({
         path: `${out}/${name}-${[1986, 2026, 2066][i]}.png`,
         fullPage: true,
@@ -77,7 +79,10 @@ test('diorama: real three-year game, private rendering, accessibility and finite
     }
   };
   try {
-    for (const p of pages) await p.goto('/');
+    for (const p of pages) {
+      await p.goto('/');
+      await skipOpening(p);
+    }
     await pages[0].evaluate(() => document.fonts.ready);
     await pages[0].screenshot({ path: `${out}/onboarding-desktop.png`, fullPage: true });
     await audit(pages[0], 'onboarding');

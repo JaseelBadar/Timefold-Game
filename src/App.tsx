@@ -9,6 +9,7 @@ import {
 } from '../shared/game-types';
 import { useRoom } from './useRoom';
 import { RoomScene } from './RoomScene';
+import { OpeningGuide } from './OpeningGuide';
 
 const eras = { 1986: 'The beginning', 2026: 'The repair', 2066: 'What remains' };
 const stages = {
@@ -560,6 +561,10 @@ export function App() {
           TIME<span className="brand-fold">FOLD</span>
         </a>
         <span className="edition">AN EXPERIMENT IN FINDING EACH OTHER</span>
+        <OpeningGuide
+          canAutoOpen={!new URLSearchParams(location.search).has('room') && !game.session}
+          active={!!view && view.stage !== 'lobby' && view.stage !== 'won'}
+        />
         {game.session && (
           <ActionButton
             className="quiet"
@@ -748,6 +753,9 @@ export function App() {
                       <article className={`era-${t}`} key={t} data-testid={`timeline-${t}`}>
                         <span className="eyebrow">{eras[t]}</span>
                         <strong className="year">{t}</strong>
+                        <div className="year-room">
+                          <RoomScene year={t} preview />
+                        </div>
                         <div className="player-name">
                           {p?.name ?? 'An open year'} {p?.id === me?.id && <small>YOU</small>}
                         </div>

@@ -1,0 +1,89 @@
+{
+  "base": "b3dbe2f8ec76164fe6d0578f6f7e580cd239fe42",
+  "branch": "revision/cinematic-onboarding",
+  "dateIndia": "2026-10-29",
+  "node": "24.22.1",
+  "browser": "156.0.8078.4",
+  "formatting": "passed",
+  "typechecks": "app and Worker passed",
+  "unitTests": 63,
+  "productionBuild": "passed",
+  "fullBrowserSuite": {
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0,
+    "reportedDuration": "2.9 minutes"
+  },
+  "localBoundedSmoke": {
+    "passed": 1,
+    "retries": 0,
+    "origin": "http://127.0.0.1:8795",
+    "publicEndpointTested": false
+  },
+  "accessibility": [
+    {
+      "file": "accessibility-ending-phone.json",
+      "violations": 0,
+      "passes": 22
+    },
+    { "file": "accessibility-lobby-phone.json", "violations": 0, "passes": 24 },
+    { "file": "accessibility-onboarding.json", "violations": 0, "passes": 25 },
+    {
+      "file": "accessibility-opening-1-desktop.json",
+      "violations": 0,
+      "passes": 17
+    },
+    {
+      "file": "accessibility-opening-1-mobile.json",
+      "violations": 0,
+      "passes": 18
+    },
+    {
+      "file": "accessibility-opening-2-desktop.json",
+      "violations": 0,
+      "passes": 17
+    },
+    {
+      "file": "accessibility-opening-2-mobile.json",
+      "violations": 0,
+      "passes": 18
+    },
+    {
+      "file": "accessibility-opening-3-desktop.json",
+      "violations": 0,
+      "passes": 17
+    },
+    {
+      "file": "accessibility-opening-3-mobile.json",
+      "violations": 0,
+      "passes": 18
+    },
+    { "file": "accessibility-power.json", "violations": 0, "passes": 23 },
+    { "file": "accessibility-relay-phone.json", "violations": 0, "passes": 18 },
+    {
+      "file": "accessibility-sequence-phone.json",
+      "violations": 0,
+      "passes": 26
+    },
+    { "file": "accessibility-wall-phone.json", "violations": 0, "passes": 23 }
+  ],
+  "build": {
+    "jsRawKB": 259.74,
+    "jsGzipKB": 80.88,
+    "cssRawKB": 42.16,
+    "cssGzipKB": 10.05
+  },
+  "assetsChanged": 0,
+  "sharedAndWorkerChanges": 0,
+  "dependenciesAdded": 0,
+  "visualApproval": "pending",
+  "deployment": false,
+  "merge": false,
+  "limits": [
+    "Headless Chromium and viewport emulation only",
+    "Physical iPhone/Safari, Firefox and screen-reader usability unverified",
+    "Fresh-player and production-edge acceptance still required",
+    "Timing has occasional intervals above 25 ms; see raw observations"
+  ]
+}

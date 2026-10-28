@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import './styles.css';
 import './game-diorama.css';
+import './opening-guide.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

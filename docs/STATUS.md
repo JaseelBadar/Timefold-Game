@@ -1,3 +1,9 @@
+# Cinematic revision awaiting visual approval, 29 October 2026
+
+Local branch `revision/cinematic-onboarding` starts from `b3dbe2f` on `integration/diorama-game`. It adds an optional, replayable three-chapter opening and a complete interface typography/material pass using the existing assets. Invitation links and restored sessions bypass automatic opening. Gameplay, Worker authority, private clue projection and production configuration are unchanged. The previous public preview was reported at `e6d9567`; this revision is not deployed or merged.
+
+Review [CINEMATIC_REVIEW.md](CINEMATIC_REVIEW.md) and its before/after gallery. Visual approval is required before promotion. Automated outcomes are in TEST_REPORT.md; real-device/Safari, screen-reader and fresh-player release gates remain. Earlier entries below are historical handoffs.
+
 # Creative candidate handoff, 27 October 2026
 
 The current PR candidate adds finite light-arrival motion and a chronological three-era ending, preserving the existing audit fixes and resource-budget repair. Submission cover and copy are in submission/. Confirm successful final-head CI before publishing this candidate.
