@@ -1,10 +1,5 @@
-@import '@fontsource/newsreader/latin-500.css';
-@import '@fontsource/newsreader/latin-500-italic.css';
-@import '@fontsource/ibm-plex-sans/latin-400.css';
-@import '@fontsource/ibm-plex-sans/latin-500.css';
-@import '@fontsource/ibm-plex-sans/latin-600.css';
 :root {
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   color: #f0e7d6;
   background: #111d20;
   font-synthesis: none;
@@ -65,7 +60,7 @@ p {
 }
 h1,
 h2 {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Alegreya, serif;
   font-weight: 500;
   letter-spacing: -0.025em;
 }
@@ -198,7 +193,7 @@ strong {
   border: 1px solid #708177;
 }
 .landing-art > p {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Alegreya, serif;
   font-style: italic;
   font-size: 21px;
   text-align: center;
@@ -390,7 +385,7 @@ input::placeholder {
 }
 .year {
   display: block;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Alegreya, serif;
   font-size: 76px;
   font-weight: 500;
   line-height: 1.4;
@@ -463,7 +458,7 @@ input[type='checkbox'] {
   text-align: right;
 }
 .timer {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Alegreya, serif;
   font-size: 38px;
   font-variant-numeric: tabular-nums;
 }
@@ -523,7 +518,7 @@ input[type='checkbox'] {
   font-size: 14px;
 }
 .team-presence b {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Alegreya, serif;
   font-size: 28px;
   font-weight: 500;
 }
@@ -592,12 +587,12 @@ input[type='checkbox'] {
   outline-offset: 2px;
 }
 .feed-choices button {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Alegreya, serif;
   font-size: 32px;
   min-width: 0;
 }
 .feed-choices small {
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   display: block;
   font-size: 9px;
   letter-spacing: 1px;
@@ -638,7 +633,7 @@ input[type='checkbox'] {
   margin-bottom: 8px;
 }
 .discovery p strong {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Alegreya, serif;
   font-size: 30px;
 }
 .discovery .symbol {
@@ -667,7 +662,7 @@ input[type='checkbox'] {
   min-height: 56px;
 }
 .wall-grid span {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Alegreya, serif;
   font-size: 27px;
 }
 .wall-grid b {
@@ -920,7 +915,7 @@ details[open] > summary {
   font-size: 14px;
 }
 .ending-years b {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Alegreya, serif;
   font-size: 28px;
   font-weight: 500;
 }
@@ -929,7 +924,7 @@ details[open] > summary {
   margin: auto;
 }
 .ending-line {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Alegreya, serif;
   font-style: italic;
   font-size: 28px;
   margin-top: 24px;

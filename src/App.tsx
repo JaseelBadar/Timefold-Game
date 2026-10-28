@@ -557,7 +557,7 @@ export function App() {
               strokeWidth="1.5"
             />
           </svg>
-          TIMEFOLD
+          TIME<span className="brand-fold">FOLD</span>
         </a>
         <span className="edition">AN EXPERIMENT IN FINDING EACH OTHER</span>
         {game.session && (

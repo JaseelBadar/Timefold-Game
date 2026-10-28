@@ -54,3 +54,9 @@
 - Current travels along the room's wire and settles into lamplight, with reduced-motion support.
 - Shared ending brings all three years and open doors into one composition, retaining named contributions and unanimous replay.
 - Added an offline, reproducible 1800 × 1200 cover, submission copy and quota-aware October 28 verification handoff.
+
+## Complete diorama integration, 2026-10-28
+
+- Integrate the approved room artwork, typography and maintenance-note controls across the complete multiplayer game, including all three eras and personalized ending.
+- Preserve all authoritative puzzle, two/three-player, Relay, recovery, hints, timer, replay and privacy behavior.
+- Add matching unlit/2026 plates, physical shutter and door presentation, local fonts, accessibility regressions and real multiplayer screenshot/performance evidence.
