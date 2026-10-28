@@ -1,0 +1,120 @@
+{
+  "browser": "156.0.8078.47",
+  "base": "http://127.0.0.1:5175",
+  "results": [
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "frameRuns": [
+        {
+          "frames": 201,
+          "meanMs": 10.983582089552238,
+          "p95Ms": 16.699999999999818,
+          "over25ms": 0
+        },
+        {
+          "frames": 198,
+          "meanMs": 11.072393939393939,
+          "p95Ms": 16.700000000000728,
+          "over25ms": 0
+        },
+        {
+          "frames": 202,
+          "meanMs": 10.951158415841585,
+          "p95Ms": 16.700000000000728,
+          "over25ms": 0
+        }
+      ],
+      "images": [
+        {
+          "width": 1536,
+          "height": 1024,
+          "loaded": true
+        },
+        {
+          "width": 1536,
+          "height": 1024,
+          "loaded": true
+        },
+        {
+          "width": 1536,
+          "height": 1024,
+          "loaded": true
+        }
+      ],
+      "errors": [],
+      "requests": 7,
+      "requestsDuringAnimation": 0,
+      "reducedMotionDuration": "0s",
+      "puzzle": "wrong feed, correct feed, bridge, wrong/right cover, lens, wrong/right code, reset passed",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "frameRuns": [
+        {
+          "frames": 200,
+          "meanMs": 10.970500000000001,
+          "p95Ms": 16.699999999999818,
+          "over25ms": 0
+        },
+        {
+          "frames": 203,
+          "meanMs": 10.807389162561575,
+          "p95Ms": 16.699999999999818,
+          "over25ms": 0
+        },
+        {
+          "frames": 204,
+          "meanMs": 10.799999999999999,
+          "p95Ms": 16.700000000000728,
+          "over25ms": 0
+        }
+      ],
+      "images": [
+        {
+          "width": 1536,
+          "height": 1024,
+          "loaded": true
+        },
+        {
+          "width": 1536,
+          "height": 1024,
+          "loaded": true
+        },
+        {
+          "width": 1536,
+          "height": 1024,
+          "loaded": true
+        }
+      ],
+      "errors": [],
+      "requests": 7,
+      "requestsDuringAnimation": 0,
+      "reducedMotionDuration": "0s",
+      "puzzle": "wrong feed, correct feed, bridge, wrong/right cover, lens, wrong/right code, reset passed",
+      "horizontalOverflow": false
+    }
+  ],
+  "assets": [
+    {
+      "file": "1986.webp",
+      "bytes": 320190
+    },
+    {
+      "file": "2066-dark.webp",
+      "bytes": 326486
+    },
+    {
+      "file": "2066-lit.webp",
+      "bytes": 316526
+    }
+  ]
+}

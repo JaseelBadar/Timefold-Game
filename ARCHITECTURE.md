@@ -122,3 +122,7 @@ Creative refinement (27 October): the room SVG adds a finite current-arrival and
 `design/cinematic-room` adds a memoised layered SVG room, finite opacity/transform transitions and a local lighting preference. It consumes only the existing filtered GameView. Stage framing preserves the visible consequence while keeping station focus announcements. Worker, protocol and game rules are unchanged. The release candidate remains on `work/leave-the-light-on`.
 
 The final interface layer (`src/interface.css`, loaded after the original stylesheet) unifies the landing, lobby, station, Relay and ending. Lobby room illustrations use simple lighting and contain no private clues. Entrance motion is finite CSS transform/opacity animation and is disabled by reduced motion or the simple-quality preference. Narrow layouts use stacked stations and compact lobby rows while retaining the sticky Relay and native focus behavior. No dependency, transport, storage or infrastructure changes are introduced.
+
+## Isolated diorama visual proof
+
+`experiment/room-diorama` adds `/proof.html` as a separate Vite entry, using original fixed-camera raster plates and event-driven opacity transitions. Its standalone local React state demonstrates the first puzzle configuration without connecting to room transport or importing server puzzle data. The existing multiplayer application and worker are unchanged. Source images, exact generation prompts, encoding script, screenshots, measurements and limitations are recorded in `docs/design/DIORAMA_PROOF.md`.

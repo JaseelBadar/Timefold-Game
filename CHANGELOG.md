@@ -64,3 +64,9 @@
 ### Separate cinematic prototype
 
 Layered room perspective, aged era materials, finite lamp and door transitions, width-filling mobile art, simpler lighting and a quieter ending. No deployment or change to PR #1. Local evidence is being recorded on the design branch.
+
+## Diorama visual proof, 2026-10-28
+
+- Add a separate playable room study in 1986 and 2066, with original raster environment art, finite tungsten relighting, four interactive stations, mobile layout and reduced motion.
+- Preserve existing game and release refs; no deployment. Include source PNGs, exact prompts, optimized WebP assets, screenshots and measured local performance.
+- Document the raster-only production limitation and missing physical object articulation in `docs/design/DIORAMA_PROOF.md`.

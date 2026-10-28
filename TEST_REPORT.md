@@ -268,3 +268,12 @@ See `docs/STATUS.md` for design differences, operational state, and next release
 Isolated branch `design/cinematic-room`, based on `229c86a`. After workspace recovery, both typechecks, 67 unit tests and 25 local browser/integration tests passed with zero retries. New checks cover reduced motion, capability fallbacks, preserved private clues, a remote light effect staying in frame, no visual socket traffic, unique SVG definitions and the group ending. All existing escape/replay/recovery and protocol-ordering coverage remains.
 
 [Design review and raw evidence](docs/design/REVIEW.md) records before/after renders, three repeated frame-timing samples per scenario and phase, actual bundle sizes, recommendations and device limitations. All game execution used local workerd. No public tests, deployment, merge or Cloudflare resource mutation occurred. Prior uncommitted artifacts were lost on reset and regenerated; this evidence supersedes preliminary figures from that earlier workspace.
+
+
+## Diorama visual proof, 28 October 2026
+
+Branch `experiment/room-diorama`, separate `/proof.html`. App and worker typechecks passed; 67 Vitest tests passed; production build passed; existing local-workerd Playwright suite passed all 25 tests in 2.2 minutes. Separate proof checks passed desktop 1440×1000 and phone viewport 390×844: full fixed puzzle, invalid inputs, reset, asset load, reduced motion, overflow, browser errors and no interaction network requests.
+
+Six transition samples (three per viewport) recorded p95 frame interval 16.7 ms and no intervals above 25 ms. This is headless Chrome requestAnimationFrame evidence on this computer, not a real phone/GPU presentation benchmark. Three runtime WebPs total 963,202 bytes; source PNGs are retained separately. Reduced motion resolves at 0s. No deployed resources or production branches were changed.
+
+See `docs/design/DIORAMA_PROOF.md` and `docs/design/evidence/diorama/measurements.json`. The artwork is original generated raster imagery, not modeled 3D. Physical cover/lens/door articulation and real-device testing remain incomplete. Existing user changes earlier in this report were preserved.
