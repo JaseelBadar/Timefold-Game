@@ -120,3 +120,5 @@ Creative refinement (27 October): the room SVG adds a finite current-arrival and
 ## Separate cinematic prototype
 
 `design/cinematic-room` adds a memoised layered SVG room, finite opacity/transform transitions and a local lighting preference. It consumes only the existing filtered GameView. Stage framing preserves the visible consequence while keeping station focus announcements. Worker, protocol and game rules are unchanged. The release candidate remains on `work/leave-the-light-on`.
+
+The final interface layer (`src/interface.css`, loaded after the original stylesheet) unifies the landing, lobby, station, Relay and ending. Lobby room illustrations use simple lighting and contain no private clues. Entrance motion is finite CSS transform/opacity animation and is disabled by reduced motion or the simple-quality preference. Narrow layouts use stacked stations and compact lobby rows while retaining the sticky Relay and native focus behavior. No dependency, transport, storage or infrastructure changes are introduced.

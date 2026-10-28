@@ -1,5 +1,11 @@
 # Changelog
 
+## Cinematic interface completion, 2026-10-28
+
+- Continue the saved `0c6b8eb` design checkpoint: larger room composition, compact navigation, tactile controls, era-colored field notes, three illustrated lobby seats and a cohesive Relay.
+- Preserve Newsreader/IBM Plex typography, private clues, focus recovery, reduced motion and simpler lighting. Correct the remaining joined sentences in the phone entry heading.
+- Verify 320/390px layouts against the original cinematic prototype; the former 320px lobby/Relay overflow is resolved. Changes remain on `design/cinematic-room`; no release-branch merge or deployment.
+
 ## Durable Object quota repair, 2026-10-27
 
 - Replace five/30-second room sweeps with actual timer, expiry, authentication, socket liveness and lobby reservation deadlines. Empty, abandoned and won rooms stop polling; obsolete legacy alarms repair themselves on next delivery.

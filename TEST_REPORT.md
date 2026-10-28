@@ -1,3 +1,17 @@
+# Final cinematic interface verification, 28 October 2026
+
+Recovered the saved `0c6b8eb` checkpoint on `design/cinematic-room`; compared against `a7654fa`. The protected release branch remains unchanged. Fixed the remaining mobile entry-heading sentence spacing after visual inspection.
+
+- Fresh complete local gate: both TypeScript checks, **67/67 unit tests**, production build, **25/25 Playwright tests in 2.1 minutes**, zero retries. Actual local workerd/Durable Objects and independent browser contexts; no mocked multiplayer transport.
+- Interface captures at 1440, 390 and 320px: **9/9 checks pass**, no horizontal overflow or browser errors, Relay composer/launcher focus verified. Original prototype has overflow at 320px in lobby and Relay. Evidence: `docs/design/evidence/{before-interface,final-interface}`.
+- Visually inspected landing, lobby, Relay, desktop Power, phone Wall and 320px three-player ending. Gameplay regressions cover private clues, keyboard controls, errors, replay, recovery, reduced motion and simpler lighting; cinematic checks confirm finite animations and no visual socket messages.
+- Initial restricted runner could not open the local inspector (EACCES). Authorized local execution succeeded. First browser run passed 24/25 but saw socket close 1006 during a concurrent production rebuild; the uninterrupted full rerun passed, including the 45-second heartbeat test. The interrupted run is not counted as a pass.
+- Windows, Node 24.22.1, locally installed Playwright Chromium. No Cloudflare public tests, deployment, merge or paid services. Physical phones, Safari/Firefox, assistive technology, human comprehension and actual presented GPU frames remain unverified.
+
+Performance comparison and final evidence are recorded in `docs/design/FINAL-PASS.md`.
+
+---
+
 # Creative refinement verification, 27 October 2026
 
 Based on remote PR head a748a73742b4b5c5123abd19f2101c09ef144b7b, including the quota repair. Added finite current/lamplight reveal and a three-era open-door ending. Existing handoffs, feedback, focus recovery, named receipts and contributions were already implemented and preserved. No Worker, protocol, puzzle or infrastructure change.

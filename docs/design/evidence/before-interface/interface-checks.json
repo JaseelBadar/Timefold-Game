@@ -1,0 +1,56 @@
+[
+  {
+    "width": 1440,
+    "state": "landing",
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "state": "lobby",
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "state": "relay",
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "state": "landing",
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "state": "lobby",
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "state": "relay",
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "state": "landing",
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "state": "lobby",
+    "overflow": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "state": "relay",
+    "overflow": true,
+    "errors": []
+  }
+]
