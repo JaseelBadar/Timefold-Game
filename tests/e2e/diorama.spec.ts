@@ -1,7 +1,11 @@
 import { test, expect, type Page } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { format } from 'prettier';
 const out = 'docs/design/evidence/integration';
 const auditIssues: unknown[] = [];
+async function evidence(name: string, data: unknown) {
+  await writeFile(`${out}/${name}.json`, await format(JSON.stringify(data), { parser: 'json' }));
+}
 async function sampleFrames(p: Page) {
   return p.evaluate(
     () =>
@@ -34,18 +38,11 @@ async function audit(p: Page, name: string) {
         runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
       }),
   );
-  await writeFile(
-    `${out}/accessibility-${name}.json`,
-    JSON.stringify(
-      {
-        violations: results.violations,
-        passes: results.passes.length,
-        incomplete: results.incomplete.length,
-      },
-      null,
-      2,
-    ),
-  );
+  await evidence(`accessibility-${name}`, {
+    violations: results.violations,
+    passes: results.passes.length,
+    incomplete: results.incomplete.length,
+  });
   auditIssues.push(
     ...results.violations.map((v: any) => ({
       id: v.id,
@@ -109,10 +106,7 @@ test('diorama: real three-year game, private rendering, accessibility and finite
     await pages[1].getByRole('button', { name: 'UPPER', exact: true }).click();
     for (const p of pages)
       await expect(p.locator('.room-panel .diorama')).toHaveAttribute('data-lit', 'true');
-    await writeFile(
-      `${out}/lighting-performance.json`,
-      JSON.stringify(await Promise.all(arrivalSamples), null, 2),
-    );
+    await evidence('lighting-performance', await Promise.all(arrivalSamples));
     await shot('wall');
     await audit(pages[2], 'wall-phone');
     for (const p of pages) await p.emulateMedia({ reducedMotion: 'no-preference' });
@@ -149,10 +143,7 @@ test('diorama: real three-year game, private rendering, accessibility and finite
             }),
         ),
       );
-    await writeFile(
-      `${out}/performance.json`,
-      JSON.stringify({ metrics, animationRequests: requestCounts, errors }, null, 2),
-    );
+    await evidence('performance', { metrics, animationRequests: requestCounts, errors });
     expect(requestCounts).toEqual([0, 0, 0]);
     await pages[0]
       .getByRole('button', { name: 'Middle row, right column, removable', exact: true })

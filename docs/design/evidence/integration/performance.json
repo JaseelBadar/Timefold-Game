@@ -13,10 +13,6 @@
       "over25": 0
     }
   ],
-  "animationRequests": [
-    0,
-    0,
-    0
-  ],
+  "animationRequests": [0, 0, 0],
   "errors": []
 }
