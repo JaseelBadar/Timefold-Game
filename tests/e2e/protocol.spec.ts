@@ -1,4 +1,5 @@
 import { test, expect, type APIRequestContext } from '@playwright/test';
+import { request as httpRequest } from 'node:http';
 import {
   HEARTBEAT_REQUEST,
   generateToken,
@@ -7,6 +8,64 @@ import {
 } from '../../shared/protocol';
 
 const base = process.env.TIMEFOLD_BASE_URL ?? 'http://127.0.0.1:8788';
+
+test('audit: native creation limiter rejects a local flood before room allocation', async ({
+  request,
+}) => {
+  // Local-only, invalid bodies: exercise the actual binding without creating rooms.
+  // The production edge supplies this header; browsers cannot choose their IP key.
+  const statuses: number[] = [];
+  for (let i = 0; i < 31; i++) {
+    const response = await request.post('/api/rooms', {
+      headers: { 'CF-Connecting-IP': '198.51.100.27' },
+      data: { name: 'Invalid', token: 'bad' },
+    });
+    statuses.push(response.status());
+  }
+  expect(statuses.slice(0, 30)).toEqual(Array(30).fill(401));
+  expect(statuses[30]).toBe(429);
+});
+
+test('audit: stalled join uploads cannot hold up authenticated room actions', async ({
+  request,
+}) => {
+  const a = await create(request);
+  const client = await connect(a.code, a.token);
+  const slow = httpRequest(`${base}/api/rooms/${a.code}/join`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+  });
+  slow.on('error', () => {});
+  try {
+    await expect.poll(() => client.state()?.game?.stage).toBe('lobby');
+    slow.write('{');
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    client.send({
+      type: 'action',
+      sequence: 1,
+      runId: client.state()!.game!.runId,
+      action: { kind: 'ready', value: true },
+    });
+    await expect.poll(() => client.state()?.game?.ready.length, { timeout: 2000 }).toBe(1);
+  } finally {
+    slow.destroy();
+    client.socket.close();
+  }
+});
+
+test('audit: oversized and binary frames are bounded on real WebSockets', async ({ request }) => {
+  const a = await create(request);
+  for (const payload of ['x'.repeat(1025), new Uint8Array(1025)]) {
+    const client = await connect(a.code, a.token);
+    try {
+      await expect.poll(() => client.state()?.game?.stage).toBe('lobby');
+      for (let i = 0; i < 16; i++) client.socket.send(payload);
+      await expect.poll(() => client.closeCode()).toBe(4003);
+    } finally {
+      client.socket.close();
+    }
+  }
+});
 async function create(request: APIRequestContext) {
   const token = generateToken();
   const response = await request.post('/api/rooms', { data: { name: 'Ada', token } });

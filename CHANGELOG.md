@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-10-29 — Independent final audit
+
+- Fix duplicate years when a three-player party loses 1986, swaps or restarts, then admits another player; normalize roles before start as well.
+- Keep slow join bodies outside the room's concurrency gate; enforce bounded upload duration and native edge admission limits.
+- Count malformed/oversized socket frames toward rate limits and reject frames from closing sockets.
+- Recover the same seat when the network returns after retry exhaustion; explain permanent active-run leave.
+- Add party-composition, slow-upload, malformed-frame and long-offline regressions plus complete browser playthroughs of every configuration for pairs and trios.
+- Correct stale release/asset claims and document actual data retention. See TEST_REPORT.md for verification and remaining release gates.
+
 ## Spatial presentation revision, 2026-10-29
 
 - Extend the approved cinematic direction with an immersive room backdrop, layered parallax, physical frames, recessed stations, tactile controls and engraved type across entry, opening, lobby, gameplay, Relay and ending.

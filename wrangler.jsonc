@@ -11,4 +11,18 @@
   },
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  // Native edge limits are approximate and local to each Cloudflare location.
+  // Generous network limits accommodate shared Wi-Fi; they are not a global budget cap.
+  "ratelimits": [
+    {
+      "name": "ROOM_CREATION_LIMIT",
+      "namespace_id": "10291001",
+      "simple": { "limit": 30, "period": 60 },
+    },
+    {
+      "name": "ROOM_ADMISSION_LIMIT",
+      "namespace_id": "10291002",
+      "simple": { "limit": 120, "period": 60 },
+    },
+  ],
 }

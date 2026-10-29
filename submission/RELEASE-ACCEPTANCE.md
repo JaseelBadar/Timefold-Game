@@ -1,6 +1,6 @@
 # TIMEFOLD final human acceptance — 29 October 2026
 
-Engineering candidate: `b2c0c2d776e4d7b9224124872451d01e65f1a183`, `revision/spatial-presentation`. [Hosted CI](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40789759459) passes. Use the [isolated preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/). Automated results and deployment identity: [TEST_REPORT.md](../TEST_REPORT.md).
+Engineering candidate: `codex/final-adversarial-audit`, based on `6a0fe17` / game `b2c0c2d`. The audit fixes are not deployed. The [isolated preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/) was previously verified at `b2c0c2d`; testing that older build cannot sign off the corrected candidate. Current verification: [TEST_REPORT.md](../TEST_REPORT.md). Deploy an identified audit commit to the isolated preview only with account authorization and include both rate-limit bindings.
 
 **GO for supervised preview play. Final release recommendation remains NO-GO until the two human gates below are signed off.** These checks are prepared, not executed. Chromium emulation and axe cannot certify real Safari or human comprehension.
 

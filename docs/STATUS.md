@@ -1,3 +1,7 @@
+# Independent final audit, 29 October 2026
+
+Candidate: `codex/final-adversarial-audit`, based on clean submission evidence `6a0fe17` and game `b2c0c2d`. Gameplay/transport defects were found and fixed; the prior preview does not contain them. See the leading section of [TEST_REPORT.md](../TEST_REPORT.md) for current results and the release decision. This section supersedes historical deployment/readiness claims below. No production deployment, PR #1 merge, paid service or submission was performed.
+
 # Spatial revision following cinematic approval, 29 October 2026
 
 The user approved the cinematic revision and requested stronger depth throughout the game. Branch `revision/spatial-presentation` starts from `6748d3d` and adds room backdrops, layered parallax, physical materials and controls, plus Still scene. Original art, server authority, private clues and production remain unchanged. Review [SPATIAL_REVIEW.md](SPATIAL_REVIEW.md) and its before/after gallery before promotion. See TEST_REPORT.md for actual verification and remaining device checks. No deployment or merge.

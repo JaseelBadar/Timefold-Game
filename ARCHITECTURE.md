@@ -1,5 +1,13 @@
 # TIMEFOLD architecture
 
+## Final audit corrections, 29 October 2026
+
+Before a lobby swap, restart or start, shared rules normalize occupied years into a distinct set for the current party size. In particular, a surviving 2026/2066 pair becomes 1986/2066 before rotation; a new third member then receives the vacant year. Existing valid assignments remain stable until an intentional swap.
+
+The outer Worker bounds JSON uploads to 2 KiB and five seconds, validates join payloads, and forwards a complete body into the room. Untrusted streaming uploads no longer hold the room's concurrency gate. The native `ROOM_CREATION_LIMIT` and `ROOM_ADMISSION_LIMIT` bindings limit creation to 30/minute and join/upgrade attempts to 120/minute per network IP, per Cloudflare location. They precede DO routing and use the platform-provided `CF-Connecting-IP`. These approximate limits deliberately allow shared Wi-Fi and do not cap global usage or traffic on existing sockets. Include both bindings in any authorized preview configuration; missing bindings fail closed.
+
+Closing sockets cannot process further application frames or re-authenticate. Binary/oversized frames count toward the existing 15-message/second socket budget. Heartbeat auto-response, event-deadline alarms and persisted action sequencing are unchanged. The client listens for online/visibility events to recover after its eight automatic retries, retaining the same session and pending action; fatal rejection or duplicate-tab takeover remains terminal. Explicit leave warns that the active seat cannot be recovered with a new token.
+
 ## Request-budget repair, 27 October 2026
 
 `worker/schedule.ts` selects one minimum real deadline: absolute room expiry, an actually running timed game's expiry, unauthenticated socket admission, authenticated socket liveness, or a disconnected lobby seat's reservation. There is no stage-based sweep. Scheduling replaces obsolete earlier alarms as well as earlier-required deadlines; a pause, win, authentication, leave or disconnect cannot retain a five-second alarm. A legacy alarm repairs itself on its next invocation. The constructor restores the existing alarm without rescheduling it, so it cannot postpone an alarm being delivered after hibernation.

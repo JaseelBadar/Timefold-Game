@@ -162,6 +162,27 @@ describe('event deadlines', () => {
 });
 
 describe('real Room handlers with virtual time and counted storage', () => {
+  it('audit: oversized frames cannot bypass the socket message budget', async () => {
+    const room = fixture();
+    const socket = new Socket(room.members[0].id);
+    const h = await harness(room, null, [socket]);
+    for (let i = 0; i < 16; i++) await h.object.webSocketMessage(socket, 'x'.repeat(1025));
+    expect(socket.code).toBe(4003);
+  });
+
+  it('audit: a replaced closing socket cannot authenticate and evict its replacement', async () => {
+    const room = fixture();
+    const token = generateToken();
+    room.members[0].tokenHash = createHash('sha256').update(token).digest('hex');
+    const old = new Socket(null);
+    old.close(4001);
+    const current = new Socket(room.members[0].id);
+    const h = await harness(room, null, [old, current]);
+    await h.object.webSocketMessage(old, JSON.stringify({ type: 'auth', token }));
+    expect(current.readyState).toBe(WebSocket.OPEN);
+    expect(h.storage.put).not.toHaveBeenCalled();
+  });
+
   it.each(['power', 'wall', 'door', 'exit', 'won'])(
     'an abandoned legacy %s room stops after recovery and expiry',
     async (stage) => {

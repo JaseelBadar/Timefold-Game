@@ -574,7 +574,9 @@ export function App() {
                 view &&
                 view.stage !== 'lobby' &&
                 view.stage !== 'won' &&
-                !window.confirm('Leave this room? The others will wait for you.')
+                !window.confirm(
+                  'Leave this run permanently? Your seat cannot be rejoined. The others must wait 90 seconds, then vote to return to the lobby. To return later, cancel and keep this tab open.',
+                )
               )
                 return;
               game.leave();

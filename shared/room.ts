@@ -134,3 +134,23 @@ export function snapshot(room: RoomData, connected: ReadonlySet<string>): RoomSn
     })),
   };
 }
+
+// Normalize the occupied years before rotating. A surviving 2026 seat is not
+// in the two-player cycle; mapping each old year independently can duplicate 1986.
+export function assignTimelines(room: RoomData, rotate = false): void {
+  const years: readonly Timeline[] = room.members.length === 2 ? [1986, 2066] : TIMELINES;
+  if (
+    new Set(room.members.map((m) => m.timeline)).size !== room.members.length ||
+    room.members.some((m) => !years.includes(m.timeline))
+  ) {
+    [...room.members]
+      .sort((a, b) => a.timeline - b.timeline)
+      .forEach((m, i) => {
+        m.timeline = years[i];
+      });
+  }
+  if (rotate)
+    room.members.forEach((m) => {
+      m.timeline = years[(years.indexOf(m.timeline) + 1) % years.length];
+    });
+}

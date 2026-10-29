@@ -26,6 +26,8 @@ import { nextRoomAlarm, type SocketDeadline } from './schedule';
 interface Env {
   ROOMS: DurableObjectNamespace<Room>;
   ASSETS: Fetcher;
+  ROOM_CREATION_LIMIT: RateLimit;
+  ROOM_ADMISSION_LIMIT: RateLimit;
 }
 interface Attachment {
   playerId: string | null;
@@ -50,15 +52,26 @@ async function readBody(request: Request): Promise<Record<string, unknown>> {
   let text = '';
   let length = 0;
   const decoder = new TextDecoder();
-  while (true) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    length += value.byteLength;
-    if (length > 2048) {
-      await reader.cancel();
-      throw new RoomError('Request is too large.', 413);
+  let timer: ReturnType<typeof setTimeout>;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new RoomError('Request body timed out. Try again.', 408));
+      void reader.cancel().catch(() => {});
+    }, 5000);
+  });
+  try {
+    while (true) {
+      const { value, done } = await Promise.race([reader.read(), deadline]);
+      if (done) break;
+      length += value.byteLength;
+      if (length > 2048) {
+        void reader.cancel().catch(() => {});
+        throw new RoomError('Request is too large.', 413);
+      }
+      text += decoder.decode(value, { stream: true });
     }
-    text += decoder.decode(value, { stream: true });
+  } finally {
+    clearTimeout(timer!);
   }
   text += decoder.decode();
   try {
@@ -86,6 +99,17 @@ export default {
     try {
       if (url.pathname === '/api/health' && request.method === 'GET') return json({ ok: true });
       if (url.pathname === '/api/rooms' && request.method === 'POST') {
+        if (
+          !(
+            await env.ROOM_CREATION_LIMIT.limit({
+              key: `create:${request.headers.get('CF-Connecting-IP') ?? 'local'}`,
+            })
+          ).success
+        )
+          return json(
+            { error: 'Too many rooms created from this network. Wait a minute and try again.' },
+            429,
+          );
         const body = await readBody(request);
         normalizeName(body.name);
         await tokenHash(body.token);
@@ -113,8 +137,33 @@ export default {
       ) {
         return json({ error: 'A WebSocket connection is required.' }, 426);
       }
+      if (
+        !(
+          await env.ROOM_ADMISSION_LIMIT.limit({
+            key: `admit:${request.headers.get('CF-Connecting-IP') ?? 'local'}`,
+          })
+        ).success
+      )
+        return json(
+          { error: 'Too many connection attempts from this network. Wait a minute and try again.' },
+          429,
+        );
+      // Never carry a client-controlled stream into the room's serial critical
+      // section: a stalled upload would stop gameplay, alarms and reconnections.
+      if (match[2] === 'join') {
+        const body = await readBody(request);
+        normalizeName(body.name);
+        await tokenHash(body.token);
+        return env.ROOMS.get(env.ROOMS.idFromName(match[1])).fetch(
+          new Request('https://room/join', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: body.name, token: body.token }),
+          }),
+        );
+      }
       return env.ROOMS.get(env.ROOMS.idFromName(match[1])).fetch(
-        new Request(`https://room/${match[2]}`, request),
+        new Request('https://room/socket', request),
       );
     } catch (error) {
       return failure(error);
@@ -284,13 +333,14 @@ export class Room extends DurableObject<Env> {
   async webSocketMessage(socket: WebSocket, raw: string | ArrayBuffer): Promise<void> {
     await this.ctx.blockConcurrencyWhile(async () => {
       try {
+        // Closing sockets may still deliver frames, including a queued re-auth.
+        if (socket.readyState !== WebSocket.OPEN) return;
         const now = Date.now();
         assertActive(this.room, now);
         const changed = this.maintain(now);
         await this.persist(changed);
         if (changed) this.broadcast();
-        if (typeof raw !== 'string' || raw.length > 1024)
-          throw new RoomError('Invalid message.', 400);
+        if (socket.readyState !== WebSocket.OPEN) return;
         const data = socket.deserializeAttachment() as Attachment;
         if (now - data.windowAt >= 1000) {
           data.windowAt = now;
@@ -307,6 +357,8 @@ export class Room extends DurableObject<Env> {
           socket.close(4003, 'Message limit exceeded.');
           return;
         }
+        if (typeof raw !== 'string' || raw.length > 1024)
+          throw new RoomError('Invalid message.', 400);
         const message: unknown = JSON.parse(raw);
         if (!message || typeof message !== 'object' || !('type' in message))
           throw new RoomError('Invalid message.');

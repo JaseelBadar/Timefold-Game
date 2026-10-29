@@ -1,5 +1,7 @@
 # Durable Object request budget — 27 October 2026
 
+**29 October audit update:** creation and join/upgrade routes now have native edge admission limits (30 and 120 attempts/minute per network respectively), and uploads are bounded before DO routing. Binary/oversized frames count toward the socket message limit. These are approximate per-location controls, not a global quota guarantee. Authenticated accepted actions still write the room record; distributed abuse, sustained socket activity and allocation-marker accumulation remain capacity risks. No account usage, production counters or long cloud soak was measured in this audit. Historical incident/reset observations below are not current account status. See TEST_REPORT.md.
+
 ## Incident and current metering
 
 The old `persist()` scheduled `min(room expiry, now + 5 seconds, timer expiry)` in every non-lobby stage, including `won`, paused and timed-out games. `alarm()` always called `persist()` again. Every such room could therefore generate **17,280 alarm invocations per 24 hours**, even after all clients closed. Six rooms alone could exceed 100,000 requests/day. Lobby polling generated another 2,880 invocations per room/day. These are code-derived steady-state estimates; an exact account-level attribution was not available from the inspected deployment metadata.

@@ -2,7 +2,7 @@
 
 **Same room. Eighty years apart.** A cooperative escape for two or three people on separate phones or laptops. Restore a circuit in 1986, open a path through the wall, and decode the light in 2066. Every player holds a piece the others need.
 
-Built for the Handshake x OpenAI Multiplayer Game Challenge. Target submission: October 29, 2026. **[Public testing preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev)** serves application commit `3d80ec4`, including the Durable Object request-budget repair. Cloud multiplayer is currently blocked by the already-exhausted free allowance until the reported reset at **28 October 2026, 00:00 UTC / 05:30 India**. This is an isolated preview, not the final release or a submitted entry.
+Built for the Handshake x OpenAI Multiplayer Game Challenge. Intended submission: October 29, 2026. The **[public testing preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev)** was last verified at game commit `b2c0c2d`; that historical verification does not cover the subsequent audit fixes. See [TEST_REPORT.md](TEST_REPORT.md) for the current candidate, results and release gates. The audit branch has not been deployed or submitted.
 
 ## Play locally
 
@@ -19,7 +19,7 @@ Each person selects **I am ready**, then the host begins. With two players, the 
 
 Replay requires everyone connected to vote. It returns to the lobby, swaps years and advances through three authored puzzle configurations. There is no claim of infinite puzzles or measured 5-8 minute playtime; that remains a target for fresh players.
 
-Refresh restores the same seat and clues through per-tab session storage. Active-run disconnects pause progress, and someone must choose **Continue together** after everyone returns. A missing player can be dropped by unanimous return-to-lobby vote after 90 seconds. In the lobby, disconnected seats are held for two minutes. Closing the tab may discard its session; duplicated tabs currently take over the same identity. Rooms expire 24 hours after creation.
+Refresh restores the same seat and clues through per-tab session storage. Active-run disconnects pause progress, and someone must choose **Continue together** after everyone returns. Network restoration or returning to a visible tab retries an exhausted connection; fatal session rejection still requires returning home. A missing player can be dropped by unanimous return-to-lobby vote after 90 seconds. In the lobby, disconnected seats are held for two minutes. Closing the tab may discard its session; duplicated tabs take over the same identity. Explicitly leaving an active run discards its session permanently. Rooms expire 24 hours after creation.
 
 ## Verify
 
@@ -67,4 +67,8 @@ Confirm the intended account first. The existing configuration packages static a
 
 ## Assets
 
-Room illustration and symbol icons are original SVG code. Newsreader and IBM Plex Sans are served from the application, with license texts in `public/`. No analytics, remote font CDN, copied game artwork or live AI calls.
+Room plates are original AI-generated raster artwork, with source prompts and provenance in [art/room-diorama/README.md](art/room-diorama/README.md). The controls use SVG symbol icons. Alegreya and Barlow Condensed are served locally under SIL OFL 1.1, with full notices in `public/proof/fonts/`; older font notices remain in `public/`. No analytics, remote font CDN or runtime AI calls.
+
+## Data and privacy
+
+Use a nickname. Room members see names, chosen years, gameplay and the latest 50 Relay messages (240 characters each). Clues are filtered by role; Relay is shared with everyone in the room, not end-to-end encrypted. The server keeps a session-token hash, never the bearer token. Your tab stores its bearer token and any unacknowledged action in session storage; introduction and comfort preferences use local storage. Gameplay, names, hashes and Relay records expire with the room after 24 hours; an allocation marker without player content remains to prevent invitation reuse. Replay clears the Relay history for the new run. Cloudflare processes network requests, including client IP addresses used for admission limits. Avoid sending sensitive information in Relay.

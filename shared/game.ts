@@ -1,5 +1,5 @@
 import type { Member, RoomData } from './room';
-import { RoomError } from './room';
+import { assignTimelines, RoomError } from './room';
 import type { Timeline } from './protocol';
 import {
   cellName,
@@ -180,15 +180,7 @@ export function applyGameAction(
       break;
     case 'rotate': {
       need(g.stage === 'lobby', 'Change years in the lobby.');
-      const years: Timeline[] = room.members.length === 2 ? [1986, 2066] : [1986, 2026, 2066];
-      room.members.forEach((m) => {
-        m.timeline =
-          room.members.length === 2
-            ? m.timeline === 1986
-              ? 2066
-              : 1986
-            : years[(years.indexOf(m.timeline) + 1) % years.length];
-      });
+      assignTimelines(room, true);
       g.ready = [];
       break;
     }
@@ -199,16 +191,7 @@ export function applyGameAction(
           room.members.every((m) => connected.has(m.id) && g.ready.includes(m.id)),
         'Everyone must be connected and ready.',
       );
-      if (room.members.length === 2) {
-        if (
-          !room.members.some((m) => m.timeline === 1986) ||
-          !room.members.some((m) => m.timeline === 2066)
-        ) {
-          const ordered = [...room.members].sort((a, b) => a.timeline - b.timeline);
-          ordered[0].timeline = 1986;
-          ordered[1].timeline = 2066;
-        }
-      }
+      assignTimelines(room);
       g.party = room.members.map((m) => m.id);
       g.stage = 'power';
       g.anchor = now;
@@ -317,12 +300,8 @@ export function applyGameAction(
       const voters = room.members.filter((m) => connected.has(m.id));
       if (voters.every((m) => g.votes.includes(m.id))) {
         room.members = voters;
-        const years: Timeline[] = room.members.length === 2 ? [1986, 2066] : [1986, 2026, 2066];
         if (room.members.length === 1) room.members[0].timeline = 1986;
-        else
-          room.members.forEach((m) => {
-            m.timeline = years[(years.indexOf(m.timeline) + 1) % years.length];
-          });
+        else assignTimelines(room, true);
         room.game = newGame((g.config + 1) % PUZZLES.length, g.timed || g.extraTime);
       }
       break;

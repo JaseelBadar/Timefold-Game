@@ -66,6 +66,7 @@ export function useRoom() {
     let heartbeat: ReturnType<typeof setInterval>;
     let cooldown: ReturnType<typeof setTimeout>;
     let socket: WebSocket;
+    let receivedAt = Date.now();
     pendingRef.current = readPending(session.playerId);
     setPending(pendingRef.current !== null);
     function clearPending() {
@@ -80,7 +81,7 @@ export function useRoom() {
       url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
       socket = new WebSocket(url);
       socketRef.current = socket;
-      let receivedAt = Date.now();
+      receivedAt = Date.now();
       let firstSnapshot = true;
       socket.onopen = () => {
         if (cancelled) {
@@ -170,7 +171,21 @@ export function useRoom() {
       setConnection('reconnecting');
       socket?.close(4000, 'Device went offline.');
     };
+    const wake = () => {
+      if (cancelled || terminal || document.hidden) return;
+      if (socket?.readyState === WebSocket.CLOSED) {
+        clearTimeout(timer);
+        attempt = 0;
+        connect();
+      } else if (socket?.readyState === WebSocket.OPEN) {
+        if (Date.now() - receivedAt > HEARTBEAT_TIMEOUT_MS)
+          socket.close(4000, 'Connection needs refreshing.');
+        else socket.send(HEARTBEAT_REQUEST);
+      }
+    };
     window.addEventListener('offline', offline);
+    window.addEventListener('online', wake);
+    document.addEventListener('visibilitychange', wake);
     connect();
     return () => {
       cancelled = true;
@@ -178,6 +193,8 @@ export function useRoom() {
       clearInterval(heartbeat);
       clearTimeout(cooldown);
       window.removeEventListener('offline', offline);
+      window.removeEventListener('online', wake);
+      document.removeEventListener('visibilitychange', wake);
       socket?.close();
       socketRef.current = null;
     };
