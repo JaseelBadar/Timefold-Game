@@ -1,6 +1,6 @@
 # TIMEFOLD final human acceptance — 29 October 2026
 
-Engineering candidate: `e6d956729cb66975a7937257f46462ed36a40627`, `integration/diorama-game`. [Hosted CI](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40746012952) passes. Use the [isolated preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/). Automated results and deployment identity: [TEST_REPORT.md](../TEST_REPORT.md).
+Engineering candidate: `b2c0c2d776e4d7b9224124872451d01e65f1a183`, `revision/spatial-presentation`. [Hosted CI](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40789759459) passes. Use the [isolated preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/). Automated results and deployment identity: [TEST_REPORT.md](../TEST_REPORT.md).
 
 **GO for supervised preview play. Final release recommendation remains NO-GO until the two human gates below are signed off.** These checks are prepared, not executed. Chromium emulation and axe cannot certify real Safari or human comprehension.
 
@@ -9,6 +9,7 @@ Use one short supervised room: begin as a fresh pair, then invite a third player
 ## Gate 1: real iPhone / Safari
 
 - [ ] Record iPhone model, iOS/Safari version, network, viewport/orientation and date. Confirm all six room plates/fonts load; check light arrival and open-door ending for blank frames or distracting hitches.
+- [ ] Watch all three opening chapters, then reopen How to play and skip it. Verify focus and scroll stay usable. Toggle Still Scene, reload and confirm the preference persists; enable iOS Reduce Motion and check that controls and clues remain intact.
 - [ ] Create/join by invitation, ready and start. Reach every control at narrow portrait width and in landscape, with Safari's toolbars visible. No horizontal clipping; sticky Relay must not cover clues or active controls.
 - [ ] Complete Power → Wall → Sequence → Together. Numeric keyboard must leave the input, error and submit action reachable. Enter a wrong code, retain it, correct it and escape. Check text zoom, focus visibility and usable touch targets.
 - [ ] Open/send/close Relay with the keyboard up; regain the previous control and scroll position. With VoiceOver, verify control names, private clues, stage/error announcements and dialog focus. Resolve applicable axe manual-review items; record any usability failure.
