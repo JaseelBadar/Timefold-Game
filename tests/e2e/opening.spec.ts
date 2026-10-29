@@ -117,9 +117,14 @@ test('opening: invitation and reconnect bypass; help preserves live room and Rel
     await a.keyboard.press('Escape');
     await expect(a.getByRole('button', { name: 'Open relay', exact: true })).toBeFocused();
     const before = await a.locator('.station').innerText();
-    await a.getByRole('button', { name: 'How to play', exact: true }).focus();
+    const help = a.getByRole('button', { name: 'How to play', exact: true });
+    // Establish the keyboard starting viewport before recording it. Focus/press
+    // may scroll an offscreen masthead on a later rendering step on Linux.
+    await help.scrollIntoViewIfNeeded();
+    await help.focus();
+    await expect(help).toBeInViewport();
     const scroll = await a.evaluate(() => scrollY);
-    await a.getByRole('button', { name: 'How to play', exact: true }).press('Enter');
+    await help.press('Enter');
     await expect(a.locator('#opening-guide')).toBeVisible();
     await expect(a.locator('.opening-reassurance')).toContainText('Help keeps the room running');
     await a.keyboard.press('Escape');
