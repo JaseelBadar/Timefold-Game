@@ -1,5 +1,9 @@
 # TIMEFOLD architecture
 
+## Playthrough corrections, 30 October 2026
+
+The client clears a Relay draft when the room or seat changes, while preserving it across modal close/reopen and replay within the same seat. Invitation feedback is also scoped to the seat. The first authenticated snapshot clears obsolete connection errors; terminal rejection/takeover errors remain global and an offline event cannot turn an ended session back into a reconnecting one. The protocol, authoritative rules, storage and approved scenes are unchanged.
+
 ## Final audit corrections, 29 October 2026
 
 Before a lobby swap, restart or start, shared rules normalize occupied years into a distinct set for the current party size. In particular, a surviving 2026/2066 pair becomes 1986/2066 before rotation; a new third member then receives the vacant year. Existing valid assignments remain stable until an intentional swap.

@@ -171,10 +171,66 @@ test('audit: exhausted offline retries recover the same seat when the network re
     });
     await c.context.setOffline(false);
     await expect(c.page.getByText('Link established', { exact: true })).toBeVisible();
+    await expect(c.page.getByText(/Cannot reach this room/)).not.toBeVisible();
     expect(c.state().players.find((p) => p.name === c.name)!.id).toBe(before);
     await c.page.getByRole('button', { name: 'Continue together', exact: true }).click();
     await escape(clients);
   } finally {
     for (const c of clients) await c.context.close();
+  }
+});
+
+test('playthrough: Relay drafts stay in their room', async ({ browser }) => {
+  const [client] = await party(browser, 1);
+  const { page, context } = client;
+  try {
+    const original = await page.getByTestId('room-code').innerText();
+    await page.getByRole('button', { name: 'Open relay', exact: true }).click();
+    await page.getByLabel('Message to the other years').fill('Only for my first group');
+    await page.getByRole('button', { name: 'Close relay', exact: true }).click();
+    await page.getByRole('button', { name: 'Open relay', exact: true }).click();
+    await expect(page.getByLabel('Message to the other years')).toHaveValue(
+      'Only for my first group',
+    );
+    await page.getByRole('button', { name: 'Close relay', exact: true }).click();
+    await page.getByRole('button', { name: 'Leave room', exact: true }).click();
+    await page.getByRole('button', { name: 'Create a room', exact: true }).click();
+    await expect(page.getByText('Link established', { exact: true })).toBeVisible();
+    await expect(page.getByTestId('room-code')).not.toHaveText(original);
+    await page.getByRole('button', { name: 'Open relay', exact: true }).click();
+    await expect(page.getByLabel('Message to the other years')).toHaveValue('');
+  } finally {
+    await context.close();
+  }
+});
+
+test('playthrough: a replaced tab stays ended across network changes', async ({ browser }) => {
+  const [client] = await party(browser, 1);
+  const replacement = await browser.newContext();
+  try {
+    // Reproduce browser tab duplication without logging or recording the credential.
+    const session = await client.page.evaluate(() =>
+      sessionStorage.getItem('timefold.session.v1')!,
+    );
+    await replacement.addInitScript(
+      (value) => sessionStorage.setItem('timefold.session.v1', value),
+      session,
+    );
+    const page = await replacement.newPage();
+    await page.goto('/');
+    await expect(page.getByText('Link established', { exact: true })).toBeVisible();
+    await expect(
+      client.page.getByRole('button', { name: 'Return home', exact: true }),
+    ).toBeVisible();
+    await client.context.setOffline(true);
+    await expect(client.page.getByText('Connection ended', { exact: true })).toBeVisible();
+    await client.context.setOffline(false);
+    await expect(
+      client.page.getByRole('button', { name: 'Return home', exact: true }),
+    ).toBeVisible();
+    await expect(page.getByText('Link established', { exact: true })).toBeVisible();
+  } finally {
+    await client.context.close();
+    await replacement.close();
   }
 });

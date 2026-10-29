@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-10-30 — Hands-on playthrough fixes
+
+- Clear unsent Relay drafts and invitation feedback when leaving a seat, preventing a draft from carrying into a different room. Closing Relay or reopening help within the same room still preserves the draft.
+- Clear obsolete outage errors after authenticated reconnection, keep replaced/rejected sessions ended across offline events, and present terminal connection errors outside puzzle controls.
+- Add real-browser regressions for cross-room draft isolation and duplicate-tab/network transitions; strengthen long-outage recovery verification.
+
 ## 2026-10-29 — Independent final audit
 
 - Fix duplicate years when a three-player party loses 1986, swaps or restarts, then admits another player; normalize roles before start as well.

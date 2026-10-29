@@ -506,6 +506,11 @@ export function App() {
     setUnreadAt(0);
   }, [view?.runId]);
   useEffect(() => {
+    // A draft belongs to this seat, not the next group entered in the same tab.
+    setMessage('');
+    setCopyStatus('');
+  }, [game.session?.code, game.session?.playerId]);
+  useEffect(() => {
     if (relay.current?.open) {
       setUnreadAt(view?.relay.at(-1)?.id ?? 0);
       relayLog.current?.scrollTo({ top: relayLog.current.scrollHeight });

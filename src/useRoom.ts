@@ -109,6 +109,11 @@ export function useRoom() {
         if (message.type === 'state') {
           attempt = 0;
           setConnection('online');
+          if (firstSnapshot) {
+            // Authentication succeeded: a previous outage is no longer an error.
+            setError('');
+            setErrorKind(null);
+          }
           setRoom((previous) =>
             !previous || message.room.revision >= previous.revision ? message.room : previous,
           );
@@ -131,6 +136,7 @@ export function useRoom() {
           clearPending();
           if (message.fatal) {
             terminal = true;
+            setErrorKind(null);
             setConnection('ended');
           }
         }
@@ -141,6 +147,7 @@ export function useRoom() {
         if (event.code === 4001) {
           terminal = true;
           setError('This session was opened in another tab. Return home to join as a new player.');
+          setErrorKind(null);
         }
         if (event.code === 4003) terminal = true;
         if (terminal) {
@@ -153,6 +160,7 @@ export function useRoom() {
         // Stop after bounded retries; retain the session so a reload can retry later.
         if (attempt >= 8) {
           setConnection('ended');
+          setErrorKind(null);
           setError(
             'Cannot reach this room. It may have expired, or your connection is unavailable.',
           );
@@ -168,6 +176,7 @@ export function useRoom() {
     setError('');
     setErrorKind(null);
     const offline = () => {
+      if (cancelled || terminal) return;
       setConnection('reconnecting');
       socket?.close(4000, 'Device went offline.');
     };
