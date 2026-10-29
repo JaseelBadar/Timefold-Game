@@ -1,8 +1,8 @@
 # TIMEFOLD final human acceptance — 29 October 2026
 
-Engineering candidate: `codex/final-adversarial-audit`, based on `6a0fe17` / game `b2c0c2d`. The audit fixes are not deployed. The [isolated preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/) was previously verified at `b2c0c2d`; testing that older build cannot sign off the corrected candidate. Current verification: [TEST_REPORT.md](../TEST_REPORT.md). Deploy an identified audit commit to the isolated preview only with account authorization and include both rate-limit bindings.
+Engineering candidate: `18ce67e07d15607d36699780178de2729670a841` on `codex/final-adversarial-audit`, based on `6a0fe17` / game `b2c0c2d`. [Hosted CI](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40820688978) passes all 76 unit and 37 browser tests, formatting, typechecks and build. The audit fixes are not deployed. The [isolated preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/) was previously verified at `b2c0c2d`; testing that older build cannot sign off the corrected candidate. Current verification: [TEST_REPORT.md](../TEST_REPORT.md). Deploy the identified audit commit to the isolated preview only with account authorization and include both rate-limit bindings.
 
-**GO for supervised preview play. Final release recommendation remains NO-GO until the two human gates below are signed off.** These checks are prepared, not executed. Chromium emulation and axe cannot certify real Safari or human comprehension.
+**Final release recommendation: NO-GO until the corrected preview is verified and the two human gates below are signed off.** These checks are prepared, not executed. Chromium emulation and axe cannot certify real Safari or human comprehension.
 
 Use one short supervised room: begin as a fresh pair, then invite a third player in the replay lobby to check all three seats. Include a real iPhone running Safari and separate devices/connections. Check account usage before/after; stop on quota errors, a request surge, repeated disconnects or blocked gameplay. Explicitly Leave room on every client and close the tabs afterward. Do not run another automated public suite.
 
@@ -29,8 +29,9 @@ Sign-off: **PENDING** — participants, completion/interventions, replay interes
 
 ## Exact release blockers and limits
 
-1. **OPEN:** no recorded real-iPhone Safari/VoiceOver completion of Gate 1.
-2. **OPEN:** no recorded fresh-pair/trio acceptance of Gate 2.
-3. **Conditional blocker:** any reproducible loss of private-clue isolation, authoritative progress, recoverability, reachable controls, core assets or stable quota usage found during these checks. Fix and rerun the affected local regressions before promotion.
+1. **OPEN:** corrected candidate has not been deployed to the isolated preview or verified with both rate-limit bindings and account usage checks.
+2. **OPEN:** no recorded real-iPhone Safari/VoiceOver completion of Gate 1.
+3. **OPEN:** no recorded fresh-pair/trio acceptance of Gate 2.
+4. **Conditional blocker:** any reproducible loss of private-clue isolation, authoritative progress, recoverability, reachable controls, core assets or stable quota usage found during these checks. Fix and rerun the affected local regressions before promotion.
 
 Physical Android/Firefox, hardware GPU frame presentation, sustained load, long cloud soak and active-session rollout remain unverified risks. Exact billed Durable Object/SQLite totals can lag analytics. No production release, merge or contest submission is performed by this checklist; preserve `229c86a`, the existing fallback ref, prior preview deployments and the named pre-integration stash.
