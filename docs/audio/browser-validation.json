@@ -1,0 +1,10 @@
+{
+  "requests": [
+    "/audio/home.wav",
+    "/audio/1986.wav",
+    "/audio/2026.wav",
+    "/audio/click.wav",
+    "/audio/lobby.wav"
+  ],
+  "errors": []
+}

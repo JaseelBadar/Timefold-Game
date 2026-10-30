@@ -87,3 +87,10 @@
 - Integrate the approved room artwork, typography and maintenance-note controls across the complete multiplayer game, including all three eras and personalized ending.
 - Preserve all authoritative puzzle, two/three-player, Relay, recovery, hints, timer, replay and privacy behavior.
 - Add matching unlit/2026 plates, physical shutter and door presentation, local fonts, accessibility regressions and real multiplayer screenshot/performance evidence.
+
+## 2026-10-30 — Living score creative branch
+
+- Add original reproducible score, era beds and physical interaction sounds, optional gesture-based playback, independent persistent volumes and bounded audio lifecycle.
+- Animate window weather, localized lighting, cast shadows, analog response, timeline conduits and interface arrivals while preserving approved artwork and game layout.
+- Preserve the audited multiplayer, persistence, reconnection, quota and security implementation unchanged.
+- Add audio lifecycle/browser regressions and desktop/mobile audiovisual evidence. Physical-device and listening acceptance remain release gates.

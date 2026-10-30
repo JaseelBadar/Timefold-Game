@@ -1,3 +1,4 @@
+import { Soundscape } from './Soundscape';
 import { useEffect, useRef, useState, type FormEvent, type ComponentProps } from 'react';
 import { TIMELINES, type Timeline } from '../shared/protocol';
 import {
@@ -567,6 +568,16 @@ export function App() {
           TIME<span className="brand-fold">FOLD</span>
         </a>
         <span className="edition">AN EXPERIMENT IN FINDING EACH OTHER</span>
+        <Soundscape
+          cue={view?.stage ?? 'home'}
+          era={year}
+          suspended={
+            !!game.session && (game.connection !== 'online' || !!view?.paused || !!view?.expired)
+          }
+          effect={view?.effect?.id}
+          relay={view?.relay.at(-1)?.id}
+          error={game.error}
+        />
         <OpeningGuide
           canAutoOpen={!new URLSearchParams(location.search).has('room') && !game.session}
           active={!!view && view.stage !== 'lobby' && view.stage !== 'won'}

@@ -1,0 +1,15 @@
+# Original TIMEFOLD score — One light, across the years
+
+All eighteen WAV files in `public/audio` are original procedural compositions and sound designs authored for this repository. No sampled recordings, soundfonts, existing melodies, external audio services, streaming sources or third-party assets are used. They may be used, modified and distributed with TIMEFOLD. No separate third-party audio attribution or license purchase is required. This is provenance of the source process, not a claim that generated material carries exclusive copyright in every jurisdiction.
+
+Reproduce with Python 3 + NumPy: `python scripts/compose-audio.py`. The seed, pitches, timing, modal resonances, envelopes and reflection taps are all in that source. Runtime requires neither Python nor NumPy. Validate rendered signals with `python scripts/validate-audio.py`.
+
+The musical identity is a spacious D–A–E–F gesture, eight bars at 40 bpm (48 seconds), written with rests and overlapping decays. Home states the gesture; lobby leaves more space; power moves it into the bass; wall separates its registers; door delays resolution; exit adds an answering F phrase; won opens D and F voicings and always begins at the first note. Quiet integer-cycle fundamentals and wrapped reflection tails avoid hard loop seams. This is intentionally synthesized chamber music, not a recording of acoustic instruments.
+
+Each stage combines one score file with an era bed: 1986 has warm electrical partials; 2026 has rain and slowly bowed partials; 2066 has filtered wind and isolated high resonances. Clicks and mechanisms use short inharmonic modes and damped noise; Relay, lens, error, timeline propagation, recovery and the final door have distinct files. Sounds remain optional and clues remain textual/visual.
+
+The browser loads nothing until an explicit Sound on gesture. WAV/PCM avoids codec-specific priming gaps. Each 48-second mono 24 kHz bed is 2,304,044 bytes; a first score/era pair is 4,608,088 bytes. Total installed audio is 23,485,752 bytes. This is a deliberate compatibility/size tradeoff, not an optimized compressed soundtrack. The decoded cache retains at most five assets; current and retiring loops have bounded ownership, effects have an 80 ms throttle and five-voice ceiling. Stage changes use 2.4-second gain ramps. Music defaults to 30%, effects to 55%; independent volumes persist, and every visit begins sound-off for predictable consent/autoplay behavior.
+
+Signal validation checks actual WAV data for non-silence, peaks, RMS, seam differences and clipping. Browser tests exercise real AudioContext decoding, gesture entry, mute, stored levels and unavailable APIs. These checks cannot certify emotional impact, speaker/headphone balance or physical Safari behavior. Human listening and hardware acceptance are required before calling this a finished professional master.
+
+The output bus also applies a gentle high-ratio compressor for overlapping interaction peaks. It does not replace listening and mastering acceptance.

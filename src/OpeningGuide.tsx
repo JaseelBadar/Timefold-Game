@@ -84,6 +84,7 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
         ref={dialog}
         id="opening-guide"
         className="opening-guide"
+        data-sound-era={current.year}
         aria-labelledby="opening-title"
         aria-describedby="opening-description"
         onClose={() => {
@@ -101,6 +102,7 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
         }}
       >
         <header className="opening-masthead">
+          <div id="opening-sound" />
           <span className="opening-wordmark">
             TIME<span>FOLD</span>
           </span>

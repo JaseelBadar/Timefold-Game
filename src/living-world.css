@@ -1,0 +1,321 @@
+/* Local light, weather and cast shadows. No particles or frame-driven JS. */
+.environment {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: paint;
+}
+.environment span {
+  position: absolute;
+  display: block;
+}
+.window-weather {
+  left: 0;
+  top: 0;
+  width: 18%;
+  height: 52%;
+  opacity: 0.13;
+  background: repeating-linear-gradient(
+    107deg,
+    transparent 0 24px,
+    #b4c7cb 25px,
+    transparent 26px 47px
+  );
+  transform: skewY(-5deg);
+  animation: window-rain 7s linear infinite;
+}
+.room-1986 .window-weather {
+  opacity: 0.045;
+  animation-duration: 12s;
+}
+.room-2066 .window-weather {
+  background: #0c171510;
+  clip-path: polygon(0 0, 30% 0, 100% 100%, 70% 100%);
+  animation: late-light 23s ease-in-out infinite alternate;
+  opacity: 0.35;
+}
+.room-shadow {
+  left: 5%;
+  top: 12%;
+  width: 24%;
+  height: 62%;
+  background: linear-gradient(
+    95deg,
+    transparent 30%,
+    #030a0c40 31% 36%,
+    transparent 37% 62%,
+    #030a0c30 63% 66%,
+    transparent 67%
+  );
+  transform-origin: top left;
+  animation: outside-branches 19s ease-in-out infinite alternate;
+}
+.room-2026 .room-shadow {
+  animation-duration: 13s;
+  opacity: 0.65;
+}
+.room-2066 .room-shadow {
+  animation-duration: 29s;
+  opacity: 0.8;
+}
+.lamp-breath {
+  left: 57%;
+  top: 30%;
+  width: 23%;
+  height: 48%;
+  background: radial-gradient(ellipse at 55% 60%, #edb55a1a, transparent 65%);
+  opacity: 0;
+}
+.is-lit .lamp-breath {
+  animation: filament 9s ease-in-out infinite;
+}
+.room-2026.is-lit .lamp-breath {
+  animation-duration: 13s;
+}
+.room-2066.is-lit .lamp-breath {
+  animation-duration: 17s;
+}
+.clock-hand {
+  left: 31%;
+  top: 50%;
+  width: 1px;
+  height: 1.1%;
+  background: #af9b6c66;
+  transform-origin: 50% 0;
+  animation: gauge-settle 11s ease-in-out infinite alternate;
+}
+.room-2066 .clock-hand {
+  animation: none;
+  transform: rotate(115deg);
+}
+.current-travel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.current-travel path {
+  fill: none;
+  stroke: #f1c879;
+  stroke-width: 2;
+  animation: conduction 1.7s ease-out both;
+}
+/* Keep the full-screen plate cached; only a small cast shadow moves behind forms. */
+.app-shell::after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  left: 0;
+  top: 12vh;
+  width: 24vw;
+  height: 34vh;
+  background: #00000020;
+  clip-path: polygon(0 0, 8% 0, 70% 100%, 62% 100%, 0 16%);
+  transform-origin: top left;
+  animation: outside-branches 21s ease-in-out infinite alternate;
+}
+.station,
+.entry-form,
+.ending,
+.relay-dialog[open] {
+  animation: instrument-arrival 0.55s ease-out both;
+}
+.timeline-effect {
+  animation: instrument-arrival 0.65s ease-out both;
+}
+button,
+a.primary,
+summary {
+  transition:
+    transform 140ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+button:active:not(:disabled):not([aria-disabled='true']),
+a.primary:active {
+  transform: translateY(2px);
+}
+input:focus-visible {
+  outline-offset: 4px;
+}
+.sound-controls {
+  position: relative;
+  font-size: 14px;
+  margin-left: auto;
+  z-index: 20;
+}
+.sound-controls summary {
+  cursor: pointer;
+  padding: 10px;
+  white-space: nowrap;
+}
+.sound-panel {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: min(290px, 80vw);
+  padding: 20px;
+  background: #182124;
+  border: 1px solid #ac946b;
+  box-shadow: 0 12px 28px #0009;
+}
+.sound-panel p {
+  margin: 0 0 12px;
+}
+.sound-panel label {
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+.sound-panel input {
+  width: 100%;
+  accent-color: #d8ac78;
+}
+.sound-panel small {
+  display: block;
+  line-height: 1.5;
+}
+@keyframes window-rain {
+  to {
+    transform: translate3d(-8px, 18px, 0) skewY(-5deg);
+  }
+}
+@keyframes outside-branches {
+  from {
+    transform: skewX(-2deg);
+  }
+  to {
+    transform: skewX(3deg) translateX(3px);
+  }
+}
+@keyframes late-light {
+  from {
+    transform: translateX(-10%);
+    opacity: 0.15;
+  }
+  to {
+    transform: translateX(12%);
+    opacity: 0.4;
+  }
+}
+@keyframes filament {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  46% {
+    opacity: 0.85;
+  }
+  49% {
+    opacity: 0.7;
+  }
+  53% {
+    opacity: 0.9;
+  }
+}
+@keyframes clockwork {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes conduction {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 0.45;
+  }
+  45% {
+    opacity: 0.22;
+  }
+  60% {
+    opacity: 0.3;
+  }
+}
+@keyframes room-exposure {
+  from {
+    opacity: 0.94;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes instrument-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+html[data-scene-hidden='true'] *,
+html[data-scene-hidden='true'] *::before,
+html[data-scene-hidden='true'] *::after {
+  animation-play-state: paused !important;
+}
+html[data-scene-motion='off'] *,
+html[data-scene-motion='off'] *::before,
+html[data-scene-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 600px) {
+  .masthead {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 80px;
+    gap: 8px;
+    padding-block: 12px;
+  }
+  .environment .clock-hand {
+    display: none;
+  }
+}
+
+@keyframes gauge-settle {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+#opening-sound .sound-panel {
+  left: 0;
+  right: auto;
+}
+
+@media (max-width: 600px) {
+  .opening-masthead {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #opening-sound {
+    order: 3;
+    width: 100%;
+  }
+  #opening-sound .sound-controls summary {
+    padding: 4px 0;
+  }
+}
+
+[data-scene-visible='false'] .environment span {
+  animation-play-state: paused !important;
+}

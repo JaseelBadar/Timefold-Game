@@ -1,0 +1,146 @@
+{
+  "1986": {
+    "duration": 48.0,
+    "peakDbFS": -26.42,
+    "rmsDbFS": -40.68,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 4796
+  },
+  "2026": {
+    "duration": 48.0,
+    "peakDbFS": -20.58,
+    "rmsDbFS": -36.8,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 4798
+  },
+  "2066": {
+    "duration": 48.0,
+    "peakDbFS": -26.39,
+    "rmsDbFS": -44.73,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 4783
+  },
+  "click": {
+    "duration": 0.09,
+    "peakDbFS": -17.28,
+    "rmsDbFS": -33.84,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 8
+  },
+  "door-open": {
+    "duration": 3.4,
+    "peakDbFS": -9.88,
+    "rmsDbFS": -28.38,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 340
+  },
+  "door": {
+    "duration": 48.0,
+    "peakDbFS": -16.1,
+    "rmsDbFS": -30.5,
+    "loopBoundaryJump": 0.000336,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 4800
+  },
+  "error": {
+    "duration": 0.38,
+    "peakDbFS": -15.99,
+    "rmsDbFS": -32.79,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 36
+  },
+  "exit": {
+    "duration": 48.0,
+    "peakDbFS": -15.49,
+    "rmsDbFS": -29.63,
+    "loopBoundaryJump": 0.000336,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 4800
+  },
+  "fold": {
+    "duration": 2.8,
+    "peakDbFS": -11.54,
+    "rmsDbFS": -27.97,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 280
+  },
+  "home": {
+    "duration": 48.0,
+    "peakDbFS": -15.96,
+    "rmsDbFS": -29.82,
+    "loopBoundaryJump": 0.000549,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 4800
+  },
+  "lens": {
+    "duration": 0.7,
+    "peakDbFS": -14.46,
+    "rmsDbFS": -32.27,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 66
+  },
+  "lobby": {
+    "duration": 48.0,
+    "peakDbFS": -16.27,
+    "rmsDbFS": -31.18,
+    "loopBoundaryJump": 0.000336,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 4800
+  },
+  "mechanism": {
+    "duration": 0.5,
+    "peakDbFS": -14.29,
+    "rmsDbFS": -32.27,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 47
+  },
+  "power": {
+    "duration": 48.0,
+    "peakDbFS": -16.54,
+    "rmsDbFS": -30.57,
+    "loopBoundaryJump": 0.000397,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 4800
+  },
+  "reconnect": {
+    "duration": 1.1,
+    "peakDbFS": -11.18,
+    "rmsDbFS": -25.67,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 110
+  },
+  "relay": {
+    "duration": 0.3,
+    "peakDbFS": -13.98,
+    "rmsDbFS": -32.45,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 28
+  },
+  "wall": {
+    "duration": 48.0,
+    "peakDbFS": -16.12,
+    "rmsDbFS": -31.1,
+    "loopBoundaryJump": 0.000214,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 4800
+  },
+  "won": {
+    "duration": 48.0,
+    "peakDbFS": -12.1,
+    "rmsDbFS": -27.01,
+    "loopBoundaryJump": 0.000366,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 4800
+  }
+}

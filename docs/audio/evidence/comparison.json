@@ -1,0 +1,42 @@
+[
+  {
+    "label": "audited",
+    "device": "desktop",
+    "scope": "180 frames spanning chapter 1 to 2 to 3 and return home; decoded first plate; no audio",
+    "video": false,
+    "frames": 180,
+    "p95": 33.299999999999955,
+    "max": 33.400000000000034,
+    "over25": 10
+  },
+  {
+    "label": "audited",
+    "device": "phone",
+    "scope": "180 frames spanning chapter 1 to 2 to 3 and return home; decoded first plate; no audio",
+    "video": false,
+    "frames": 180,
+    "p95": 16.700000000000273,
+    "max": 16.800000000000182,
+    "over25": 0
+  },
+  {
+    "label": "living",
+    "device": "desktop",
+    "scope": "180 frames spanning chapter 1 to 2 to 3 and return home; decoded first plate; no audio",
+    "video": false,
+    "frames": 180,
+    "p95": 16.799999999999727,
+    "max": 33.299999999999955,
+    "over25": 2
+  },
+  {
+    "label": "living",
+    "device": "phone",
+    "scope": "180 frames spanning chapter 1 to 2 to 3 and return home; decoded first plate; no audio",
+    "video": false,
+    "frames": 180,
+    "p95": 16.799999999999727,
+    "max": 16.800000000000182,
+    "over25": 0
+  }
+]

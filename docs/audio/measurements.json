@@ -1,0 +1,110 @@
+{
+  "home": {
+    "seconds": 48.0,
+    "peak": 0.1593,
+    "rms": 0.0323,
+    "bytes": 2304044
+  },
+  "lobby": {
+    "seconds": 48.0,
+    "peak": 0.1537,
+    "rms": 0.0276,
+    "bytes": 2304044
+  },
+  "power": {
+    "seconds": 48.0,
+    "peak": 0.149,
+    "rms": 0.0296,
+    "bytes": 2304044
+  },
+  "wall": {
+    "seconds": 48.0,
+    "peak": 0.1564,
+    "rms": 0.0279,
+    "bytes": 2304044
+  },
+  "door": {
+    "seconds": 48.0,
+    "peak": 0.1566,
+    "rms": 0.0299,
+    "bytes": 2304044
+  },
+  "exit": {
+    "seconds": 48.0,
+    "peak": 0.168,
+    "rms": 0.033,
+    "bytes": 2304044
+  },
+  "won": {
+    "seconds": 48.0,
+    "peak": 0.2485,
+    "rms": 0.0446,
+    "bytes": 2304044
+  },
+  "1986": {
+    "seconds": 48.0,
+    "peak": 0.0478,
+    "rms": 0.0093,
+    "bytes": 2304044
+  },
+  "2026": {
+    "seconds": 48.0,
+    "peak": 0.0935,
+    "rms": 0.0145,
+    "bytes": 2304044
+  },
+  "2066": {
+    "seconds": 48.0,
+    "peak": 0.048,
+    "rms": 0.0058,
+    "bytes": 2304044
+  },
+  "click": {
+    "seconds": 0.09,
+    "peak": 0.1368,
+    "rms": 0.0203,
+    "bytes": 4364
+  },
+  "relay": {
+    "seconds": 0.3,
+    "peak": 0.2001,
+    "rms": 0.0239,
+    "bytes": 14444
+  },
+  "mechanism": {
+    "seconds": 0.5,
+    "peak": 0.193,
+    "rms": 0.0244,
+    "bytes": 24044
+  },
+  "lens": {
+    "seconds": 0.7,
+    "peak": 0.1892,
+    "rms": 0.0244,
+    "bytes": 33644
+  },
+  "error": {
+    "seconds": 0.38,
+    "peak": 0.1587,
+    "rms": 0.023,
+    "bytes": 18284
+  },
+  "fold": {
+    "seconds": 2.8,
+    "peak": 0.265,
+    "rms": 0.04,
+    "bytes": 134444
+  },
+  "door-open": {
+    "seconds": 3.4,
+    "peak": 0.3207,
+    "rms": 0.0381,
+    "bytes": 163244
+  },
+  "reconnect": {
+    "seconds": 1.1,
+    "peak": 0.276,
+    "rms": 0.0521,
+    "bytes": 52844
+  }
+}

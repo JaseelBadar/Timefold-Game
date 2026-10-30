@@ -1,0 +1,19 @@
+{
+  "soundRequests": [
+    "/audio/home.wav",
+    "/audio/1986.wav",
+    "/audio/click.wav",
+    "/audio/lobby.wav",
+    "/audio/power.wav",
+    "/audio/fold.wav",
+    "/audio/wall.wav",
+    "/audio/door.wav",
+    "/audio/1986.wav",
+    "/audio/exit.wav",
+    "/audio/door-open.wav",
+    "/audio/won.wav"
+  ],
+  "errors": [],
+  "stages": ["lobby", "power", "wall", "door", "exit", "won"],
+  "transport": "three independent real workerd clients"
+}
