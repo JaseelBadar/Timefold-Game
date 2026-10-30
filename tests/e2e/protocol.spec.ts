@@ -346,7 +346,9 @@ test('real game protocol keeps clues private and serializes simultaneous permitt
     expect(clients[0].state()?.game?.feed).toBe('C');
     for (const client of clients) {
       const payload = JSON.stringify(client.messages);
-      expect(payload).not.toContain('4792');
+      // The solution is a string value. A countdown such as 479249 ms (or a
+      // random UUID containing those digits) is not a leaked sequence.
+      expect(payload).not.toContain('"4792"');
       expect(payload).not.toContain('tokenHash');
       expect(payload).not.toContain('"config"');
     }
