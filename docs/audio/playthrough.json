@@ -1,0 +1,19 @@
+{
+  "soundRequests": [
+    "/audio/licensed/descent.mp3",
+    "/audio/1986.wav",
+    "/audio/click.wav",
+    "/audio/hover.wav",
+    "/audio/settings.wav",
+    "/audio/select.wav",
+    "/audio/confirm.wav",
+    "/audio/licensed/frontier.mp3",
+    "/audio/transition.wav",
+    "/audio/fold.wav",
+    "/audio/door-open.wav",
+    "/audio/licensed/heart.mp3"
+  ],
+  "errors": [],
+  "stages": ["lobby", "power", "wall", "door", "exit", "won"],
+  "transport": "three independent real workerd clients"
+}

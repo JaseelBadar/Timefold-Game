@@ -1,3 +1,4 @@
+import { Chronograph } from './Chronograph';
 import { useEffect, useRef, useState } from 'react';
 import { RoomScene } from './RoomScene';
 import { SceneMotionControl } from './SceneDepth';
@@ -7,29 +8,29 @@ const chapters = [
   {
     year: 1986,
     label: 'The premise',
-    title: 'One room.',
-    emphasis: 'Eighty years apart.',
-    text: 'You and your friends arrive in different years of the same room. What you change in the past can reach someone in the future.',
+    title: 'You can hear them.',
+    emphasis: 'The room is empty.',
+    text: 'Rain at the window. Nine brass covers on the wall. A lamp that should be dead. Your friends describe the same room, but theirs has aged decades. Touch something. Ask what changed.',
     note: 'A cooperative escape for 2–3 people. Each person needs their own phone or laptop.',
-    caption: 'The beginning / a light left for someone else',
+    caption: '1986 / the first disturbance',
   },
   {
     year: 2026,
     label: 'How to play',
-    title: 'Your missing piece',
-    emphasis: 'is someone else’s clue.',
-    text: 'Your screens hold different clues and controls. Describe what you see, compare your discoveries, and work out what to try together. No one has the whole answer.',
+    title: 'You found a switch.',
+    emphasis: 'They found the consequence.',
+    text: 'Your wiring is intact. Their diagram is legible. In the last year, only one coil survived. Say what you see. Let the others disagree. The right answer has to survive all three rooms.',
     note: 'Three players: one in each year. Two players: 1986 and 2066, with the missing year’s clues carried between you.',
-    caption: 'The repair / a change that travels forward',
+    caption: '2026 / evidence of a repair you have not made yet',
   },
   {
     year: 2066,
     label: 'Stay connected',
-    title: 'Let your words',
-    emphasis: 'cross the years.',
-    text: 'Talk in person, use your own call, or open Relay to type to everyone in your room. Share the details only you can see. Listen for what the others need.',
+    title: 'A voice in the static.',
+    emphasis: 'Keep it close.',
+    text: 'The years have taken the paint, the wiring, almost everything. They have left you a way to speak. Stay on your call, talk across the table, or use Relay. A detail you dismiss may be the one they need.',
     note: 'Choose untimed play in the lobby, or pause together during play. Hints are optional. Find your way out together.',
-    caption: 'What remains / someone kept the light on',
+    caption: '2066 / the last person in the room',
   },
 ] as const;
 
@@ -84,6 +85,7 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
         ref={dialog}
         id="opening-guide"
         className="opening-guide"
+        data-sound-era={current.year}
         aria-labelledby="opening-title"
         aria-describedby="opening-description"
         onClose={() => {
@@ -101,10 +103,14 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
         }}
       >
         <header className="opening-masthead">
+          <div id="opening-sound" />
           <span className="opening-wordmark">
             TIME<span>FOLD</span>
           </span>
-          <span className="opening-edition">A FIELD GUIDE TO FINDING EACH OTHER</span>
+          <div className="opening-clock">
+            <Chronograph compact />
+          </div>
+          <span className="opening-edition">RECOVERED FIELD NOTES / READ BEFORE ENTRY</span>
           <button className="quiet" onClick={() => setShowing(false)}>
             {active ? 'Return to game' : 'Skip introduction'} <span aria-hidden="true">↗</span>
           </button>
@@ -163,7 +169,7 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
             <p className="opening-reassurance">
               {active
                 ? 'Help keeps the room running. Use Pause in the game if you need more time.'
-                : 'No fast hands needed. Just each other.'}{' '}
+                : 'Nothing in this room rewards haste. Compare your evidence.'}{' '}
               Replay this guide anytime from How to play.
             </p>
             <SceneMotionControl />

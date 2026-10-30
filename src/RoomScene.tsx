@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useEffect } from 'react';
 import type { GameView } from '../shared/game-types';
 import type { Timeline } from '../shared/protocol';
 import { useSceneDepth } from './SceneDepth';
@@ -13,6 +13,18 @@ export const RoomScene = memo(function RoomScene({
   preview?: boolean;
 }) {
   const depth = useSceneDepth();
+  useEffect(() => {
+    const element = depth.current;
+    if (!element || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        element.dataset.sceneVisible = String(entry.isIntersecting);
+      },
+      { rootMargin: '80px' },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [depth]);
   const lit =
     preview ||
     game?.stage === 'won' ||
@@ -55,6 +67,24 @@ export const RoomScene = memo(function RoomScene({
               decoding="async"
               className={`lit-plate ${lit ? 'visible' : ''}`}
             />
+          )}
+          <div className="environment" aria-hidden="true">
+            <span className="window-weather" />
+            <span className="window-rivulets" />
+            <span className="window-reflection" />
+            <span className="room-shadow" />
+            <span className="lamp-breath" />
+            <span className="clock-hand" />
+          </div>
+          {game?.effect && (
+            <svg
+              key={game.effect.id}
+              className="current-travel"
+              viewBox="0 0 1536 1024"
+              aria-hidden="true"
+            >
+              <path d="M480 480V133Q480 120 500 120H650Q690 120 690 150V205M790 205V130Q790 112 760 112H430V430M850 535V715H1008V445" />
+            </svg>
           )}
           {selected != null && (
             <div

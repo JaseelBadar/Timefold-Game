@@ -33,7 +33,7 @@ for (const [device, width, height] of [
     await context.addInitScript({ path: 'node_modules/axe-core/axe.min.js' });
     try {
       await page.goto('/');
-      const dialog = page.getByRole('dialog', { name: /One room/ });
+      const dialog = page.getByRole('dialog', { name: /You can hear them/ });
       await expect(dialog).toBeVisible();
       await expect(page.locator('#opening-title')).toBeFocused();
       await page.evaluate(() => document.fonts.ready);
@@ -73,11 +73,9 @@ for (const [device, width, height] of [
       await page.reload();
       await expect(page.locator('#opening-guide')).not.toBeVisible();
       await page.getByRole('button', { name: 'How to play', exact: true }).click();
-      await expect(page.locator('#opening-title')).toHaveText(/One room/);
+      await expect(page.locator('#opening-title')).toHaveText(/You can hear them/);
       await page.getByRole('button', { name: 'Chapter 2: How to play' }).click();
-      await expect(page.locator('#opening-description')).toContainText(
-        'different clues and controls',
-      );
+      await expect(page.locator('#opening-description')).toContainText('Their diagram is legible');
       await page.keyboard.press('Escape');
       await expect(page.getByRole('button', { name: 'How to play', exact: true })).toBeFocused();
       await page.getByRole('button', { name: 'How to play', exact: true }).click();

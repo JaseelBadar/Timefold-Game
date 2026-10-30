@@ -1,0 +1,122 @@
+{
+  "1986.wav": {
+    "seconds": 48.0,
+    "channels": 1,
+    "bytes": 2304044
+  },
+  "2026.wav": {
+    "seconds": 48.0,
+    "channels": 1,
+    "bytes": 2304044
+  },
+  "2066.wav": {
+    "seconds": 48.0,
+    "channels": 1,
+    "bytes": 2304044
+  },
+  "bridge.wav": {
+    "seconds": 0.35,
+    "channels": 1,
+    "bytes": 16844
+  },
+  "click.wav": {
+    "seconds": 0.12,
+    "channels": 1,
+    "bytes": 5804
+  },
+  "confirm.wav": {
+    "seconds": 0.45,
+    "channels": 1,
+    "bytes": 21644
+  },
+  "cover.wav": {
+    "seconds": 0.5,
+    "channels": 1,
+    "bytes": 24044
+  },
+  "door-open.wav": {
+    "seconds": 3.4,
+    "channels": 1,
+    "bytes": 163244
+  },
+  "error.wav": {
+    "seconds": 0.38,
+    "channels": 1,
+    "bytes": 18284
+  },
+  "feed.wav": {
+    "seconds": 0.27,
+    "channels": 1,
+    "bytes": 13004
+  },
+  "fold.wav": {
+    "seconds": 2.8,
+    "channels": 1,
+    "bytes": 134444
+  },
+  "hover.wav": {
+    "seconds": 0.045,
+    "channels": 1,
+    "bytes": 2204
+  },
+  "lens.wav": {
+    "seconds": 0.38,
+    "channels": 1,
+    "bytes": 18284
+  },
+  "licensed/descent.mp3": {
+    "seconds": 64.0,
+    "channels": 2,
+    "bytes": 1281644
+  },
+  "licensed/frontier.mp3": {
+    "seconds": 64.0,
+    "channels": 2,
+    "bytes": 1281644
+  },
+  "licensed/heart.mp3": {
+    "seconds": 64.0,
+    "channels": 2,
+    "bytes": 1281644
+  },
+  "mechanism.wav": {
+    "seconds": 0.5,
+    "channels": 1,
+    "bytes": 24044
+  },
+  "reconnect.wav": {
+    "seconds": 1.1,
+    "channels": 1,
+    "bytes": 52844
+  },
+  "relay.wav": {
+    "seconds": 0.3,
+    "channels": 1,
+    "bytes": 14444
+  },
+  "reveal.wav": {
+    "seconds": 0.65,
+    "channels": 1,
+    "bytes": 31244
+  },
+  "select.wav": {
+    "seconds": 0.11,
+    "channels": 1,
+    "bytes": 5324
+  },
+  "settings.wav": {
+    "seconds": 0.32,
+    "channels": 1,
+    "bytes": 15404
+  },
+  "tab.wav": {
+    "seconds": 0.2,
+    "channels": 1,
+    "bytes": 9644
+  },
+  "transition.wav": {
+    "seconds": 1.2,
+    "channels": 1,
+    "bytes": 57644
+  }
+}

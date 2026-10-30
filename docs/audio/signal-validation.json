@@ -1,0 +1,251 @@
+{
+  "1986.wav": {
+    "duration": 48.0,
+    "channels": 1,
+    "bytes": 2304044,
+    "peakDbFS": -26.42,
+    "rmsDbFS": -40.68,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 3596
+  },
+  "2026.wav": {
+    "duration": 48.0,
+    "channels": 1,
+    "bytes": 2304044,
+    "peakDbFS": -20.58,
+    "rmsDbFS": -36.8,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 3598
+  },
+  "2066.wav": {
+    "duration": 48.0,
+    "channels": 1,
+    "bytes": 2304044,
+    "peakDbFS": -26.39,
+    "rmsDbFS": -44.73,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 3588
+  },
+  "bridge.wav": {
+    "duration": 0.35,
+    "channels": 1,
+    "bytes": 16844,
+    "peakDbFS": -12.66,
+    "rmsDbFS": -28.9,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 26
+  },
+  "click.wav": {
+    "duration": 0.12,
+    "channels": 1,
+    "bytes": 5804,
+    "peakDbFS": -13.52,
+    "rmsDbFS": -29.95,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 9
+  },
+  "confirm.wav": {
+    "duration": 0.45,
+    "channels": 1,
+    "bytes": 21644,
+    "peakDbFS": -9.89,
+    "rmsDbFS": -28.73,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 33
+  },
+  "cover.wav": {
+    "duration": 0.5,
+    "channels": 1,
+    "bytes": 24044,
+    "peakDbFS": -11.58,
+    "rmsDbFS": -28.6,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 37
+  },
+  "door-open.wav": {
+    "duration": 3.4,
+    "channels": 1,
+    "bytes": 163244,
+    "peakDbFS": -9.88,
+    "rmsDbFS": -28.38,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 255
+  },
+  "error.wav": {
+    "duration": 0.38,
+    "channels": 1,
+    "bytes": 18284,
+    "peakDbFS": -15.99,
+    "rmsDbFS": -32.79,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 27
+  },
+  "feed.wav": {
+    "duration": 0.27,
+    "channels": 1,
+    "bytes": 13004,
+    "peakDbFS": -11.51,
+    "rmsDbFS": -29.2,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 20
+  },
+  "fold.wav": {
+    "duration": 2.8,
+    "channels": 1,
+    "bytes": 134444,
+    "peakDbFS": -11.54,
+    "rmsDbFS": -27.97,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 210
+  },
+  "hover.wav": {
+    "duration": 0.045,
+    "channels": 1,
+    "bytes": 2204,
+    "peakDbFS": -29.54,
+    "rmsDbFS": -43.95,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 3
+  },
+  "lens.wav": {
+    "duration": 0.38,
+    "channels": 1,
+    "bytes": 18284,
+    "peakDbFS": -10.97,
+    "rmsDbFS": -28.82,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 28
+  },
+  "licensed/descent.mp3": {
+    "duration": 64.0,
+    "channels": 2,
+    "bytes": 1281644,
+    "peakDbFS": -3.34,
+    "rmsDbFS": -18.5,
+    "loopBoundaryJump": 0.031716,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 6400,
+    "stereoCorrelation": 0.0757,
+    "oneSecondRmsRangeDb": [-24.52, -15.4],
+    "adjacentSampleDeltaP95": 0.023092
+  },
+  "licensed/frontier.mp3": {
+    "duration": 64.0,
+    "channels": 2,
+    "bytes": 1281644,
+    "peakDbFS": -3.33,
+    "rmsDbFS": -19.6,
+    "loopBoundaryJump": 0.005541,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 6400,
+    "stereoCorrelation": 0.1015,
+    "oneSecondRmsRangeDb": [-28.49, -14.55],
+    "adjacentSampleDeltaP95": 0.029097
+  },
+  "licensed/heart.mp3": {
+    "duration": 64.0,
+    "channels": 2,
+    "bytes": 1281644,
+    "peakDbFS": -3.29,
+    "rmsDbFS": -19.17,
+    "loopBoundaryJump": 0.003532,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 6300,
+    "stereoCorrelation": 0.2588,
+    "oneSecondRmsRangeDb": [-72.79, -13.52],
+    "adjacentSampleDeltaP95": 0.013299
+  },
+  "mechanism.wav": {
+    "duration": 0.5,
+    "channels": 1,
+    "bytes": 24044,
+    "peakDbFS": -14.29,
+    "rmsDbFS": -32.27,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 35
+  },
+  "reconnect.wav": {
+    "duration": 1.1,
+    "channels": 1,
+    "bytes": 52844,
+    "peakDbFS": -11.18,
+    "rmsDbFS": -25.67,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 82
+  },
+  "relay.wav": {
+    "duration": 0.3,
+    "channels": 1,
+    "bytes": 14444,
+    "peakDbFS": -13.98,
+    "rmsDbFS": -32.45,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 21
+  },
+  "reveal.wav": {
+    "duration": 0.65,
+    "channels": 1,
+    "bytes": 31244,
+    "peakDbFS": -9.89,
+    "rmsDbFS": -28.49,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 48
+  },
+  "select.wav": {
+    "duration": 0.11,
+    "channels": 1,
+    "bytes": 5324,
+    "peakDbFS": -13.08,
+    "rmsDbFS": -29.46,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 8
+  },
+  "settings.wav": {
+    "duration": 0.32,
+    "channels": 1,
+    "bytes": 15404,
+    "peakDbFS": -12.14,
+    "rmsDbFS": -29.26,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 24
+  },
+  "tab.wav": {
+    "duration": 0.2,
+    "channels": 1,
+    "bytes": 9644,
+    "peakDbFS": -10.39,
+    "rmsDbFS": -28.88,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 15
+  },
+  "transition.wav": {
+    "duration": 1.2,
+    "channels": 1,
+    "bytes": 57644,
+    "peakDbFS": -29.63,
+    "rmsDbFS": -45.11,
+    "loopBoundaryJump": 0.0,
+    "clippedSamples": 0,
+    "nonSilentBlocks": 77
+  }
+}

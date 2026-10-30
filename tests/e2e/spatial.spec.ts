@@ -69,8 +69,13 @@ test('spatial presentation: input-driven depth, still mode, idle and frame budge
     .poll(() =>
       page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length),
     )
-    .toBe(0);
+    .toBeGreaterThan(0);
   await page.getByRole('checkbox', { name: /^Still scene/ }).check();
+  expect(
+    await page.evaluate(
+      () => document.getAnimations().filter((a) => a.playState === 'running').length,
+    ),
+  ).toBe(0);
   await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.5);
   expect(await stage.evaluate((el) => el.style.getPropertyValue('--scene-x'))).toBe('');
   await page.reload();
@@ -90,7 +95,7 @@ test('spatial presentation: input-driven depth, still mode, idle and frame budge
         ...result,
         scope:
           'Local headless Chromium, decoded artwork, scripted pointer motion; not a physical-device guarantee.',
-        idleAnimations: 0,
+        stillSceneAnimations: 0,
       }),
       { parser: 'json' },
     ),

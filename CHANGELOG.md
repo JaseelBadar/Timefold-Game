@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-10-30 — Orchestral score and clockwork revision
+
+- Replace the sparse synthetic music with three locally hosted, credited CC BY 4.0 orchestral compositions by Kevin MacLeod, edited for exploration, tension and the ending. Retain original era ambience and add distinct physical interface sounds.
+- Default sound to enabled and both volume controls to exactly 50%; start on the first user gesture, persist adjustments, and expose a gear-labelled Settings drawer with score credits. Keep Still Scene outside it.
+- Rewrite the front-page narrative, add licensed Cinzel typography, visible clockwork and stronger environmental motion, and shape controls as beveled cases, round sockets and inset covers.
+- Fix stale audio failures during recovery, prevent interface effects evicting decoded score, and keep Settings above the sticky communication rail. Preserve the audited multiplayer/security/quota implementation.
+
 ## 2026-10-30 — Hands-on playthrough fixes
 
 - Clear unsent Relay drafts and invitation feedback when leaving a seat, preventing a draft from carrying into a different room. Closing Relay or reopening help within the same room still preserves the draft.
@@ -87,3 +94,10 @@
 - Integrate the approved room artwork, typography and maintenance-note controls across the complete multiplayer game, including all three eras and personalized ending.
 - Preserve all authoritative puzzle, two/three-player, Relay, recovery, hints, timer, replay and privacy behavior.
 - Add matching unlit/2026 plates, physical shutter and door presentation, local fonts, accessibility regressions and real multiplayer screenshot/performance evidence.
+
+## 2026-10-30 — Living score creative branch
+
+- Add original reproducible score, era beds and physical interaction sounds, optional gesture-based playback, independent persistent volumes and bounded audio lifecycle.
+- Animate window weather, localized lighting, cast shadows, analog response, timeline conduits and interface arrivals while preserving approved artwork and game layout.
+- Preserve the audited multiplayer, persistence, reconnection, quota and security implementation unchanged.
+- Add audio lifecycle/browser regressions and desktop/mobile audiovisual evidence. Physical-device and listening acceptance remain release gates.

@@ -161,8 +161,17 @@ test('untimed, deliberate hint reveal, keyboard and 320px reduced motion complet
       reducedMotion: 'reduce',
     }),
     cb = await browser.newContext();
+  // Explicit silent completion now that sound is enabled by default.
+  for (const context of [ca, cb])
+    await context.addInitScript(() => localStorage.setItem('timefold.sound.v2', '0'));
   const a = await ca.newPage(),
     b = await cb.newPage();
+  const soundRequests: string[] = [];
+  for (const page of [a, b])
+    page.on('request', (request) => {
+      const path = new URL(request.url()).pathname;
+      if (path.startsWith('/audio/')) soundRequests.push(path);
+    });
   try {
     const code = await create(a);
     await join(b, code, 'Lin');
@@ -182,6 +191,7 @@ test('untimed, deliberate hint reveal, keyboard and 320px reduced motion complet
     await expect(b.locator('.hint-panel')).toContainText('Connect feed C');
     expect(await a.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await finish([a, b]);
+    expect(soundRequests).toEqual([]);
   } finally {
     await ca.close();
     await cb.close();
@@ -237,8 +247,8 @@ test('rendered desktop and phone screens have no overflow or browser errors', as
     await a.screenshot({ path: testInfo.outputPath('landing-desktop.png'), fullPage: true });
     await b.goto('/');
     await skipOpening(b);
-    await expect(b.locator('.entry-heading h2')).toHaveText(/you\.\s+A code/);
-    await expect(b.locator('.entry-heading > p').last()).toHaveText(/relay\.\s+You/);
+    await expect(b.locator('.entry-heading h2')).toHaveText(/contact\.\s+Bring witnesses/);
+    await expect(b.locator('.entry-heading > p').last()).toHaveText(/room\.\s+Open a line/);
     await b.evaluate(() => document.fonts.ready);
     await b.screenshot({ path: testInfo.outputPath('landing-phone.png'), fullPage: true });
     const code = await create(a);

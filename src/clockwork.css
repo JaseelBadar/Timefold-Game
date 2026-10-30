@@ -1,0 +1,384 @@
+@font-face {
+  font-family: Cinzel;
+  src: url('/proof/fonts/cinzel.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+/* A clockwork instrument stays visible across the entire expedition. */
+.world-instrument {
+  position: fixed;
+  right: -65px;
+  bottom: -65px;
+  width: 360px;
+  z-index: -1;
+  opacity: 0.72;
+  pointer-events: none;
+}
+.chronograph {
+  position: relative;
+  aspect-ratio: 1;
+
+  font-family: var(--label);
+}
+.chronograph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.chrono-wheel,
+.chrono-hand {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+  will-change: transform;
+}
+.chrono-wheel {
+  animation: chrono-turn 42s linear infinite;
+}
+.chrono-hand {
+  animation: chrono-turn 12s linear infinite;
+}
+.chrono-caption {
+  position: absolute;
+  bottom: 20%;
+  width: 100%;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: #b09c74;
+}
+.opening-clock {
+  width: 78px;
+  flex: none;
+}
+@keyframes chrono-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.landing h1,
+.opening-copy h2,
+.ending h2,
+.entry-heading h2 {
+  font-family: Cinzel, serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+.landing h1 {
+  font-size: clamp(56px, 6.8vw, 100px);
+  line-height: 1.07;
+}
+.landing h1 em,
+.opening-copy h2 em {
+  font-style: normal;
+  color: #d9ac6b;
+}
+.landing-copy {
+  max-width: 590px;
+}
+.landing .intro {
+  max-width: 480px;
+  line-height: 1.7;
+}
+.entry-heading h2 {
+  font-size: clamp(30px, 4vw, 52px);
+}
+.opening-copy h2 {
+  font-size: clamp(30px, 3.3vw, 49px);
+  line-height: 1.16;
+}
+.opening-description {
+  font-size: 20px;
+  line-height: 1.6;
+}
+/* Keep full-resolution plates cached; weather and machinery carry the motion. */
+.window-weather,
+.room-1986 .window-weather {
+  opacity: 0.38;
+  animation-duration: 1.8s;
+}
+.window-rivulets {
+  display: none !important;
+  left: 0;
+  top: -12%;
+  width: 18%;
+  height: 65%;
+  opacity: 0.3;
+  background: repeating-linear-gradient(
+    94deg,
+    transparent 0 31px,
+    #b7d9e480 32px,
+    transparent 34px 71px
+  );
+  animation: rivulets 4s linear infinite;
+}
+.window-reflection {
+  display: none !important;
+  left: 0;
+  top: 40%;
+  width: 30%;
+  height: 14%;
+  opacity: 0.22;
+  background: #93b7c024;
+  clip-path: polygon(0 0, 60% 0, 100% 100%, 5% 80%);
+  animation: reflection-water 6s ease-in-out infinite alternate;
+}
+.room-2026 .window-rivulets,
+.room-2026 .window-reflection {
+  display: block !important;
+}
+.room-2026 .window-weather {
+  display: none;
+}
+.room-2066 .window-weather {
+  opacity: 0.5;
+  animation-duration: 9s;
+}
+.room-shadow {
+  animation-duration: 8s;
+  opacity: 0.9;
+}
+.lamp-breath {
+  background: radial-gradient(ellipse at 55% 60%, #ffc56a44, transparent 65%);
+}
+.clock-hand {
+  height: 1.6%;
+  background: #e4c18a;
+  animation-duration: 3s;
+}
+@keyframes rivulets {
+  to {
+    transform: translate3d(-3px, 15%, 0);
+  }
+}
+@keyframes reflection-water {
+  to {
+    opacity: 0.08;
+  }
+}
+/* Raised cast-metal cases, rounded instrument sockets, inset paper. */
+.entry-form,
+.station,
+.relay-dialog,
+.sound-panel {
+  border-radius: 28px 6px 28px 6px;
+  border: 1px solid #b39762;
+  box-shadow:
+    inset 0 3px 0 #e0bc7a55,
+    inset 0 -7px 0 #0005,
+    8px 12px 0 #080e10,
+    12px 20px 26px #0008;
+}
+.entry-form {
+  border-radius: 42px 12px 42px 12px;
+  transform: perspective(1200px) rotateY(-2deg);
+}
+.station {
+  border-left: 7px solid #766447;
+  border-bottom: 8px solid #1c2926;
+}
+.station .feed-choices button,
+.station .choices button {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  min-width: 64px;
+  box-shadow:
+    inset 0 3px 3px #f0d28c66,
+    inset 0 -5px 5px #0008,
+    0 5px 0 #090f10;
+}
+.choices {
+  align-items: center;
+}
+.station .feed-choices button {
+  min-width: 0;
+}
+.wall-grid button {
+  border-radius: 10px 3px 10px 3px;
+  box-shadow:
+    inset 0 2px #f1d09244,
+    3px 4px #070d0e;
+}
+.mode-tabs {
+  border-radius: 30px;
+  padding: 5px;
+  background: #07111144;
+  gap: 6px;
+}
+.mode-tabs button {
+  border-radius: 25px;
+}
+.primary {
+  border-radius: 3px 24px 3px 24px !important;
+  box-shadow:
+    inset 0 2px #fff5,
+    0 5px #584a32,
+    0 9px 14px #0006;
+}
+button:hover:not(:disabled):not([aria-disabled='true']),
+summary:hover {
+  transform: translateY(-2px);
+}
+button:active:not(:disabled):not([aria-disabled='true']) {
+  transform: translateY(3px);
+}
+.station::after,
+.entry-form::after,
+.relay-dialog::after {
+  content: '';
+  display: block;
+  width: 33px;
+  height: 33px;
+  margin: 16px 0 0 auto;
+  border: 3px double #a18d63;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent 47%, #ac955c 48% 52%, transparent 53%);
+  animation: chrono-turn 8s linear infinite;
+  pointer-events: none;
+}
+.sound-controls summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* The open equipment drawer must sit above the sticky communication rail. */
+.masthead:has(.sound-controls[open]) {
+  z-index: 30;
+}
+.sound-controls[open] > summary svg {
+  animation: chrono-turn 12s linear infinite;
+}
+.sound-panel {
+  width: min(350px, 85vw);
+  background: linear-gradient(135deg, #26352f, #101c20);
+  padding: 24px;
+  max-height: 75svh;
+  overflow: auto;
+}
+.sound-panel h2 {
+  font-family: Cinzel, serif;
+  font-size: 23px;
+  margin: 14px 0;
+}
+.sound-panel label {
+  grid-template-columns: 1fr auto;
+}
+.sound-panel label input {
+  grid-column: 1/-1;
+}
+.sound-panel output {
+  font-variant-numeric: tabular-nums;
+  color: #e6bd7f;
+}
+.sound-panel .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.sound-panel small,
+.music-credits p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.sound-entry {
+  font-size: 13px;
+  color: #d6c29e;
+}
+.music-credits {
+  margin-top: 16px;
+  border-top: 1px solid #a18d6355;
+  padding-top: 8px;
+}
+.music-credits a {
+  color: #f2d7a7;
+  text-decoration: underline;
+}
+[data-scene-visible='false'] .scene-world > img {
+  animation-play-state: paused !important;
+}
+@media (max-width: 700px) {
+  .world-instrument {
+    width: 240px;
+    right: -90px;
+    bottom: 20px;
+    opacity: 0.4;
+  }
+  .opening-clock {
+    width: 56px;
+  }
+  .opening-edition {
+    display: none;
+  }
+  .opening-masthead {
+    flex-wrap: wrap;
+  }
+  .landing h1 {
+    font-size: clamp(48px, 12vw, 76px);
+  }
+  .entry-form {
+    transform: none;
+  }
+  .choices button {
+    min-width: 54px;
+  }
+  .sound-panel {
+    right: 0;
+  }
+  .masthead > .sound-controls > .sound-panel {
+    position: fixed;
+    top: 100px;
+    left: 18px;
+    right: 18px;
+    width: auto;
+    max-height: calc(100svh - 120px);
+  }
+  .opening-description {
+    font-size: 18px;
+  }
+}
+html[data-scene-hidden='true'] *,
+html[data-scene-hidden='true'] *::before,
+html[data-scene-hidden='true'] *::after {
+  animation-play-state: paused !important;
+}
+html[data-scene-motion='off'] *,
+html[data-scene-motion='off'] *::before,
+html[data-scene-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.opening-guide {
+  border-radius: 28px 6px 28px 6px;
+  box-shadow:
+    inset 0 3px #f5d89955,
+    9px 12px 0 #050b0d,
+    0 25px 60px #0009;
+}
+.players article {
+  border-radius: 38px 9px 38px 9px;
+  border-bottom: 7px solid #17241f;
+  box-shadow:
+    inset 0 2px #c4ac7855,
+    7px 9px #080e10;
+}
+.progress {
+  border-radius: 28px 5px 28px 5px;
+  box-shadow:
+    inset 0 2px #d4bd7a33,
+    0 5px #060e10;
+}
+.team-presence > span {
+  border-radius: 20px;
+  border-bottom: 3px solid #071012;
+}
+.room-bar {
+  border-radius: 8px 30px 8px 30px;
+}
