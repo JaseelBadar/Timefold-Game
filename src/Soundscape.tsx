@@ -4,8 +4,8 @@ import { SoundEngine, type Cue } from './sound-engine';
 function preference(key: string, fallback: number) {
   try {
     const raw = localStorage.getItem(key);
-    const value = raw === null ? fallback : Number(raw);
-    return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : fallback;
+    const n = raw === null ? fallback : Number(raw);
+    return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : fallback;
   } catch {
     return fallback;
   }
@@ -26,13 +26,32 @@ export function Soundscape({
   error?: string;
 }) {
   const [engine] = useState(() => new SoundEngine());
-  const [portal, setPortal] = useState<HTMLElement | null>(null);
-  const [introEra, setIntroEra] = useState<number | null>(null);
+  const [portal, setPortal] = useState<HTMLElement | null>(null),
+    [introEra, setIntroEra] = useState<number | null>(null);
+  const [on, setOn] = useState(() => preference('timefold.sound.v2', 1) === 1);
+  const [started, setStarted] = useState(false),
+    [status, setStatus] = useState('');
+  const [music, setMusic] = useState(() => preference('timefold.music.v2', 0.5)),
+    [sfx, setSfx] = useState(() => preference('timefold.sfx.v2', 0.5));
   era = introEra ?? era;
-  const [on, setOn] = useState(false);
-  const [status, setStatus] = useState('');
-  const [music, setMusic] = useState(() => preference('timefold.music', 0.3));
-  const [sfx, setSfx] = useState(() => preference('timefold.sfx', 0.55));
+  const live = useRef({ cue, era, suspended, on });
+  live.current = { cue, era, suspended, on };
+  const fail = () => {
+    setStatus('Audio could not start. Use Enable sound to retry.');
+    setStarted(false);
+  };
+  const activate = () => {
+    if (!live.current.on || live.current.suspended || document.hidden) return;
+    void engine
+      .unlock()
+      .then(() => {
+        if (!live.current.on || live.current.suspended || document.hidden) return;
+        setStarted(true);
+        setStatus('');
+        return engine.scene(live.current.cue, live.current.era);
+      })
+      .catch(fail);
+  };
   useEffect(() => {
     const guide = document.getElementById('opening-guide');
     if (!guide) return;
@@ -46,120 +65,155 @@ export function Soundscape({
     sync();
     return () => observer.disconnect();
   }, []);
-  const state = useRef({ cue, era, suspended });
-  state.current = { cue, era, suspended };
-  const fail = () => {
-    setStatus('Sound unavailable. You can keep playing or retry.');
-    setOn(false);
-    engine.enabled = false;
-    void engine.suspend().catch(() => {});
-  };
   useEffect(() => {
     engine.volumes(music, sfx);
     try {
-      localStorage.setItem('timefold.music', String(music));
-      localStorage.setItem('timefold.sfx', String(sfx));
+      localStorage.setItem('timefold.music.v2', String(music));
+      localStorage.setItem('timefold.sfx.v2', String(sfx));
+      localStorage.setItem('timefold.sound.v2', on ? '1' : '0');
     } catch {
-      /* Optional preferences. */
+      /* Optional local settings. */
     }
-  }, [engine, music, sfx]);
+  }, [engine, music, sfx, on]);
   useEffect(() => {
     if (!on || suspended || document.hidden) {
+      engine.enabled = on;
       void engine.suspend().catch(() => {});
-      return;
-    }
-    void engine
-      .unlock()
-      .then(() => engine.scene(cue, era))
-      .catch(fail);
+    } else if (engine.context) activate();
   }, [engine, on, suspended, cue, era]);
   useEffect(() => {
     const visibility = () => {
-      document.documentElement.dataset.sceneHidden = document.hidden ? 'true' : 'false';
-      if (document.hidden || state.current.suspended || !engine.enabled)
+      document.documentElement.dataset.sceneHidden = String(document.hidden);
+      if (document.hidden || live.current.suspended || !live.current.on)
         void engine.suspend().catch(() => {});
-      else
-        void engine
-          .unlock()
-          .then(() => engine.scene(state.current.cue, state.current.era))
-          .catch(fail);
+      else if (engine.context) activate();
+    };
+    const gesture = () => {
+      if (engine.context?.state !== 'running') activate();
+    };
+    let lastHover: Element | null = null;
+    const target = (event: Event) =>
+      (event.target as Element)?.closest?.('button,a,summary,input,select');
+    const valid = (el: Element | null) =>
+      el && !el.hasAttribute('disabled') && el.getAttribute('aria-disabled') !== 'true';
+    const play = (name: string, el: Element) => {
+      let hash = 0;
+      for (const c of (el.getAttribute('aria-label') ?? el.textContent ?? '').trim())
+        hash = (hash * 31 + c.charCodeAt(0)) >>> 0;
+      void engine.effect(name, 0.94 + (hash % 13) / 100);
     };
     const click = (event: MouseEvent) => {
-      const target = (event.target as HTMLElement).closest('button,a,summary');
-      if (
-        !target ||
-        target.closest('.sound-controls') ||
-        target.getAttribute('aria-disabled') === 'true' ||
-        target.hasAttribute('disabled')
-      )
-        return;
-      const label = target.textContent ?? '';
-      void engine.effect(
-        /Relay|Send/.test(label)
-          ? 'relay'
-          : /lens|aim/i.test(label)
-            ? 'lens'
-            : /feed|bridge|cover|latch/i.test(label)
-              ? 'mechanism'
-              : 'click',
-      );
+      const el = target(event);
+      if (!valid(el)) return;
+      const kind = el!.closest('.sound-controls')
+        ? 'settings'
+        : el!.closest('.mode-tabs,.opening-years')
+          ? 'tab'
+          : el!.closest('.feed-choices')
+            ? 'feed'
+            : el!.closest('.wall-grid')
+              ? 'cover'
+              : el!.closest('.relay-dialog,.relay-trigger')
+                ? 'relay'
+                : el!.tagName === 'SUMMARY'
+                  ? 'reveal'
+                  : el!.tagName === 'INPUT'
+                    ? 'select'
+                    : /UPPER|LOWER|bridge/i.test(el!.textContent ?? '')
+                      ? 'bridge'
+                      : /WINDOW|CEILING|FLOOR|lens/i.test(el!.textContent ?? '')
+                        ? 'lens'
+                        : el!.classList.contains('primary')
+                          ? 'confirm'
+                          : 'click';
+      play(kind, el!);
     };
-    visibility();
-    document.addEventListener('visibilitychange', visibility);
+    const hover = (event: Event) => {
+      const el = target(event);
+      if (!valid(el) || el === lastHover) return;
+      lastHover = el;
+      play('hover', el!);
+    };
+    const change = (event: Event) => {
+      const el = target(event);
+      if (valid(el)) play('select', el!);
+    };
+    document.addEventListener('pointerdown', gesture, true);
+    document.addEventListener('keydown', gesture, true);
     document.addEventListener('click', click);
+    document.addEventListener('pointerover', hover);
+    document.addEventListener('focusin', hover);
+    document.addEventListener('change', change);
+    document.addEventListener('visibilitychange', visibility);
+    visibility();
     return () => {
-      document.removeEventListener('visibilitychange', visibility);
+      document.removeEventListener('pointerdown', gesture, true);
+      document.removeEventListener('keydown', gesture, true);
       document.removeEventListener('click', click);
+      document.removeEventListener('pointerover', hover);
+      document.removeEventListener('focusin', hover);
+      document.removeEventListener('change', change);
+      document.removeEventListener('visibilitychange', visibility);
       void engine.suspend().catch(() => {});
     };
   }, [engine]);
-  const previous = useRef({ effect, relay, error, cue, suspended });
+  const previous = useRef({ cue, era, effect, relay, error, suspended });
   useEffect(() => {
     const old = previous.current;
-    previous.current = { effect, relay, error, cue, suspended };
+    previous.current = { cue, era, effect, relay, error, suspended };
     if (suspended) return;
-    const sound =
+    const name =
       cue === 'won' && old.cue !== cue
         ? 'door-open'
         : error && error !== old.error
           ? 'error'
           : old.suspended
             ? 'reconnect'
-            : effect && old.effect !== effect
-              ? 'fold'
-              : relay && old.relay !== relay
-                ? 'relay'
-                : null;
-    if (sound) void engine.effect(sound);
-  }, [engine, effect, relay, error, cue, suspended]);
+            : old.cue !== cue || old.era !== era
+              ? 'transition'
+              : effect && effect !== old.effect
+                ? 'fold'
+                : relay && relay !== old.relay
+                  ? 'relay'
+                  : null;
+    if (name) void engine.effect(name);
+  }, [cue, era, effect, relay, error, suspended, engine]);
   const controls = (
     <details className="sound-controls">
-      <summary>Sound {on ? 'on' : 'off'}</summary>
+      <summary>
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+          <path
+            d="M9 2h6l1 4 4 1 2 5-3 3 1 4-5 3-3-3-4 1-4-4 2-4-3-3 3-5 3 1Z"
+            fill="none"
+            stroke="currentColor"
+          />
+          <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" />
+        </svg>{' '}
+        Settings
+      </summary>
       <div className="sound-panel">
-        <p>One light, across the years.</p>
+        <span className="eyebrow">FIELD EQUIPMENT / PERSONAL SETTINGS</span>
+        <h2>Tune your world.</h2>
         <button
+          className="primary"
           type="button"
           aria-pressed={on}
           onClick={() => {
-            if (on) {
-              engine.enabled = false;
-              setOn(false);
-              void engine.suspend().catch(() => {});
-            } else {
-              setStatus('');
-              void engine
-                .unlock()
-                .then(() => {
-                  setOn(true);
-                })
-                .catch(fail);
-            }
+            const next = !on;
+            live.current.on = next;
+            setOn(next);
+            engine.enabled = next;
+            if (next) activate();
+            else void engine.suspend().catch(() => {});
           }}
         >
-          {on ? 'Mute sound' : 'Sound on'}
+          {on ? 'Mute sound' : 'Enable sound'}
         </button>
+        {on && !started && (
+          <p className="sound-entry">Sound is enabled. Your first click or key starts playback.</p>
+        )}
         <label>
-          Music{' '}
+          Music <output>{Math.round(music * 100)}%</output>
           <input
             aria-label="Music volume"
             type="range"
@@ -171,7 +225,7 @@ export function Soundscape({
           />
         </label>
         <label>
-          Effects{' '}
+          Effects <output>{Math.round(sfx * 100)}%</output>
           <input
             aria-label="Effects volume"
             type="range"
@@ -183,10 +237,31 @@ export function Soundscape({
           />
         </label>
         <small>
-          Optional. Every clue is visible. Sound rests while this tab is hidden or the room is
-          disconnected.
+          Every clue remains visible with sound off. Your device’s reduced-motion preference is
+          respected.
         </small>
-        {status && <p role="status">{status}</p>}
+        <details className="music-credits">
+          <summary>Score & credits</summary>
+          <p>
+            “The Descent”, “Lost Frontier” and “Heart of Nowhere” by{' '}
+            <a href="https://incompetech.com/" target="_blank" rel="noreferrer">
+              Kevin MacLeod
+            </a>
+            .{' '}
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+              CC BY 4.0
+            </a>
+            . Edited excerpts, loop crossfades and level adjustments for TIMEFOLD.
+          </p>
+        </details>
+        {status && (
+          <p role="status">
+            {status}
+            <button className="primary" onClick={activate}>
+              Enable sound
+            </button>
+          </p>
+        )}
       </div>
     </details>
   );

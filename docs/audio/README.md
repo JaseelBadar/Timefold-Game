@@ -1,15 +1,23 @@
-# Original TIMEFOLD score — One light, across the years
+# TIMEFOLD soundtrack and sound provenance
 
-All eighteen WAV files in `public/audio` are original procedural compositions and sound designs authored for this repository. No sampled recordings, soundfonts, existing melodies, external audio services, streaming sources or third-party assets are used. They may be used, modified and distributed with TIMEFOLD. No separate third-party audio attribution or license purchase is required. This is provenance of the source process, not a claim that generated material carries exclusive copyright in every jurisdiction.
+## Current orchestral score
 
-Reproduce with Python 3 + NumPy: `python scripts/compose-audio.py`. The seed, pitches, timing, modal resonances, envelopes and reflection taps are all in that source. Runtime requires neither Python nor NumPy. Validate rendered signals with `python scripts/validate-audio.py`.
+The active score uses edited excerpts from three compositions by **Kevin MacLeod (incompetech.com)**:
 
-The musical identity is a spacious D–A–E–F gesture, eight bars at 40 bpm (48 seconds), written with rests and overlapping decays. Home states the gesture; lobby leaves more space; power moves it into the bass; wall separates its registers; door delays resolution; exit adds an answering F phrase; won opens D and F voicings and always begins at the first note. Quiet integer-cycle fundamentals and wrapped reflection tails avoid hard loop seams. This is intentionally synthesized chamber music, not a recording of acoustic instruments.
+- **The Descent** — ISRC USUAN1200094. Source: https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1200094
+- **Lost Frontier** — ISRC USUAN1300039. Source: https://incompetech.com/wordpress/2013/09/lost-frontier/
+- **Heart of Nowhere** — ISRC USUAN1400045. Source: https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1400045
 
-Each stage combines one score file with an era bed: 1986 has warm electrical partials; 2026 has rain and slowly bowed partials; 2066 has filtered wind and isolated high resonances. Clicks and mechanisms use short inharmonic modes and damped noise; Relay, lens, error, timeline propagation, recovery and the final door have distinct files. Sounds remain optional and clues remain textual/visual.
+Licensed under **Creative Commons Attribution 4.0 International**: https://creativecommons.org/licenses/by/4.0/ . Composer licensing page: https://incompetech.com/music/royalty-free/licenses/ . No endorsement by the composer is implied. Credits and the license link appear in the game's Settings → Score & credits, including notice of edits.
 
-The browser loads nothing until an explicit Sound on gesture. WAV/PCM avoids codec-specific priming gaps. Each 48-second mono 24 kHz bed is 2,304,044 bytes; a first score/era pair is 4,608,088 bytes. Total installed audio is 23,485,752 bytes. This is a deliberate compatibility/size tradeoff, not an optimized compressed soundtrack. The decoded cache retains at most five assets; current and retiring loops have bounded ownership, effects have an 80 ms throttle and five-voice ceiling. Stage changes use 2.4-second gain ramps. Music defaults to 30%, effects to 55%; independent volumes persist, and every visit begins sound-off for predictable consent/autoplay behavior.
+Downloaded on 2026-10-30 from the composer's `mp3-royaltyfree` directory. Master SHA-256 hashes, excerpt positions, levels and delivered sizes are recorded in `licensed-measurements.json`. Changes: excerpts, two-second circular crossfades, gain normalization and 160 kb/s stereo MP3 encoding at 32 kHz. Three 64-second cues total 3,844,932 bytes. They are local files, never external streams. `scripts/prepare-licensed-score.py` reproduces these edits using source MP3s in ignored `.tools/music-sources`, NumPy and the build-only ffmpeg binary in `.tools/audio`. The full downloads are not shipped to players. The runtime adds no dependency.
 
-Signal validation checks actual WAV data for non-silence, peaks, RMS, seam differences and clipping. Browser tests exercise real AudioContext decoding, gesture entry, mute, stored levels and unavailable APIs. These checks cannot certify emotional impact, speaker/headphone balance or physical Safari behavior. Human listening and hardware acceptance are required before calling this a finished professional master.
+Home, power, sequence and escape use the orchestral tension cue. Lobby and wall use the string-led exploration cue. The ending uses its own orchestral resolution. Era ambience remains layered underneath; gain crossfades handle changes without overlapping unbounded loops.
 
-The output bus also applies a gentle high-ratio compressor for overlapping interaction peaks. It does not replace listening and mastering acceptance.
+## Original sound design
+
+Era ambience and the original mechanical/electrical events are authored by the repository's deterministic renderer, `scripts/compose-audio.py`. New interface sounds are generated by `scripts/compose-interface-sounds.py`: restrained hover, selection, tab, settings, reveal, confirmation, transition, feed, bridge, cover, lens and button mechanisms. Each control's label selects a small deterministic pitch variation. No third-party samples are used for these effects. Hover is throttled; clicks are not suppressed by a preceding hover. There is no sound on pointer movement alone.
+
+Sound defaults to enabled; music and effects both default to **50%** under versioned preferences. A first click or keyboard gesture unlocks playback where the browser requires it. Muting and both levels persist. Every puzzle remains solvable silently. Hidden, paused and disconnected sessions suspend audio. Still Scene stays outside Settings, and reduced-motion remains honored.
+
+The earlier piano-like synthetic musical cues are superseded. Their reproducible source remains in Git history; they are no longer included in the runtime asset directory.

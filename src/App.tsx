@@ -1,3 +1,4 @@
+import { Chronograph } from './Chronograph';
 import { Soundscape } from './Soundscape';
 import { useEffect, useRef, useState, type FormEvent, type ComponentProps } from 'react';
 import { TIMELINES, type Timeline } from '../shared/protocol';
@@ -555,6 +556,9 @@ export function App() {
   const act = (a: GameAction) => game.act(a);
   return (
     <div className="app-shell" data-era={year}>
+      <div className="world-instrument">
+        <Chronograph />
+      </div>
       <header className="masthead">
         <a href="/" className="brand" aria-label="TIMEFOLD home">
           <svg width="25" height="29" viewBox="0 0 25 29" aria-hidden="true">
@@ -567,7 +571,7 @@ export function App() {
           </svg>
           TIME<span className="brand-fold">FOLD</span>
         </a>
-        <span className="edition">AN EXPERIMENT IN FINDING EACH OTHER</span>
+        <span className="edition">OBSERVATION CHAMBER / TEMPORAL LINK ACTIVE</span>
         <Soundscape
           cue={view?.stage ?? 'home'}
           era={year}
@@ -607,21 +611,21 @@ export function App() {
           <>
             <section className="landing">
               <div className="landing-copy">
-                <p className="eyebrow">A COOPERATIVE ESCAPE / 2–3 PEOPLE</p>
+                <p className="eyebrow">A COOPERATIVE MYSTERY / 2–3 PLAYERS</p>
                 <h1>
-                  Leave the
+                  The room
                   <br />
-                  <em>light on.</em>
+                  <em>remembers.</em>
                 </h1>
                 <p className="lead">
-                  You are in the same room.
+                  Your friends are here.
                   <br />
-                  Eighty years apart.
+                  Decades out of reach.
                 </p>
                 <p className="intro">
-                  Repair the past. Reveal the future.
+                  A switch clicks in 1986. A dead lamp wakes in 2066.
                   <br />
-                  Find a way out that only exists together.
+                  Someone changed your room before you were born. This time, it is your turn.
                 </p>
                 <div className="landing-actions">
                   <a className="primary" href="#entry" onClick={() => setMode('create')}>
@@ -641,22 +645,23 @@ export function App() {
               <div className="landing-art">
                 <div className="art-caption">
                   <span>1986 → 2026 → 2066</span>
-                  <span>ONE ROOM. THREE LIVES.</span>
+                  <span>THE SAME ROOM. A DIFFERENT TRUTH.</span>
                 </div>
                 <RoomScene year={1986} preview />
-                <p>Someone in another year is waiting for your light.</p>
+                <p>The rain has not stopped. Neither has the experiment.</p>
               </div>
             </section>
             <section id="entry" className="entry" aria-label="Enter the experiment">
               <div className="entry-heading">
-                <p className="eyebrow">FIND YOUR PEOPLE</p>
+                <p className="eyebrow">OPEN A CHANNEL</p>
                 <h2>
-                  A room for you.
-                  <br /> A code for them.
+                  Establish contact.
+                  <br /> Bring witnesses.
                 </h2>
                 <p>
-                  Sit together, use a call, or type in the relay.
-                  <br /> You do not need fast hands. You need each other.
+                  Two or three voices. One locked room.
+                  <br /> Open a line with your friends. The room will give each of you a different
+                  piece of the truth.
                 </p>
               </div>
               <div className="entry-form">
@@ -676,7 +681,7 @@ export function App() {
                         id="name"
                         autoComplete="nickname"
                         maxLength={24}
-                        placeholder="What should we call you?"
+                        placeholder="Your name on the record"
                         required
                         value={name}
                         readOnly={game.busy}
@@ -1021,9 +1026,9 @@ export function App() {
                           </span>
                         ))}
                       </div>
+                      <SceneMotionControl />
                       <details className="settings">
                         <summary>Comfort and recovery</summary>
-                        <SceneMotionControl />
                         <label className="check-label">
                           <input
                             type="checkbox"

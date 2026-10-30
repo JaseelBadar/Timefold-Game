@@ -102,4 +102,41 @@ describe('bounded audio lifecycle', () => {
     await e.scene('home', 1986);
     expect((e.context as any).sources).toHaveLength(2);
   });
+  it('ignores an obsolete download failure after reconnect starts another scene', async () => {
+    const e = setup();
+    await e.unlock();
+    let rejectOld!: (reason: Error) => void;
+    vi.stubGlobal('fetch', (url: string) =>
+      url.includes('descent')
+        ? new Promise((_, reject) => {
+            rejectOld = reject;
+          })
+        : Promise.resolve({ ok: true, arrayBuffer: async () => new ArrayBuffer(1) }),
+    );
+    const old = e.scene('home', 1986);
+    await e.suspend();
+    await e.unlock();
+    await e.scene('wall', 2026);
+    rejectOld(new Error('Connection lost'));
+    await expect(old).resolves.toBeUndefined();
+    await e.scene('wall', 2026);
+    expect(e.context?.state).toBe('running');
+    expect((e.context as any).sources).toHaveLength(2);
+  });
+  it('does not discard an intentional click immediately after a hover', async () => {
+    const e = setup();
+    await e.unlock();
+    await e.effect('hover');
+    await e.effect('confirm');
+    expect((e.context as any).sources).toHaveLength(2);
+  });
+  it('keeps decoded score cached while interface effects are used', async () => {
+    const e = setup();
+    await e.unlock();
+    await e.scene('home', 1986);
+    for (const sound of ['select', 'tab', 'settings', 'confirm']) await e.effect(sound);
+    await e.scene('wall', 2026);
+    await e.scene('home', 1986);
+    expect(fetch).toHaveBeenCalledTimes(8);
+  });
 });

@@ -70,6 +70,8 @@ export const RoomScene = memo(function RoomScene({
           )}
           <div className="environment" aria-hidden="true">
             <span className="window-weather" />
+            <span className="window-rivulets" />
+            <span className="window-reflection" />
             <span className="room-shadow" />
             <span className="lamp-breath" />
             <span className="clock-hand" />

@@ -5,6 +5,7 @@ export class SoundEngine {
   effects?: GainNode;
   private limiter?: DynamicsCompressorNode;
   private cache = new Map<string, AudioBuffer>();
+  private effectCache = new Map<string, AudioBuffer>();
   private pending = new Map<string, Promise<AudioBuffer>>();
   private voices = new Set<AudioBufferSourceNode>();
   private musicSources = new Set<AudioBufferSourceNode>();
@@ -13,8 +14,8 @@ export class SoundEngine {
   private key = '';
   private lastEffect = 0;
   enabled = false;
-  musicVolume = 0.3;
-  effectsVolume = 0.55;
+  musicVolume = 0.5;
+  effectsVolume = 0.5;
   async unlock() {
     const Constructor =
       window.AudioContext ??
@@ -35,8 +36,10 @@ export class SoundEngine {
       this.limiter.connect(this.context.destination);
       this.volumes(this.musicVolume, this.effectsVolume);
     }
+    const generation = this.generation;
     await this.context.resume();
-    if (this.context.state !== 'running') throw new Error('Tap Sound on to try again.');
+    if (generation !== this.generation) return;
+    if (this.context.state !== 'running') throw new Error('Use Enable sound to try again.');
     this.enabled = true;
   }
   volumes(music: number, effects: number) {
@@ -47,14 +50,19 @@ export class SoundEngine {
     this.effects?.gain.setTargetAtTime(effects, this.context.currentTime, 0.03);
   }
   private async buffer(name: string) {
-    if (this.cache.has(name)) return this.cache.get(name)!;
+    const isBed = name.startsWith('licensed/') || /^\d{4}$/.test(name);
+    const cache = isBed ? this.cache : this.effectCache;
+    if (cache.has(name)) return cache.get(name)!;
     if (this.pending.has(name)) return this.pending.get(name)!;
     const task = (async () => {
-      const response = await fetch(`/audio/${name}.wav`);
-      if (!response.ok) throw new Error('Sound could not load. Tap Sound on to retry.');
+      const response = await fetch(
+        name.startsWith('licensed/') ? `/audio/${name}.mp3` : `/audio/${name}.wav`,
+      );
+      if (!response.ok) throw new Error('Sound could not load. Use Enable sound to retry.');
       const buffer = await this.context!.decodeAudioData(await response.arrayBuffer());
-      if (this.cache.size >= 5) this.cache.delete(this.cache.keys().next().value!);
-      this.cache.set(name, buffer);
+      // Tiny interface sounds must not evict megabytes of decoded score on every click.
+      if (cache.size >= (isBed ? 4 : 20)) cache.delete(cache.keys().next().value!);
+      cache.set(name, buffer);
       return buffer;
     })();
     this.pending.set(name, task);
@@ -66,12 +74,26 @@ export class SoundEngine {
   }
   async scene(cue: Cue, era: number) {
     if (!this.enabled || !this.context || this.context.state !== 'running') return;
-    const key = `${cue}-${era}`;
+    const track = (
+      {
+        home: 'descent',
+        lobby: 'frontier',
+        power: 'descent',
+        wall: 'frontier',
+        door: 'descent',
+        exit: 'descent',
+        won: 'heart',
+      } as const
+    )[cue];
+    const key = `${track}-${era}`;
     if (key === this.key) return;
     this.key = key;
     const generation = ++this.generation;
     try {
-      const buffers = await Promise.all([this.buffer(cue), this.buffer(String(era))]);
+      const buffers = await Promise.all([
+        this.buffer(`licensed/${track}`),
+        this.buffer(String(era)),
+      ]);
       if (generation !== this.generation || !this.enabled) return;
       const now = this.context.currentTime;
       for (const bed of this.beds) {
@@ -104,14 +126,15 @@ export class SoundEngine {
         return { source, gain };
       });
     } catch (error) {
-      if (generation === this.generation) this.key = '';
+      if (generation !== this.generation) return;
+      this.key = '';
       throw error;
     }
   }
-  async effect(name: string) {
+  async effect(name: string, rate = 1) {
     if (!this.enabled || this.context?.state !== 'running' || !this.effectsVolume) return;
     const now = performance.now();
-    if (now - this.lastEffect < 80 || this.voices.size >= 5) return;
+    if ((name === 'hover' && now - this.lastEffect < 100) || this.voices.size >= 8) return;
     this.lastEffect = now;
     const generation = this.generation;
     try {
@@ -120,11 +143,12 @@ export class SoundEngine {
         !this.enabled ||
         this.context?.state !== 'running' ||
         generation !== this.generation ||
-        this.voices.size >= 5
+        this.voices.size >= 8
       )
         return;
       const source = this.context.createBufferSource();
       source.buffer = buffer;
+      if (source.playbackRate) source.playbackRate.value = rate;
       source.connect(this.effects!);
       this.voices.add(source);
       source.onended = () => {

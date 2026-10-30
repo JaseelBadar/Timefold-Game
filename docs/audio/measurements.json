@@ -1,110 +1,122 @@
 {
-  "home": {
+  "1986.wav": {
     "seconds": 48.0,
-    "peak": 0.1593,
-    "rms": 0.0323,
+    "channels": 1,
     "bytes": 2304044
   },
-  "lobby": {
+  "2026.wav": {
     "seconds": 48.0,
-    "peak": 0.1537,
-    "rms": 0.0276,
+    "channels": 1,
     "bytes": 2304044
   },
-  "power": {
+  "2066.wav": {
     "seconds": 48.0,
-    "peak": 0.149,
-    "rms": 0.0296,
+    "channels": 1,
     "bytes": 2304044
   },
-  "wall": {
-    "seconds": 48.0,
-    "peak": 0.1564,
-    "rms": 0.0279,
-    "bytes": 2304044
+  "bridge.wav": {
+    "seconds": 0.35,
+    "channels": 1,
+    "bytes": 16844
   },
-  "door": {
-    "seconds": 48.0,
-    "peak": 0.1566,
-    "rms": 0.0299,
-    "bytes": 2304044
+  "click.wav": {
+    "seconds": 0.12,
+    "channels": 1,
+    "bytes": 5804
   },
-  "exit": {
-    "seconds": 48.0,
-    "peak": 0.168,
-    "rms": 0.033,
-    "bytes": 2304044
+  "confirm.wav": {
+    "seconds": 0.45,
+    "channels": 1,
+    "bytes": 21644
   },
-  "won": {
-    "seconds": 48.0,
-    "peak": 0.2485,
-    "rms": 0.0446,
-    "bytes": 2304044
-  },
-  "1986": {
-    "seconds": 48.0,
-    "peak": 0.0478,
-    "rms": 0.0093,
-    "bytes": 2304044
-  },
-  "2026": {
-    "seconds": 48.0,
-    "peak": 0.0935,
-    "rms": 0.0145,
-    "bytes": 2304044
-  },
-  "2066": {
-    "seconds": 48.0,
-    "peak": 0.048,
-    "rms": 0.0058,
-    "bytes": 2304044
-  },
-  "click": {
-    "seconds": 0.09,
-    "peak": 0.1368,
-    "rms": 0.0203,
-    "bytes": 4364
-  },
-  "relay": {
-    "seconds": 0.3,
-    "peak": 0.2001,
-    "rms": 0.0239,
-    "bytes": 14444
-  },
-  "mechanism": {
+  "cover.wav": {
     "seconds": 0.5,
-    "peak": 0.193,
-    "rms": 0.0244,
+    "channels": 1,
     "bytes": 24044
   },
-  "lens": {
-    "seconds": 0.7,
-    "peak": 0.1892,
-    "rms": 0.0244,
-    "bytes": 33644
-  },
-  "error": {
-    "seconds": 0.38,
-    "peak": 0.1587,
-    "rms": 0.023,
-    "bytes": 18284
-  },
-  "fold": {
-    "seconds": 2.8,
-    "peak": 0.265,
-    "rms": 0.04,
-    "bytes": 134444
-  },
-  "door-open": {
+  "door-open.wav": {
     "seconds": 3.4,
-    "peak": 0.3207,
-    "rms": 0.0381,
+    "channels": 1,
     "bytes": 163244
   },
-  "reconnect": {
+  "error.wav": {
+    "seconds": 0.38,
+    "channels": 1,
+    "bytes": 18284
+  },
+  "feed.wav": {
+    "seconds": 0.27,
+    "channels": 1,
+    "bytes": 13004
+  },
+  "fold.wav": {
+    "seconds": 2.8,
+    "channels": 1,
+    "bytes": 134444
+  },
+  "hover.wav": {
+    "seconds": 0.045,
+    "channels": 1,
+    "bytes": 2204
+  },
+  "lens.wav": {
+    "seconds": 0.38,
+    "channels": 1,
+    "bytes": 18284
+  },
+  "licensed/descent.mp3": {
+    "seconds": 64.0,
+    "channels": 2,
+    "bytes": 1281644
+  },
+  "licensed/frontier.mp3": {
+    "seconds": 64.0,
+    "channels": 2,
+    "bytes": 1281644
+  },
+  "licensed/heart.mp3": {
+    "seconds": 64.0,
+    "channels": 2,
+    "bytes": 1281644
+  },
+  "mechanism.wav": {
+    "seconds": 0.5,
+    "channels": 1,
+    "bytes": 24044
+  },
+  "reconnect.wav": {
     "seconds": 1.1,
-    "peak": 0.276,
-    "rms": 0.0521,
+    "channels": 1,
     "bytes": 52844
+  },
+  "relay.wav": {
+    "seconds": 0.3,
+    "channels": 1,
+    "bytes": 14444
+  },
+  "reveal.wav": {
+    "seconds": 0.65,
+    "channels": 1,
+    "bytes": 31244
+  },
+  "select.wav": {
+    "seconds": 0.11,
+    "channels": 1,
+    "bytes": 5324
+  },
+  "settings.wav": {
+    "seconds": 0.32,
+    "channels": 1,
+    "bytes": 15404
+  },
+  "tab.wav": {
+    "seconds": 0.2,
+    "channels": 1,
+    "bytes": 9644
+  },
+  "transition.wav": {
+    "seconds": 1.2,
+    "channels": 1,
+    "bytes": 57644
   }
 }

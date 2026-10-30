@@ -1,0 +1,32 @@
+[
+  {
+    "source": "the-descent",
+    "sourceSha256": "f097d51700b970efffc62499473ea3a31e09aad4172e787978bc9c2a644d53a2",
+    "excerptStartSeconds": 18,
+    "duration": 64.0,
+    "peak": 0.72,
+    "rms": 0.1250793268878881,
+    "file": "descent.mp3",
+    "bytes": 1281644
+  },
+  {
+    "source": "lost-frontier",
+    "sourceSha256": "aa26ceb895a64387c5ba8565c4a23045caf10725c1dacb7a17b5d3d28240991c",
+    "excerptStartSeconds": 30,
+    "duration": 64.0,
+    "peak": 0.72,
+    "rms": 0.11018477966510429,
+    "file": "frontier.mp3",
+    "bytes": 1281644
+  },
+  {
+    "source": "heart-of-nowhere",
+    "sourceSha256": "7696504c14f14cea3267aff3fd3765f3275c4b967febf1dc1ac1b6e9c28844d7",
+    "excerptStartSeconds": 12,
+    "duration": 64.0,
+    "peak": 0.72,
+    "rms": 0.11578528648655234,
+    "file": "heart.mp3",
+    "bytes": 1281644
+  }
+]

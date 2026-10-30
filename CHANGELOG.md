@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-10-30 — Orchestral score and clockwork revision
+
+- Replace the sparse synthetic music with three locally hosted, credited CC BY 4.0 orchestral compositions by Kevin MacLeod, edited for exploration, tension and the ending. Retain original era ambience and add distinct physical interface sounds.
+- Default sound to enabled and both volume controls to exactly 50%; start on the first user gesture, persist adjustments, and expose a gear-labelled Settings drawer with score credits. Keep Still Scene outside it.
+- Rewrite the front-page narrative, add licensed Cinzel typography, visible clockwork and stronger environmental motion, and shape controls as beveled cases, round sockets and inset covers.
+- Fix stale audio failures during recovery, prevent interface effects evicting decoded score, and keep Settings above the sticky communication rail. Preserve the audited multiplayer/security/quota implementation.
+
 ## 2026-10-30 — Hands-on playthrough fixes
 
 - Clear unsent Relay drafts and invitation feedback when leaving a seat, preventing a draft from carrying into a different room. Closing Relay or reopening help within the same room still preserves the draft.

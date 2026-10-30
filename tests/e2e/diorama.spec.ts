@@ -75,7 +75,17 @@ test('diorama: real three-year game, private rendering, accessibility and finite
   const shot = async (name: string) => {
     const cue =
       ({ sequence: 'door', escape: 'exit', ending: 'won' } as Record<string, string>)[name] ?? name;
-    await expect.poll(() => soundRequests.includes(`/audio/${cue}.wav`)).toBe(true);
+    const track = (
+      {
+        lobby: 'frontier',
+        power: 'descent',
+        wall: 'frontier',
+        door: 'descent',
+        exit: 'descent',
+        won: 'heart',
+      } as Record<string, string>
+    )[cue];
+    await expect.poll(() => soundRequests.includes(`/audio/licensed/${track}.mp3`)).toBe(true);
     for (let i = 0; i < 3; i++) {
       await pages[i].evaluate(() => document.fonts.ready);
       await pages[i].evaluate(() => window.scrollTo(0, 0));
@@ -93,10 +103,9 @@ test('diorama: real three-year game, private rendering, accessibility and finite
     await pages[0].evaluate(() => document.fonts.ready);
     await pages[0].screenshot({ path: `${out}/onboarding-desktop.png`, fullPage: true });
     await audit(pages[0], 'onboarding');
-    await pages[0].locator('.sound-controls summary').click();
-    await pages[0].getByRole('button', { name: 'Sound on', exact: true }).click();
+    await pages[0].locator('.sound-controls > summary').click();
     await expect(pages[0].getByRole('button', { name: 'Mute sound' })).toBeVisible();
-    await pages[0].locator('.sound-controls summary').click();
+    await pages[0].locator('.sound-controls > summary').click();
     await pages[0].getByLabel('Your name', { exact: true }).fill('Ada');
     await pages[0].getByRole('button', { name: 'Create a room', exact: true }).click();
     await expect(pages[0].getByText('Link established', { exact: true })).toBeVisible();

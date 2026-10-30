@@ -1,10 +1,16 @@
 {
   "requests": [
-    "/audio/home.wav",
+    "/audio/licensed/descent.mp3",
     "/audio/1986.wav",
+    "/audio/settings.wav",
+    "/audio/hover.wav",
+    "/audio/select.wav",
+    "/audio/transition.wav",
     "/audio/2026.wav",
+    "/audio/tab.wav",
     "/audio/click.wav",
-    "/audio/lobby.wav"
+    "/audio/confirm.wav",
+    "/audio/licensed/frontier.mp3"
   ],
   "errors": []
 }

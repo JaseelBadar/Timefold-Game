@@ -22,6 +22,7 @@ for (const [label, root, port] of [
           '.css': 'text/css',
           '.webp': 'image/webp',
           '.wav': 'audio/wav',
+          '.mp3': 'audio/mpeg',
           '.woff2': 'font/woff2',
         }[extname(file)] ?? 'application/octet-stream',
       );
@@ -82,7 +83,7 @@ for (const [label, root, port] of [
       label,
       device,
       scope:
-        '180 frames spanning chapter 1 to 2 to 3 and return home; decoded first plate; no audio',
+        '180 frames spanning chapter 1 to 2 to 3 and return home; decoded first plate; default audio behavior',
       video: !!process.env.RECORD_EVIDENCE && label === 'living',
       ...frames,
     });

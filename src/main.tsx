@@ -15,3 +15,5 @@ createRoot(document.getElementById('root')!).render(
     </SceneDepthProvider>
   </StrictMode>,
 );
+
+import './clockwork.css';
