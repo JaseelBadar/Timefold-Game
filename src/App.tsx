@@ -1,4 +1,5 @@
 import { FilmBackdrop } from './FilmBackdrop';
+import { ViewportConsole } from './ViewportConsole';
 import { Soundscape } from './Soundscape';
 import {
   useEffect,
@@ -501,7 +502,7 @@ export function App() {
   const relay = useRef<HTMLDialogElement>(null);
   const relayLog = useRef<HTMLDivElement>(null);
   const relayTrigger = useRef<HTMLButtonElement>(null);
-  const relayScroll = useRef({ x: 0, y: 0 });
+  const relayScroll = useRef({ x: 0, y: 0, main: 0 });
   const view = game.room?.game;
   const me = game.room?.players.find((p) => p.id === game.session?.playerId);
   const year = me?.timeline ?? 1986;
@@ -545,7 +546,11 @@ export function App() {
     }
   }
   function openRelay() {
-    relayScroll.current = { x: scrollX, y: scrollY };
+    relayScroll.current = {
+      x: scrollX,
+      y: scrollY,
+      main: document.querySelector('main')?.scrollTop ?? 0,
+    };
     relay.current?.showModal();
     document.getElementById('relay-text')?.focus({ preventScroll: true });
     setUnreadAt(view?.relay.at(-1)?.id ?? 0);
@@ -1231,6 +1236,7 @@ export function App() {
               onClose={() => {
                 relayTrigger.current?.focus({ preventScroll: true });
                 window.scrollTo(relayScroll.current.x, relayScroll.current.y);
+                document.querySelector('main')?.scrollTo({ top: relayScroll.current.main });
               }}
             >
               <div className="relay-heading">
@@ -1308,6 +1314,7 @@ export function App() {
             </p>
           )}
       </main>
+      <ViewportConsole stage={view?.stage ?? 'home'} invited={!!invite} />
       <footer>
         <div className="footer-signature">
           <div>

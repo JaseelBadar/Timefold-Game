@@ -3,6 +3,7 @@ import { skipOpening, viewportFits } from './guide-helpers';
 async function create(p: Page) {
   await p.goto('/');
   await skipOpening(p);
+  await p.getByRole('button', { name: 'Entry', exact: true }).click();
   await p.getByLabel('Your name', { exact: true }).fill('Ada');
   await p.getByRole('button', { name: 'Create a room', exact: true }).click();
   await expect(p.getByText('Link established', { exact: true })).toBeVisible();
@@ -10,6 +11,7 @@ async function create(p: Page) {
 }
 async function join(p: Page, code: string, name: string) {
   await p.goto(`/?room=${code}`);
+  await p.getByRole('button', { name: 'Entry', exact: true }).click();
   await p.getByLabel('Your name', { exact: true }).fill(name);
   await p.getByRole('button', { name: 'Enter room', exact: true }).click();
   await expect(p.getByText('Link established', { exact: true })).toBeVisible();
@@ -104,6 +106,7 @@ test('private clues, text-only relay, wrong inputs, late join and mobile complet
     await past.keyboard.press('Escape');
     await expect(past.getByRole('dialog')).not.toBeVisible();
     await stranger.goto(`/?room=${code}`);
+    await stranger.getByRole('button', { name: 'Entry', exact: true }).click();
     await stranger.getByLabel('Your name', { exact: true }).fill('Late');
     await stranger.getByRole('button', { name: 'Enter room', exact: true }).click();
     await expect(stranger.getByRole('alert')).toContainText('already started');
@@ -206,6 +209,7 @@ test('invalid room, duplicate name and isolated rooms', async ({ browser }) => {
   try {
     const code = await create(a);
     await b.goto('/?room=ZZZZZZZZ');
+    await b.getByRole('button', { name: 'Entry', exact: true }).click();
     await b.getByLabel('Your name', { exact: true }).fill('Ada');
     await b.getByRole('button', { name: 'Enter room', exact: true }).click();
     await expect(b.getByRole('alert')).toContainText(/not found|expired/i);
@@ -373,9 +377,11 @@ for (const count of [2, 3])
           // Keyboard focus may legitimately scroll a partially visible sticky
           // control on Linux. Measure modal restoration from its focused position.
           await expect(launcher).toBeInViewport({ ratio: 1 });
-          const scrollBefore = await future.evaluate(() => scrollY);
+          const scrollBefore = await future.evaluate(
+            () => document.querySelector('main')!.scrollTop,
+          );
           const beforeLayout = await future.evaluate(() => ({
-            y: scrollY,
+            y: document.querySelector('main')!.scrollTop,
             height: document.documentElement.scrollHeight,
             rail: document.querySelector('.room-actions')?.getBoundingClientRect().height,
           }));
@@ -388,7 +394,7 @@ for (const count of [2, 3])
           await future.keyboard.press('Escape');
           await expect(launcher).toBeFocused();
           const afterLayout = await future.evaluate(() => ({
-            y: scrollY,
+            y: document.querySelector('main')!.scrollTop,
             height: document.documentElement.scrollHeight,
             rail: document.querySelector('.room-actions')?.getBoundingClientRect().height,
           }));
@@ -451,7 +457,7 @@ for (const count of [2, 3])
             await expect(page.locator('.ending-triptych figure')).toHaveCount(3);
             await expect(page.locator('.ending-triptych .is-lit')).toHaveCount(3);
             await expect(
-              page.locator('.ending-triptych [role="img"][aria-label*="open"]'),
+              page.locator('.ending-triptych [role="group"][aria-label*="open"]'),
             ).toHaveCount(3);
             await expect(page.locator('.ending-contributions')).toContainText('Ada');
             await expect(page.locator('.ending-contributions')).toContainText('connected the feed');

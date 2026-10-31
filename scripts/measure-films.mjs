@@ -164,6 +164,8 @@ for (const [label, path] of builds) {
           await page.waitForTimeout(1800);
           await page.screenshot({ path: `${out}/${device}-settings.jpg`, quality: 88 });
           await page.locator('.sound-controls > summary').click();
+          const entryScreen = page.getByRole('button', { name: 'Entry', exact: true });
+          if (await entryScreen.count()) await entryScreen.click();
           await page.getByLabel('Your name', { exact: true }).scrollIntoViewIfNeeded();
           await page.waitForTimeout(1800);
           await page.screenshot({ path: `${out}/${device}-entry.jpg`, quality: 88 });

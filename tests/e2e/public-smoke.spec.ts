@@ -10,11 +10,13 @@ test('bounded public multiplayer smoke: one room, two contexts, explicit leave',
   try {
     await pages[0].goto('/');
     await skipOpening(pages[0]);
+    await pages[0].getByRole('button', { name: 'Entry', exact: true }).click();
     await pages[0].getByLabel('Your name', { exact: true }).fill('Smoke Ada');
     await pages[0].getByRole('button', { name: 'Create a room', exact: true }).click();
     await expect(pages[0].getByText('Link established', { exact: true })).toBeVisible();
     const code = (await pages[0].getByTestId('room-code').innerText()).trim();
     await pages[1].goto(`/?room=${code}`);
+    await pages[1].getByRole('button', { name: 'Entry', exact: true }).click();
     await pages[1].getByLabel('Your name', { exact: true }).fill('Smoke Lin');
     await pages[1].getByRole('button', { name: 'Enter room', exact: true }).click();
     for (const page of pages) {

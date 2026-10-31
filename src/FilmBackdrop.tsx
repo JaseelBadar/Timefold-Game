@@ -35,7 +35,6 @@ export function FilmBackdrop({
   const [visible, setVisible] = useState(() => !document.hidden);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const entryVisible = useRef(false);
   const moving = enabled && !reduced;
   const active = useRef(false);
   const generation = useRef(0);
@@ -61,7 +60,11 @@ export function FilmBackdrop({
     const update = () => {
       const guide = document.getElementById('opening-guide');
       let next = filmForScreen(screen, era);
-      if (screen === 'home' && entryVisible.current) next = entryMode;
+      if (
+        screen === 'home' &&
+        document.querySelector('.app-shell')?.getAttribute('data-console') === 'entry'
+      )
+        next = entryMode;
       if (paused) next = 'paused';
       if (recovering) next = 'recovery';
       if (document.getElementById('relay-dialog')?.hasAttribute('open')) next = 'relay';
@@ -71,25 +74,17 @@ export function FilmBackdrop({
     };
     // Let the opening dialog establish itself before requesting the first film.
     const first = requestAnimationFrame(update);
+    document.addEventListener('timefold-view', update);
     const observer = new MutationObserver(update);
     observer.observe(document.querySelector('.app-shell')!, {
       subtree: true,
       attributes: true,
       attributeFilter: ['open', 'data-sound-era'],
     });
-    const entry = document.getElementById('entry');
-    const intersection = new IntersectionObserver(
-      ([item]) => {
-        entryVisible.current = item.isIntersecting && item.intersectionRatio >= 0.35;
-        update();
-      },
-      { threshold: [0, 0.35] },
-    );
-    if (entry && screen === 'home') intersection.observe(entry);
     return () => {
       cancelAnimationFrame(first);
+      document.removeEventListener('timefold-view', update);
       observer.disconnect();
-      intersection.disconnect();
     };
   }, [screen, era, entryMode, recovering, paused]);
 

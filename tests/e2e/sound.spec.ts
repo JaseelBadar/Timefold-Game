@@ -50,6 +50,7 @@ test('sound: gesture, real PCM decoding, mute, storage, guide eras and unavailab
   await page.getByRole('button', { name: 'Chapter 2: How to play' }).click();
   await expect.poll(() => requests.some((r) => r.endsWith('/2026.wav'))).toBe(true);
   await page.getByRole('button', { name: 'Skip introduction' }).click();
+  await page.getByRole('button', { name: 'Entry', exact: true }).click();
   await page.getByLabel('Your name', { exact: true }).fill('Sound explorer');
   await page.getByRole('button', { name: 'Create a room', exact: true }).click();
   await expect(page.getByText('Link established', { exact: true })).toBeVisible();
@@ -148,6 +149,7 @@ test('sound failure is recoverable and never blocks room entry', async ({ page }
   await page.locator('#opening-guide .sound-controls > summary').click();
   await expect(page.locator('.sound-panel p[role=status]')).toContainText('Audio could not start');
   await page.getByRole('button', { name: 'Skip introduction' }).click();
+  await page.getByRole('button', { name: 'Entry', exact: true }).click();
   await page.getByLabel('Your name', { exact: true }).fill('Silent player');
   await page.getByRole('button', { name: 'Create a room', exact: true }).click();
   await expect(page.getByTestId('room-code')).toBeVisible();

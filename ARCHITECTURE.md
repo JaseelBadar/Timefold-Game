@@ -1,5 +1,13 @@
 # TIMEFOLD architecture
 
+## Viewport console and era evolution, 31 October 2026
+
+`ViewportConsole` divides the mounted presentation into Home/Entry/Archive, Crew/Preparation, and Evidence/Room/Recovery screens. The shell fills the dynamic viewport; only the selected panel is displayed. `ReadingControls` offers explicit Previous/Next reading turns when content exceeds its available height, including chapter copy and the archive. Native scrolling remains available for keyboard navigation, enlarged text and very small screens. Resize and content observers measure on changes; no frame-driven React animation is added.
+
+Room membership, ready/start actions, puzzle logic and private clues continue to use the existing authoritative transport. Screen selection is local only. Relay restores the main panel position; Settings dismisses on screen changes and meaningful reading-panel scroll. Film selection now reads the selected Entry screen instead of viewport intersection.
+
+The 1986 artwork is retained. Registered 2026/2066 lit/dark plates evolve the same room landmarks, with regenerated affected films. Scene inspection buttons use existing feed/cover/lens sounds and reveal nonessential era descriptions; gameplay inspections return to Evidence. No server writes, protocol fields, dependencies or paid services are added.
+
 ## Instrument finish and page-load audio, 31 October 2026
 
 `instrument-finish.css` fits the chapter protocol, wired channel rail, lobby preparation/launch cases, recovery controls, station inserts, four stage plates and engraved footer into a consistent material system. `BrandMark` is shared by header/footer; `FoldCircuit` and extended `GameIcon` provide original SVG geometry. Prose uses local Newsreader, with Cinzel headings and Plex controls. Three small native CSS cursor assets need no pointer-tracking work. Mobile focus scroll margins clear the communication rail. Existing single-film lifecycle and reduced-motion behavior remain intact.

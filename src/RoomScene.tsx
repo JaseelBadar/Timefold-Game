@@ -1,4 +1,4 @@
-import { memo, useEffect } from 'react';
+import { memo, useEffect, useState } from 'react';
 import type { GameView } from '../shared/game-types';
 import type { Timeline } from '../shared/protocol';
 import { useSceneDepth } from './SceneDepth';
@@ -13,6 +13,7 @@ export const RoomScene = memo(function RoomScene({
   preview?: boolean;
 }) {
   const depth = useSceneDepth();
+  const [inspection, setInspection] = useState('');
   useEffect(() => {
     const element = depth.current;
     if (!element || typeof IntersectionObserver === 'undefined') return;
@@ -45,7 +46,7 @@ export const RoomScene = memo(function RoomScene({
       className={`room-scene diorama scene-stage room-${year} ${lit ? 'is-lit' : ''} ${open ? 'is-open' : ''}`}
       data-year={year}
       data-lit={lit}
-      role="img"
+      role="group"
       aria-label={`Observation room in ${year}. ${open ? 'The door is open.' : projected ? 'A beam crosses the wall.' : lit ? 'The lamp is lit.' : 'The lamp is dark.'}`}
     >
       <div className="scene-rig">
@@ -132,6 +133,46 @@ export const RoomScene = memo(function RoomScene({
         </div>
         <div className="scene-rim" aria-hidden="true" />
       </div>
+      <div className="scene-inspections" aria-label={`Inspect the ${year} apparatus`}>
+        {(['feed', 'cover', 'lens'] as const).map((sound, index) => (
+          <button
+            key={sound}
+            data-sound={sound}
+            aria-label={
+              ['Inspect power console', 'Inspect wall mechanism', 'Inspect optical lens'][index]
+            }
+            onClick={() => {
+              if (!preview) document.dispatchEvent(new Event('timefold-inspect'));
+              setInspection(
+                (year === 1986
+                  ? [
+                      'Ceramic fuses and brass contacts. The first link in the circuit.',
+                      'Nine hinged covers conceal the room’s optical path.',
+                      'A hand-built brass lens waits for a clear path.',
+                    ]
+                  : year === 2026
+                    ? [
+                        'Modern diagnostics surround the original feed controls.',
+                        'Retrofitted covers preserve the original nine positions.',
+                        'A motorized optical assembly replaces the hand-adjusted mount.',
+                      ]
+                    : [
+                        'Solid-state instruments inherit the same four feeds.',
+                        'Ceramic-framed modules guard the original optical passages.',
+                        'A segmented iris focuses the signal carried through eighty years.',
+                      ])[index],
+              );
+            }}
+          >
+            {['Power', 'Wall', 'Lens'][index]}
+          </button>
+        ))}
+      </div>
+      {inspection && (
+        <p className="inspection-caption" role="status">
+          {inspection}
+        </p>
+      )}
     </div>
   );
 });

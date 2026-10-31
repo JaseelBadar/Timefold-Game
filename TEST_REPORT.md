@@ -1,5 +1,24 @@
 # Instrument finish and page-load music — 31 October 2026
 
+## Settings activation race correction — 1 November 2026
+
+The first hosted full run passed 49/50 browser tests but exposed a Settings dismissal race: a queued native `toggle` could overwrite the outside-scroll baseline after scrolling. Capture now happens synchronously on summary activation, before the native toggle. Both typechecks, all 84 unit tests, production build and the 8 focused interface/audio/viewport browser tests pass after correction. Earlier full local coverage remains 50/50. Hosted verification is rerun for the correction; consult PR #5 checks for its final result.
+
+## Viewport console and era evolution — 31 October 2026
+
+Candidate branch: `codex/viewport-and-era-evolution`, based on preserved `654fa25` (`codex/final-interface-polish`), descended from audited `b25d9de`.
+
+- Frontend and Worker typechecks: PASS. Vitest: **84/84 PASS**. Production build: PASS. Full Playwright/local workerd: **50/50 PASS**, 6.0 minutes, independent browser contexts.
+- Debugging covered pair/trio solutions and role rotation, every puzzle, keyboard/mobile errors, Relay focus and main-panel scroll restoration, offline recovery, replay, private clues, forged actions, quotas, audio decoding/mute/autoplay refusal, unavailable APIs, reduced motion and hidden-tab suspension. New short-phone regression reaches launch controls using explicit reading turns and inspects all eras.
+- An initial run exposed stale image-role expectations after the scene became an interactive group; those expectations were corrected. One initial offline test timed out after reconnect; the full final rerun passed that test in 41.4 seconds. This intermittent result remains recorded rather than omitted.
+- All **48 films / 73,518,633 bytes** fully decoded; motion, circular joins and asset-size checks PASS. Thirty affected films were regenerated from the evolved era plates. One film is loaded at a time.
+- Production JS **290.20 kB / 90.21 kB gzip**; CSS **98.15 kB / 22.20 kB gzip**. No dependencies added.
+- Current transition/frame measurements and baseline comparisons: `docs/interface/evidence/viewport/performance/performance.json`. Current desktop p95 33.4 ms in both trials; phone p95 16.7 ms in both. Measurements ran on a shared headless runner alongside integration tests; they do not establish physical-device 60 FPS. The audited baseline in this run ranged 16.8–33.3 ms desktop and 16.8 ms phone. See raw data for decoded frames, dropped frames, loading and transition times.
+- Screenshots and representative recordings: `docs/interface/evidence/viewport/`. Additional final gameplay/accessibility evidence is refreshed under `docs/design/evidence/spatial` and `docs/interface/evidence/instruments`.
+- Comparison against base confirms no changes to `worker/`, `shared/`, `src/useRoom.ts`, dependency manifests or 1986 lit/dark artwork. No deployments, merges or submissions performed.
+
+Acceptance: **GO for local review; hardware/Safari acceptance remains required before submission.** Native scrolling remains as an accessibility fallback on small/enlarged layouts; normal navigation uses bounded screens and Previous/Next turns. Source plates are 1536 × 1024 with full-HD derived films, not native 4K. AI-assisted art provenance is documented in `docs/film/README.md`.
+
 **Local gate PASS: both typechecks, 84/84 Vitest, production build, 4/4 early interface/320px regressions and the complete 49/49 Playwright suite (6.0 minutes, no retries). Repository formatting and diff whitespace checks PASS.** This candidate extends verified `643fbff` on `codex/final-interface-polish`; hosted results for the pushed head are linked in draft PR #4. No deployment, merge or submission.
 
 All twelve new screenshot concerns are addressed through a shared instrument treatment: the same header/footer wordmark, engraved backplate, chapter protocol diagrams, aligned icon navigation, dismissible Settings, custom native brass cursors, wired connection bays, fitted lobby preparation/launch cases, live launch-blocking reasons, code-only clipboard, inset recovery equipment, paper station inserts and four mechanical stage plates. Locally served Newsreader replaces prose typography; long briefings are justified. Phone focus margins now clear the sticky communication rail. Approved art, films, music assets and authoritative multiplayer/security/quota code remain unchanged.

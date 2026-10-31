@@ -61,6 +61,7 @@ test('films: chapters, home, entry and Settings select and decode their own shot
   await page.locator('.sound-controls > summary').click();
   await playing(page, 'settings');
   await page.locator('.sound-controls > summary').click();
+  await page.getByRole('button', { name: 'Entry', exact: true }).click();
   await page.getByLabel('Your name', { exact: true }).scrollIntoViewIfNeeded();
   await playing(page, 'create');
   await page.getByRole('button', { name: 'Join room', exact: true }).click();
@@ -144,6 +145,7 @@ test('films: reduced motion makes no movie requests and failed playback leaves e
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(page.locator('video')).toHaveAttribute('src', /\.mp4$/);
   await expect(page.locator('.film-backdrop')).toHaveAttribute('data-ready', 'false');
+  await page.getByRole('button', { name: 'Entry', exact: true }).click();
   await page.getByLabel('Your name', { exact: true }).fill('Film fallback');
   await page.getByRole('button', { name: 'Create a room', exact: true }).click();
   await expect(page.getByTestId('room-code')).toBeVisible();

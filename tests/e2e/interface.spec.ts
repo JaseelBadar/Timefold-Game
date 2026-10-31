@@ -34,6 +34,7 @@ test('interface: isolated chapters, loaded body font, Settings comfort control a
       await expect(page.locator('main')).toBeVisible();
       await expect(page.locator('.facts')).not.toContainText(/minutes|NO ACCOUNT/);
       await expect(page.locator('.facts .game-icon')).toHaveCount(3);
+      await page.getByRole('button', { name: 'Entry', exact: true }).click();
       await page.getByLabel('Your name', { exact: true }).fill('Interface explorer');
       await page.getByRole('button', { name: 'Create a room', exact: true }).click();
       await expect(page.getByTestId('room-code')).toBeVisible();
@@ -72,20 +73,22 @@ test('interface: dismissible equipment, code-only clipboard, launch reasons and 
   try {
     await host.goto('/');
     await host.locator('.opening-copy').screenshot({ path: `${evidence}/chapter-desktop.png` });
-    await host.setViewportSize({ width: 1440, height: 760 });
+    await host.setViewportSize({ width: 1440, height: 600 });
     await host.locator('.sound-controls > summary').click();
     await expect(host.locator('.sound-controls')).toHaveAttribute('open', '');
     await host
       .locator('.sound-panel')
       .evaluate((el) => el.dispatchEvent(new Event('scroll', { bubbles: false })));
     await expect(host.locator('.sound-controls')).toHaveAttribute('open', '');
-    await host.locator('#opening-guide').evaluate((el) => el.scrollBy(0, 80));
+    await host.locator('.opening-chapter').evaluate((el) => el.scrollBy(0, 80));
     await expect(host.locator('.sound-controls')).not.toHaveAttribute('open');
     await host.locator('.sound-controls > summary').click();
     await host.getByRole('button', { name: 'Skip introduction' }).click();
     await expect(host.locator('.sound-controls')).not.toHaveAttribute('open');
     await host.setViewportSize({ width: 1440, height: 1000 });
+    await host.getByRole('button', { name: 'Archive', exact: true }).click();
     await host.locator('footer').screenshot({ path: `${evidence}/footer-desktop.png` });
+    await host.getByRole('button', { name: 'Home', exact: true }).click();
     expect(await host.locator('main').evaluate((el) => getComputedStyle(el).cursor)).toContain(
       'cursor.svg',
     );
@@ -93,8 +96,9 @@ test('interface: dismissible equipment, code-only clipboard, launch reasons and 
       'cursor.svg',
     );
     await host.locator('.sound-controls > summary').click();
-    await host.evaluate(() => window.scrollBy(0, 150));
+    await host.getByRole('button', { name: 'Entry', exact: true }).click();
     await expect(host.locator('.sound-controls')).not.toHaveAttribute('open');
+    await host.getByRole('button', { name: 'Entry', exact: true }).click();
     await host.getByLabel('Your name', { exact: true }).fill('Ada');
     await host.getByRole('button', { name: 'Create a room', exact: true }).click();
     const code = (await host.getByTestId('room-code').innerText()).trim();
@@ -109,6 +113,7 @@ test('interface: dismissible equipment, code-only clipboard, launch reasons and 
     await host.locator('.lobby-controls').screenshot({ path: `${evidence}/launch-desktop.png` });
     await host.locator('.room-actions').screenshot({ path: `${evidence}/channel-desktop.png` });
     await guest.goto(`/?room=${code}`);
+    await guest.getByRole('button', { name: 'Entry', exact: true }).click();
     await guest.getByLabel('Your name', { exact: true }).fill('Lin');
     await guest.getByRole('button', { name: 'Enter room', exact: true }).click();
     await expect(host.locator('#launch-status')).toContainText('Waiting for you and Lin');
@@ -127,8 +132,10 @@ test('interface: dismissible equipment, code-only clipboard, launch reasons and 
     await host.locator('.progress').screenshot({ path: `${evidence}/stages-desktop.png` });
     await host.locator('.station').screenshot({ path: `${evidence}/station-desktop.png` });
     await guest.screenshot({ path: `${evidence}/station-phone.png`, fullPage: true });
+    await guest.getByRole('button', { name: 'Recovery', exact: true }).click();
     await guest.locator('.settings > summary').click();
     await guest.locator('.settings').screenshot({ path: `${evidence}/recovery-phone.png` });
+    await guest.getByRole('button', { name: 'Archive', exact: true }).click();
     await guest.locator('footer').screenshot({ path: `${evidence}/footer-phone.png` });
     expect(await viewportFits(host)).toBe(true);
     expect(await viewportFits(guest)).toBe(true);
