@@ -1,4 +1,10 @@
 /* Final material and typography pass. Local fonts; no frame-driven JavaScript. */
+/* Bound subpixel overflow from full-screen composited scenery without creating
+   a nested scroll container or changing sticky controls. Text bounds stay tested. */
+#root {
+  width: 100%;
+  overflow-x: clip;
+}
 :root {
   --body: 'IBM Plex Sans', sans-serif;
   --label: 'IBM Plex Sans', sans-serif;
