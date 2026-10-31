@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-01 — Settings dismissal timing
+
+- Capture reading-panel positions synchronously on Settings activation, avoiding a queued native toggle overwriting the scroll baseline.
+
 ## 2026-10-31 — Viewport game screens and evolved eras
 
 - Replace the continuous document flow with bounded game screens and explicit reading turns; preserve native overflow access for small screens and enlarged text.

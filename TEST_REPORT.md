@@ -1,5 +1,9 @@
 # Instrument finish and page-load music — 31 October 2026
 
+## Settings activation race correction — 1 November 2026
+
+The first hosted full run passed 49/50 browser tests but exposed a Settings dismissal race: a queued native `toggle` could overwrite the outside-scroll baseline after scrolling. Capture now happens synchronously on summary activation, before the native toggle. Both typechecks, all 84 unit tests, production build and the 8 focused interface/audio/viewport browser tests pass after correction. Earlier full local coverage remains 50/50. Hosted verification is rerun for the correction; consult PR #5 checks for its final result.
+
 ## Viewport console and era evolution — 31 October 2026
 
 Candidate branch: `codex/viewport-and-era-evolution`, based on preserved `654fa25` (`codex/final-interface-polish`), descended from audited `b25d9de`.

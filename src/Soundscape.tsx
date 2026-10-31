@@ -221,18 +221,17 @@ export function Soundscape({
     if (name) void engine.effect(name);
   }, [cue, era, effect, relay, error, suspended, engine]);
   const controls = (
-    <details
-      className="sound-controls"
-      ref={controlsRef}
-      onToggle={() => {
-        scrollOrigin.current.set(document, { x: scrollX, y: scrollY });
-        for (const element of document.querySelectorAll(
-          'main, footer, #opening-guide, .opening-copy, .opening-chapter',
-        ))
-          scrollOrigin.current.set(element, { x: element.scrollLeft, y: element.scrollTop });
-      }}
-    >
-      <summary>
+    <details className="sound-controls" ref={controlsRef}>
+      <summary
+        onClick={() => {
+          // Capture before native activation; toggle events can be queued after a scroll.
+          scrollOrigin.current.set(document, { x: scrollX, y: scrollY });
+          for (const element of document.querySelectorAll(
+            'main, footer, #opening-guide, .opening-copy, .opening-chapter',
+          ))
+            scrollOrigin.current.set(element, { x: element.scrollLeft, y: element.scrollTop });
+        }}
+      >
         <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
           <path
             d="M9 2h6l1 4 4 1 2 5-3 3 1 4-5 3-3-3-4 1-4-4 2-4-3-3 3-5 3 1Z"
