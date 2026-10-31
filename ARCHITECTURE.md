@@ -1,5 +1,13 @@
 # TIMEFOLD architecture
 
+## Full-frame room films, 31 October 2026
+
+`FilmBackdrop` replaces the static page wallpaper with one silent inline H.264 video. Twenty-four shots cover home, entry modes, the three opening chapters, lobby, every stage in every era, Relay, Settings, paused/recovery states and ending. Each shot has a full-HD landscape and smaller portrait file. A screen/era change, observed dialog transition or entry intersection selects the file; no per-frame React work is scheduled. The previous homepage image scene is removed to avoid compositing an invisible duplicate behind the film. Gameplay observation windows and all authoritative puzzle state remain intact.
+
+Only the current film loads. Hidden documents pause and defer source changes; Still Scene and reduced motion remove the source and prevent initial movie requests. Playback errors leave a readable approved-art fallback and retry on interaction/online. Source-generation guards discard stale playback rejections. Local files are served by the existing static asset path; transport, DO persistence, alarm scheduling and dependencies are unchanged. Native decoding is browser/hardware dependent, not a promised GPU capability.
+
+`scripts/render-backgrounds.py` authors the cyclic camera, weather, light and mechanical animation offline from approved plates and original geometry. `public/motion/manifest.json` inventories dimensions, byte counts and hashes. `scripts/validate-backgrounds.py` fully decodes every asset and checks movement and loop joins. The asset contract is also covered by Vitest; Playwright exercises source selection and lifecycle against real workerd rooms. Reproduction, provenance and evidence are in `docs/film/README.md`.
+
 ## Playthrough corrections, 30 October 2026
 
 The client clears a Relay draft when the room or seat changes, while preserving it across modal close/reopen and replay within the same seat. Invitation feedback is also scoped to the seat. The first authenticated snapshot clears obsolete connection errors; terminal rejection/takeover errors remain global and an offline event cannot turn an ended session back into a reconnecting one. The protocol, authoritative rules, storage and approved scenes are unchanged.

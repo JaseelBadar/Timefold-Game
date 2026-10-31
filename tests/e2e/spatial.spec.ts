@@ -9,9 +9,8 @@ test('spatial presentation: input-driven depth, still mode, idle and frame budge
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  await skipOpening(page);
   await page.evaluate(() => document.fonts.ready);
-  const stage = page.locator('.landing .scene-stage');
+  const stage = page.locator('.opening-scene .scene-stage');
   await stage.locator('img').evaluate((el: HTMLImageElement) => el.decode());
   const box = (await stage.boundingBox())!;
   await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.5);
@@ -70,7 +69,10 @@ test('spatial presentation: input-driven depth, still mode, idle and frame budge
       page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length),
     )
     .toBeGreaterThan(0);
-  await page.getByRole('checkbox', { name: /^Still scene/ }).check();
+  await page
+    .locator('#opening-guide')
+    .getByRole('checkbox', { name: /^Still scene/ })
+    .check();
   expect(
     await page.evaluate(
       () => document.getAnimations().filter((a) => a.playState === 'running').length,
@@ -79,8 +81,13 @@ test('spatial presentation: input-driven depth, still mode, idle and frame budge
   await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.5);
   expect(await stage.evaluate((el) => el.style.getPropertyValue('--scene-x'))).toBe('');
   await page.reload();
-  await expect(page.getByRole('checkbox', { name: /^Still scene/ })).toBeChecked();
-  await page.getByRole('checkbox', { name: /^Still scene/ }).uncheck();
+  await expect(
+    page.locator('#opening-guide').getByRole('checkbox', { name: /^Still scene/ }),
+  ).toBeChecked();
+  await page
+    .locator('#opening-guide')
+    .getByRole('checkbox', { name: /^Still scene/ })
+    .uncheck();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.6);
   expect(await stage.evaluate((el) => el.style.getPropertyValue('--scene-x'))).toBe('');
@@ -116,14 +123,14 @@ test('spatial presentation: touch remains still and narrow controls stay inside 
   const page = await context.newPage();
   try {
     await page.goto('/');
+    const stage = page.locator('.opening-scene .scene-stage');
+    await stage.dispatchEvent('pointermove', { pointerType: 'touch', clientX: 200, clientY: 200 });
+    expect(await stage.evaluate((el) => el.style.getPropertyValue('--scene-x'))).toBe('');
     await skipOpening(page);
     await expect(page.getByLabel('Your name', { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
-    const stage = page.locator('.landing .scene-stage');
-    await stage.dispatchEvent('pointermove', { pointerType: 'touch', clientX: 200, clientY: 200 });
-    expect(await stage.evaluate((el) => el.style.getPropertyValue('--scene-x'))).toBe('');
   } finally {
     await context.close();
   }

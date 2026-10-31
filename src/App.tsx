@@ -1,4 +1,4 @@
-import { Chronograph } from './Chronograph';
+import { FilmBackdrop } from './FilmBackdrop';
 import { Soundscape } from './Soundscape';
 import { useEffect, useRef, useState, type FormEvent, type ComponentProps } from 'react';
 import { TIMELINES, type Timeline } from '../shared/protocol';
@@ -556,9 +556,13 @@ export function App() {
   const act = (a: GameAction) => game.act(a);
   return (
     <div className="app-shell" data-era={year}>
-      <div className="world-instrument">
-        <Chronograph />
-      </div>
+      <FilmBackdrop
+        screen={view?.stage ?? 'home'}
+        era={year}
+        entryMode={mode}
+        recovering={!!game.session && (game.connection !== 'online' || !!view?.expired)}
+        paused={!!view?.paused}
+      />
       <header className="masthead">
         <a href="/" className="brand" aria-label="TIMEFOLD home">
           <svg width="25" height="29" viewBox="0 0 25 29" aria-hidden="true">
@@ -647,7 +651,7 @@ export function App() {
                   <span>1986 → 2026 → 2066</span>
                   <span>THE SAME ROOM. A DIFFERENT TRUTH.</span>
                 </div>
-                <RoomScene year={1986} preview />
+                <div className="scene-rim" aria-hidden="true" />
                 <p>The rain has not stopped. Neither has the experiment.</p>
               </div>
             </section>
