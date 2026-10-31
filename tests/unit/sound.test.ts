@@ -124,11 +124,18 @@ describe('bounded audio lifecycle', () => {
     expect((e.context as any).sources).toHaveLength(2);
   });
   it('does not discard an intentional click immediately after a hover', async () => {
-    const e = setup();
-    await e.unlock();
-    await e.effect('hover');
-    await e.effect('confirm');
-    expect((e.context as any).sources).toHaveLength(2);
+    // A fast Node worker may start within the hover startup throttle window.
+    // Hold an explicit clock after startup so this tests hover-then-click behavior.
+    const clock = vi.spyOn(performance, 'now').mockReturnValue(1000);
+    try {
+      const e = setup();
+      await e.unlock();
+      await e.effect('hover');
+      await e.effect('confirm');
+      expect((e.context as any).sources).toHaveLength(2);
+    } finally {
+      clock.mockRestore();
+    }
   });
   it('keeps decoded score cached while interface effects are used', async () => {
     const e = setup();
