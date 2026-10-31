@@ -1198,8 +1198,14 @@ export function App() {
               className="relay-dialog"
               aria-labelledby="relay-title"
               onClose={() => {
+                const position = { ...relayScroll.current };
                 relayTrigger.current?.focus({ preventScroll: true });
-                window.scrollTo(relayScroll.current.x, relayScroll.current.y);
+                window.scrollTo(position.x, position.y);
+                // Native modal focus/scroll restoration can finish after close on Linux.
+                requestAnimationFrame(() => {
+                  if (relay.current?.isConnected && !relay.current.open)
+                    window.scrollTo(position.x, position.y);
+                });
               }}
             >
               <div className="relay-heading">
