@@ -1,0 +1,907 @@
+/* Engraved cases, inset paper and wired signals. No cursor tracking or frame loop. */
+:root {
+  --body: 'Newsreader', serif;
+  --label: 'IBM Plex Sans', sans-serif;
+}
+.app-shell {
+  font-size: 18px;
+}
+.app-shell
+  :is(
+    button,
+    input,
+    textarea,
+    summary,
+    output,
+    .eyebrow,
+    .edition,
+    .facts,
+    .art-caption,
+    .private-label,
+    .channel-roster,
+    .timer,
+    .progress,
+    .copy-status,
+    .footer-inscription
+  ),
+.app-shell .brand-mark,
+.app-shell .brand-mark * {
+  font-family: var(--label) !important;
+}
+.app-shell
+  :is(
+    .opening-description,
+    .lobby-intro > p,
+    .entry-heading > p:not(.eyebrow),
+    .landing .intro,
+    .recovery-equipment > p
+  ) {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+.app-shell :is(.opening-description, .lobby-intro > p) {
+  font-size: 19px;
+  line-height: 1.65;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.brand-mark > svg {
+  display: block;
+  flex: 0 0 25px;
+  color: #e5c38a;
+}
+.brand-mark > span {
+  display: inline-flex;
+  align-items: baseline;
+}
+.brand-mark .brand-fold {
+  margin-left: 3px;
+}
+.masthead .brand {
+  display: inline-flex;
+}
+.masthead > .quiet,
+.masthead .sound-controls > summary,
+.opening-masthead .sound-controls > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 1px solid #beac8277;
+  border-radius: 0;
+  text-decoration: none;
+  color: #eddec0;
+  background: transparent;
+}
+.masthead > .quiet:hover,
+.masthead .sound-controls > summary:hover {
+  border-bottom-color: #f1cb8c;
+  color: #ffe7b8;
+}
+.opening-copy {
+  position: relative;
+  background: #0c1d20;
+}
+.opening-copy::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 12px;
+  border: 1px solid #b3975d33;
+  border-radius: 14px 2px;
+}
+.opening-copy .opening-chapter {
+  position: relative;
+  z-index: 1;
+}
+.opening-copy .opening-navigation {
+  margin-top: 16px;
+}
+.opening-note {
+  font-size: 15px;
+  padding: 12px 16px;
+  background: #172b2d;
+  border-left: 3px solid #bda16c;
+}
+.fold-circuit {
+  margin-top: 24px;
+  padding: 18px 14px 15px;
+  border: 1px solid #bba16b66;
+  border-radius: 14px 2px;
+  background: #091719;
+  box-shadow:
+    inset 0 3px 8px #0008,
+    0 2px #8e805b44;
+}
+.fold-circuit > .eyebrow {
+  display: block;
+  font-size: 9px;
+  margin: 0 0 18px;
+  color: #cbb78e;
+}
+.fold-circuit > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.fold-circuit > div::before {
+  content: '';
+  position: absolute;
+  top: 21px;
+  left: 15%;
+  right: 15%;
+  border-block: 1px solid #9e895d88;
+  height: 5px;
+}
+.fold-circuit > div > span {
+  position: relative;
+  text-align: center;
+  min-width: 0;
+}
+.fold-circuit i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #887851;
+  border-radius: 50%;
+  background: #192b2b;
+  color: #b9ad92;
+  box-shadow:
+    0 3px #03090a,
+    inset 0 1px #f7d69a44;
+}
+.fold-circuit [data-active='true'] i {
+  color: #ffdb97;
+  border-color: #e4c081;
+  background: #33443a;
+}
+.fold-circuit b {
+  display: block;
+  font-weight: 500;
+  color: #edd2a1;
+  font-size: 17px;
+}
+.fold-circuit small {
+  display: block;
+  margin-top: 4px;
+  color: #b9c5bd;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.opening-reassurance {
+  position: relative;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #b89c6655;
+  font-size: 13px;
+}
+/* Make the communication rail a wired instrument, occupying its actual width. */
+.channel-roster {
+  gap: 12px;
+  align-self: stretch;
+  align-items: center;
+  padding-inline: 24px;
+}
+.channel-roster > span {
+  flex: 1;
+  position: relative;
+  grid-template-columns: 12px auto;
+  justify-content: center;
+  padding: 7px 12px;
+  border-inline: 1px solid #a48b5d44;
+  background: #102528;
+  border-radius: 8px 2px;
+  box-shadow: inset 0 2px 5px #0006;
+}
+.channel-roster > span + span::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  right: 100%;
+  top: 50%;
+  border-top: 2px solid #a48b5d88;
+}
+.channel-roster i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #1c2926;
+  box-shadow: 0 0 0 2px #030b0c;
+}
+.room-actions {
+  background: #0c1b1dec;
+  border-width: 3px;
+  border-color: #9e9167 #444d3b #333d32 #7f7955;
+  box-shadow:
+    inset 0 0 0 1px #060c0e,
+    0 5px #02090b;
+}
+.room-toolbar > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+.room-toolbar strong {
+  font-family: var(--label) !important;
+  letter-spacing: 0.13em;
+}
+.room-toolbar .quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  text-decoration: none;
+  border: 1px solid #ac936255;
+  padding: 10px 14px;
+  background: #0a1c1ee8;
+  border-radius: 8px 2px;
+}
+.copy-status {
+  font-size: 11px;
+  color: #e0c58e;
+}
+/* A matched pair of preparation and launch cases replaces loose controls. */
+.lobby-controls {
+  align-items: stretch;
+  gap: 22px;
+  padding-block: 28px 45px;
+}
+.lobby-controls > div {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  padding: 24px;
+  border: 1px solid #b49c6d88;
+  border-radius: 20px 3px;
+  background: #0c1c1ff5;
+  box-shadow:
+    inset 0 2px #c9b17d33,
+    0 7px #030b0d,
+    0 14px 22px #0004;
+}
+.lobby-controls > div:first-child {
+  max-width: none;
+}
+.lobby-controls .crew-arrangement {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 20px;
+  color: #d0d3c4;
+  font-size: 17px;
+}
+.crew-arrangement > svg {
+  margin-top: 5px;
+  color: #dabb83;
+}
+.crew-arrangement b {
+  display: block;
+  color: #f0d5a5;
+  font-weight: 500;
+}
+.lobby-controls .check-label {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 18px 0;
+  border-block: 1px solid #9b895e55;
+  margin-bottom: 12px;
+}
+.lobby-controls .check-label input {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 4px 0;
+}
+.lobby-controls .check-copy {
+  display: block;
+  font-size: 16px;
+  color: #f0d8ad;
+}
+.check-copy b {
+  display: block;
+  font-weight: 500;
+}
+.check-copy small {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c0c9bf;
+}
+.lobby-controls .quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.launch-console > .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #dabc83;
+  font-size: 10px;
+  margin-bottom: 20px;
+}
+.start-actions {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+}
+.start-actions button {
+  min-width: 0;
+  font-size: 14px;
+  padding-inline: 18px;
+}
+.launch-console .launch-status {
+  margin: 22px 0 0;
+  padding: 15px 16px 15px 20px;
+  border-left: 3px solid #d3b67a;
+  background: #172b2c;
+  color: #f0ddba;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.lobby-intro > p {
+  border: 1px solid #af976366;
+  border-left: 4px solid #c5a972;
+  border-radius: 16px 3px;
+  box-shadow:
+    inset 0 2px #d5be8d22,
+    0 5px #03090b,
+    8px 11px #03090b55;
+}
+/* Fitted station cases: opaque paper, restrained type, inset clue trays. */
+.station {
+  scroll-margin-top: 82px;
+  border: 8px solid;
+  border-color: #8a805c #424d40 #27332c #5a634d;
+  border-radius: 24px 4px;
+  background: #e2d3b2;
+  padding: 26px;
+  box-shadow:
+    inset 0 0 0 2px #9b835b,
+    inset 0 6px 14px #7f64332b,
+    0 6px #14201b,
+    0 13px #060d0c,
+    0 22px 28px #0006;
+}
+.station .station-top {
+  display: block;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #9b805188;
+  padding-bottom: 14px;
+}
+.station .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.station .private-label {
+  display: block;
+  font-size: 10px;
+  margin-top: 9px;
+  color: #655036;
+  letter-spacing: 0.05em;
+}
+.station h2 {
+  font-size: 31px;
+  line-height: 1.15;
+  margin-block: 0 18px;
+}
+.station p {
+  font-size: 19px;
+  line-height: 1.6;
+  text-shadow: none;
+}
+.station .handoff {
+  padding: 14px 16px;
+  margin-block: 14px 20px;
+  background: #cbb88e66;
+  border-left: 3px solid #896b3d;
+  font-size: 18px;
+  color: #4b3c2a;
+}
+.station .instruction {
+  padding: 16px 0;
+  border-block: 1px solid #8c744c77;
+  color: #342f23;
+  font-size: 21px;
+}
+.station h3 {
+  font-family: Cinzel, serif !important;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #59462e;
+  letter-spacing: 0.04em;
+}
+.station :is(.discovery, .map-clue, .routing, .symbol-key, .original-key, .projection-card) {
+  background: #eddfbd;
+  border: 1px solid #a58a58;
+  border-radius: 12px 2px;
+  box-shadow:
+    inset 0 2px #fff5,
+    0 4px #a58a5844;
+}
+.station .timeline-effect {
+  border: 1px solid #b18e51;
+  border-left: 4px solid #8b5e2c;
+  border-radius: 8px 2px;
+  background: #d9bd7d55;
+}
+.station .timeline-effect > span {
+  font-size: 11px;
+  color: #69421f;
+  font-family: var(--label) !important;
+}
+.station .timeline-effect p {
+  font-size: 17px;
+}
+.station .notes {
+  border-top: 1px solid #8e764e88;
+  padding-top: 16px;
+}
+.station .notes summary {
+  color: #4c3f2c;
+  font-size: 13px;
+}
+.settings {
+  background: #0b1e21f5;
+  border: 1px solid #af976488;
+  border-radius: 16px 3px;
+  padding: 0;
+  box-shadow:
+    inset 0 2px #c4a87522,
+    0 6px #020b0d;
+}
+.settings > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px;
+  color: #e6cfa6;
+  font-size: 13px;
+}
+.settings > summary::after {
+  content: '+';
+  margin-left: auto;
+  font-size: 22px;
+  color: #b9a57b;
+}
+.settings[open] > summary::after {
+  content: '−';
+}
+.recovery-equipment {
+  border-top: 1px solid #99845966;
+  padding: 18px 20px;
+}
+.recovery-equipment .check-label {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  color: #f0d7aa;
+  font-size: 14px;
+}
+.recovery-equipment .check-label input {
+  margin: 0;
+}
+.settings .recovery-equipment p {
+  font-size: 17px;
+  color: #ced0bd;
+  margin-block: 16px;
+  line-height: 1.6;
+}
+.recovery-equipment .quiet {
+  color: #f1d29b;
+  border: 1px solid #b8a16b88;
+  border-radius: 8px 2px;
+  padding: 12px;
+  background: #253b36;
+  font-size: 12px;
+}
+/* Four mechanically connected index plates; labels remain present at 320px. */
+.progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 6px 0 12px;
+}
+.progress > span {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+  border: 1px solid #8c805a;
+  border-radius: 14px 3px;
+  padding: 15px 18px;
+  background: #15292bf5;
+  box-shadow:
+    inset 0 2px #c5aa7533,
+    0 5px #040b0d;
+}
+.progress > span::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 8px;
+  border-top: 2px solid #a18c60;
+}
+.progress > span:last-child::after {
+  display: none;
+}
+.progress i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-row: 1/3;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #8e825a;
+  border-radius: 50%;
+  background: #0c191b;
+  color: #b9b49c;
+  box-shadow: inset 0 2px 5px #0008;
+}
+.progress small {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #c3b58e;
+}
+.progress b {
+  font-size: 14px;
+  text-decoration: none !important;
+  color: #d5d7c3;
+  font-weight: 500;
+}
+.progress > .current {
+  background: #344437;
+  border: 1px solid #e0bf7e;
+  box-shadow:
+    inset 0 2px #f2df9c55,
+    0 5px #040b0d;
+}
+.progress .current i {
+  color: #ffda91;
+  border-color: #d2b06c;
+}
+.progress .current b {
+  color: #ffe4b1;
+}
+/* Footer is the instrument's backplate, with the same wordmark as the masthead. */
+.app-shell > footer {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 1.2fr) minmax(0, 1fr);
+  gap: 30px;
+  padding: 32px 30px;
+  border: 5px solid;
+  border-color: #8b805a #45503d #303c30 #62694c;
+  border-radius: 30px 5px;
+  background: #0d2022 url('/interface/engraving.svg') center / cover;
+  box-shadow:
+    inset 0 0 0 2px #040d0f,
+    inset 0 3px #d2b77e44,
+    0 7px #020b0d,
+    0 16px 26px #0005;
+}
+.footer-signature {
+  position: relative;
+  z-index: 1;
+}
+.footer-signature .brand-mark {
+  display: inline-flex;
+  font-size: 27px;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  margin: 0;
+  color: #e9d4aa;
+}
+.footer-signature .brand-mark > span {
+  display: inline-flex;
+  margin: 0;
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+.footer-signature .brand-fold {
+  display: inline-block;
+  font-size: inherit;
+  letter-spacing: inherit;
+  margin-top: 0;
+}
+.footer-signature > div > span:not(.brand-mark) {
+  line-height: 1.8;
+  margin: 16px 0 0;
+  color: #c9c9b4;
+  font-size: 9px;
+  max-width: 30ch;
+  letter-spacing: 0.1em;
+  font-family: var(--label) !important;
+}
+.footer-transmission {
+  min-width: 0;
+  padding: 18px 20px;
+  border-inline: 1px solid #b39d6c55;
+  background: #061315aa;
+  border-radius: 16px 3px;
+  box-shadow: inset 0 3px 9px #0006;
+}
+.footer-transmission > .eyebrow {
+  display: block;
+  text-align: center;
+  font-size: 8px;
+  color: #b4bda9;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.footer-transmission .era-rail b {
+  font-size: 23px;
+}
+.footer-inscription {
+  display: block;
+  text-align: center;
+  font-size: 8px;
+  line-height: 1.5;
+  margin-top: 20px;
+  letter-spacing: 0.11em;
+  color: #bda577;
+}
+.footer-light {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-left: 5px;
+}
+.footer-light > svg {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 10px;
+  border: 1px solid #b29b67;
+  border-radius: 50%;
+  color: #e2c07e;
+  background: #152b2c;
+  box-shadow:
+    inset 0 2px #fff2,
+    0 4px #020a0c;
+}
+.footer-light p {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0;
+  color: #f0d9ad;
+}
+.footer-light small {
+  display: block;
+  margin-top: 10px;
+  color: #c4cbb7;
+  font-size: 16px;
+  line-height: 1.4;
+}
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  .app-shell,
+  .app-shell * {
+    cursor:
+      url('/interface/cursor.svg') 4 3,
+      default;
+  }
+  .app-shell :is(button, a, summary, input[type='checkbox'], input[type='range']),
+  .app-shell :is(button, a, summary) * {
+    cursor:
+      url('/interface/cursor-action.svg') 12 12,
+      pointer;
+  }
+  .app-shell :is(input:not([type='checkbox']):not([type='range']), textarea) {
+    cursor:
+      url('/interface/cursor-text.svg') 12 12,
+      text;
+  }
+  .app-shell :is(button:disabled, [aria-disabled='true']) {
+    cursor:
+      url('/interface/cursor.svg') 4 3,
+      default;
+  }
+}
+@media (max-width: 1050px) {
+  .app-shell > footer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+  .footer-transmission {
+    grid-column: 1/-1;
+    grid-row: 2;
+    width: 100%;
+    max-width: 520px;
+    justify-self: center;
+  }
+  .progress > span {
+    padding: 12px;
+    gap: 4px 8px;
+  }
+}
+@media (max-width: 700px) {
+  [data-stage-focus],
+  .station,
+  .station :is(button, input, summary),
+  .hint-panel button,
+  .settings :is(button, input, summary),
+  .wall-grid,
+  .wall-grid > * {
+    scroll-margin-top: 122px;
+  }
+  .app-shell :is(.opening-description, .lobby-intro > p) {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .brand-mark {
+    gap: 6px;
+  }
+  .brand-mark > svg {
+    width: 17px;
+    height: 23px;
+    flex-basis: 17px;
+  }
+  .masthead > .quiet,
+  .masthead .sound-controls > summary {
+    padding: 8px 3px;
+    gap: 5px;
+  }
+  .channel-roster {
+    padding: 5px 0 0;
+    gap: 8px;
+  }
+  .channel-roster > span {
+    padding: 4px 6px;
+    grid-template-columns: 6px auto;
+    gap: 2px 7px;
+  }
+  .channel-roster > span + span::before {
+    width: 8px;
+  }
+  .channel-roster i {
+    width: 5px;
+    height: 5px;
+  }
+  .room-actions {
+    border-width: 1px;
+  }
+  .lobby-controls {
+    gap: 20px;
+  }
+  .lobby-controls > div {
+    padding: 20px;
+  }
+  .lobby-controls .crew-arrangement {
+    font-size: 17px;
+  }
+  .start-actions {
+    grid-template-columns: 1fr;
+  }
+  .start-actions button {
+    width: 100%;
+  }
+  .station {
+    padding: 22px;
+    border-width: 6px;
+  }
+  .station h2 {
+    font-size: 28px;
+  }
+  .station p {
+    font-size: 18px;
+  }
+  .station .handoff {
+    font-size: 17px;
+  }
+  .progress {
+    gap: 5px;
+    padding-bottom: 12px;
+  }
+  .progress > span {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    justify-items: center;
+    text-align: center;
+    gap: 5px;
+    padding: 10px 3px;
+    border-radius: 10px 2px;
+  }
+  .progress i {
+    grid-row: 1;
+    width: 30px;
+    height: 30px;
+  }
+  .progress small {
+    grid-row: 2;
+    font-size: 8px;
+  }
+  .progress b {
+    display: block;
+    grid-row: 3;
+    font-size: 9px;
+  }
+  .progress > span::after {
+    width: 5px;
+  }
+  .app-shell > footer {
+    gap: 24px 16px;
+    padding: 26px 18px;
+    border-width: 3px;
+  }
+  .footer-signature .brand-mark {
+    font-size: 18px;
+    letter-spacing: 0.1em;
+  }
+  .footer-signature > div > span:not(.brand-mark) {
+    font-size: 8px;
+  }
+  .footer-light {
+    display: block;
+    padding: 0;
+  }
+  .footer-light > svg {
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+    margin-bottom: 8px;
+  }
+  .footer-light p {
+    font-size: 20px;
+  }
+  .footer-light small {
+    font-size: 14px;
+  }
+  .footer-transmission {
+    padding: 18px 12px;
+  }
+  .fold-circuit {
+    padding-inline: 10px;
+  }
+  .fold-circuit > div {
+    gap: 6px;
+  }
+  .fold-circuit b {
+    font-size: 15px;
+  }
+  .fold-circuit small {
+    font-size: 12px;
+  }
+  .room-toolbar strong {
+    font-size: 22px;
+  }
+  .room-toolbar .quiet {
+    padding: 10px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .masthead .brand-mark > svg {
+    display: none;
+  }
+  .footer-signature .brand-mark {
+    font-size: 15px;
+  }
+  .footer-signature .brand-mark > svg {
+    display: none;
+  }
+}

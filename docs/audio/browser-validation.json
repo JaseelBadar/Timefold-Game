@@ -2,9 +2,9 @@
   "requests": [
     "/audio/licensed/descent.mp3",
     "/audio/1986.wav",
-    "/audio/settings.wav",
     "/audio/hover.wav",
     "/audio/select.wav",
+    "/audio/settings.wav",
     "/audio/transition.wav",
     "/audio/2026.wav",
     "/audio/tab.wav",

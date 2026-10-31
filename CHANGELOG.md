@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-10-31 — Instrument finish and immediate audio attempt
+
+- Attempt music after page load where autoplay is permitted; retain the first-gesture fallback where browsers block it, and preserve mute/volume/suspension behavior.
+- Share the actual header/footer wordmark; add an engraved backplate, wired signals, chapter protocol diagrams and fitted stage-index plates.
+- Frame lobby preparation, readiness explanations, comfort/recovery and puzzle inserts as consistent physical equipment. Show exactly why Begin experiment is unavailable.
+- Introduce locally served Newsreader prose, justified long briefings and original brass cursors; align navigation decoration and mobile control spacing.
+- Dismiss Settings on navigation, outside interaction and outside scrolling. Copy room code copies only the code.
+- Extend real-browser coverage for autoplay policy, settings lifecycle, clipboard, authoritative readiness feedback and mobile focus visibility. Preserve audited multiplayer/security/quota code and existing films/music assets.
+
+## 2026-10-31 — Final interface and narrative refinement
+
+- Isolate introduction text from the homepage behind it; improve chapter layout and mobile reading order.
+- Use local IBM Plex Sans throughout body text and controls while retaining Cinzel headings; include its OFL license.
+- Expand the opening, home and entry narrative; replace homepage duration claims with co-op, cross-device and sign-up details.
+- Move Still Scene into Settings, reshape the create/join selector, add navigation icons, strengthen era markers and footer, and frame the lobby briefing for readability.
+- Fill the communication rail with actual timeline presence from existing snapshots. Preserve all multiplayer, quota, security, film and audio behavior.
+
 ## 2026-10-31 — Animated room backgrounds
 
 - Replace the static page wallpaper with 24 locally rendered room films and separate portrait encodings. Give the introduction, home, entry, lobby, every puzzle/era, Relay, Settings, recovery, pause and ending their own shot.

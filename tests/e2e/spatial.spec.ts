@@ -69,10 +69,12 @@ test('spatial presentation: input-driven depth, still mode, idle and frame budge
       page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length),
     )
     .toBeGreaterThan(0);
+  await page.locator('#opening-guide .sound-controls > summary').click();
   await page
     .locator('#opening-guide')
     .getByRole('checkbox', { name: /^Still scene/ })
     .check();
+  await page.locator('#opening-guide .sound-controls > summary').click();
   expect(
     await page.evaluate(
       () => document.getAnimations().filter((a) => a.playState === 'running').length,
@@ -81,6 +83,7 @@ test('spatial presentation: input-driven depth, still mode, idle and frame budge
   await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.5);
   expect(await stage.evaluate((el) => el.style.getPropertyValue('--scene-x'))).toBe('');
   await page.reload();
+  await page.locator('#opening-guide .sound-controls > summary').click();
   await expect(
     page.locator('#opening-guide').getByRole('checkbox', { name: /^Still scene/ }),
   ).toBeChecked();
@@ -88,6 +91,7 @@ test('spatial presentation: input-driven depth, still mode, idle and frame budge
     .locator('#opening-guide')
     .getByRole('checkbox', { name: /^Still scene/ })
     .uncheck();
+  await page.locator('#opening-guide .sound-controls > summary').click();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.6);
   expect(await stage.evaluate((el) => el.style.getPropertyValue('--scene-x'))).toBe('');

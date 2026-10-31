@@ -1,7 +1,7 @@
 import { Chronograph } from './Chronograph';
 import { useEffect, useRef, useState } from 'react';
 import { RoomScene } from './RoomScene';
-import { SceneMotionControl } from './SceneDepth';
+import { FoldCircuit, GameIcon } from './GameMarks';
 
 const SEEN_KEY = 'timefold.opening.v1';
 const chapters = [
@@ -10,7 +10,7 @@ const chapters = [
     label: 'The premise',
     title: 'You can hear them.',
     emphasis: 'The room is empty.',
-    text: 'Rain at the window. Nine brass covers on the wall. A lamp that should be dead. Your friends describe the same room, but theirs has aged decades. Touch something. Ask what changed.',
+    text: 'The rain has been falling longer than it should. Behind the brass covers, something is waiting for power. Then a familiar voice breaks through: your friend is standing in this very room, forty years away. Another voice answers from further still. The experiment has separated your lives, but it has left one dangerous connection intact—what you change here will become their history.',
     note: 'A cooperative escape for 2–3 people. Each person needs their own phone or laptop.',
     caption: '1986 / the first disturbance',
   },
@@ -19,7 +19,7 @@ const chapters = [
     label: 'How to play',
     title: 'You found a switch.',
     emphasis: 'They found the consequence.',
-    text: 'Your wiring is intact. Their diagram is legible. In the last year, only one coil survived. Say what you see. Let the others disagree. The right answer has to survive all three rooms.',
+    text: 'A broken circuit in one year becomes a clue in another. A wall that seems sealed to you may already carry the answer for someone else. Inspect your room, describe the evidence, and test your theories together. Repair the power, find a path through the wall, and read what the light reveals. Every breakthrough belongs to the whole crew—even when only one of you can reach the switch.',
     note: 'Three players: one in each year. Two players: 1986 and 2066, with the missing year’s clues carried between you.',
     caption: '2026 / evidence of a repair you have not made yet',
   },
@@ -28,7 +28,7 @@ const chapters = [
     label: 'Stay connected',
     title: 'A voice in the static.',
     emphasis: 'Keep it close.',
-    text: 'The years have taken the paint, the wiring, almost everything. They have left you a way to speak. Stay on your call, talk across the table, or use Relay. A detail you dismiss may be the one they need.',
+    text: 'By 2066, the room has lost almost everything except the consequences of your choices. Keep the voices close: stay on a call, gather around a table, or send discoveries through Relay. Read the details aloud. Ask someone to look again. When the final lock answers, every surviving year must be ready to leave. Nobody gets abandoned on the other side of time.',
     note: 'Choose untimed play in the lobby, or pause together during play. Hints are optional. Find your way out together.',
     caption: '2066 / the last person in the room',
   },
@@ -79,7 +79,7 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
           setShowing(true);
         }}
       >
-        How to play
+        <GameIcon name="help" /> How to play
       </button>
       <dialog
         ref={dialog}
@@ -151,6 +151,7 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
                 {current.text}
               </p>
               <p className="opening-note">{current.note}</p>
+              <FoldCircuit chapter={chapter} />
             </div>
             <div className="opening-navigation">
               {chapter > 0 && (
@@ -172,7 +173,6 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
                 : 'Nothing in this room rewards haste. Compare your evidence.'}{' '}
               Replay this guide anytime from How to play.
             </p>
-            <SceneMotionControl />
           </section>
         </div>
       </dialog>
