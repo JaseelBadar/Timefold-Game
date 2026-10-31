@@ -697,6 +697,8 @@
   line-height: 1.4;
 }
 @media (hover: hover) and (pointer: fine) {
+  html,
+  body,
   .app-shell,
   .app-shell * {
     cursor:

@@ -89,6 +89,9 @@ test('interface: dismissible equipment, code-only clipboard, launch reasons and 
     expect(await host.locator('main').evaluate((el) => getComputedStyle(el).cursor)).toContain(
       'cursor.svg',
     );
+    expect(await host.evaluate(() => getComputedStyle(document.documentElement).cursor)).toContain(
+      'cursor.svg',
+    );
     await host.locator('.sound-controls > summary').click();
     await host.evaluate(() => window.scrollBy(0, 150));
     await expect(host.locator('.sound-controls')).not.toHaveAttribute('open');
