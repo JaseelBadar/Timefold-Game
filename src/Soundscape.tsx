@@ -80,9 +80,11 @@ export function Soundscape({
     };
     document.addEventListener('scroll', dismiss, true);
     document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('timefold-view', dismiss);
     return () => {
       document.removeEventListener('scroll', dismiss, true);
       document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('timefold-view', dismiss);
     };
   }, []);
   useEffect(() => {
@@ -138,27 +140,29 @@ export function Soundscape({
     const click = (event: MouseEvent) => {
       const el = target(event);
       if (!valid(el)) return;
-      const kind = el!.closest('.sound-controls')
-        ? 'settings'
-        : el!.closest('.mode-tabs,.opening-years')
-          ? 'tab'
-          : el!.closest('.feed-choices')
-            ? 'feed'
-            : el!.closest('.wall-grid')
-              ? 'cover'
-              : el!.closest('.relay-dialog,.relay-trigger')
-                ? 'relay'
-                : el!.tagName === 'SUMMARY'
-                  ? 'reveal'
-                  : el!.tagName === 'INPUT'
-                    ? 'select'
-                    : /UPPER|LOWER|bridge/i.test(el!.textContent ?? '')
-                      ? 'bridge'
-                      : /WINDOW|CEILING|FLOOR|lens/i.test(el!.textContent ?? '')
-                        ? 'lens'
-                        : el!.classList.contains('primary')
-                          ? 'confirm'
-                          : 'click';
+      const kind =
+        el!.getAttribute('data-sound') ||
+        (el!.closest('.sound-controls')
+          ? 'settings'
+          : el!.closest('.mode-tabs,.opening-years')
+            ? 'tab'
+            : el!.closest('.feed-choices')
+              ? 'feed'
+              : el!.closest('.wall-grid')
+                ? 'cover'
+                : el!.closest('.relay-dialog,.relay-trigger')
+                  ? 'relay'
+                  : el!.tagName === 'SUMMARY'
+                    ? 'reveal'
+                    : el!.tagName === 'INPUT'
+                      ? 'select'
+                      : /UPPER|LOWER|bridge/i.test(el!.textContent ?? '')
+                        ? 'bridge'
+                        : /WINDOW|CEILING|FLOOR|lens/i.test(el!.textContent ?? '')
+                          ? 'lens'
+                          : el!.classList.contains('primary')
+                            ? 'confirm'
+                            : 'click');
       play(kind, el!);
     };
     const hover = (event: Event) => {
@@ -222,8 +226,10 @@ export function Soundscape({
       ref={controlsRef}
       onToggle={() => {
         scrollOrigin.current.set(document, { x: scrollX, y: scrollY });
-        const guide = document.getElementById('opening-guide');
-        if (guide) scrollOrigin.current.set(guide, { x: guide.scrollLeft, y: guide.scrollTop });
+        for (const element of document.querySelectorAll(
+          'main, footer, #opening-guide, .opening-copy, .opening-chapter',
+        ))
+          scrollOrigin.current.set(element, { x: element.scrollLeft, y: element.scrollTop });
       }}
     >
       <summary>

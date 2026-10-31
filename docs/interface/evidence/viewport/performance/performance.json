@@ -1,0 +1,445 @@
+{
+  "scope": "Local headless Chromium; fresh contexts and local HTTP ranges; 240 UI frames spanning chapter changes and home. No CPU/network throttling. Two unrecorded trials per build/device. Not physical Safari, hardware decoding, battery or remote-network acceptance.",
+  "results": [
+    {
+      "label": "audited-b25d9de",
+      "device": "desktop",
+      "trial": 1,
+      "recording": false,
+      "firstReadyMs": 562.2999999523163,
+      "transitions": [
+        { "to": "Chapter 2: How to play", "controlToPlayingMs": 591 },
+        { "to": "Chapter 3: Stay connected", "controlToPlayingMs": 44 },
+        { "to": "Skip introduction", "controlToPlayingMs": 35 }
+      ],
+      "pacing": {
+        "frames": 240,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 33.299999999999955,
+        "maxMs": 50,
+        "over25": 16
+      },
+      "metrics": {
+        "cls": 0.011078216597945601,
+        "lcp": 544,
+        "longTasks": [],
+        "fcpMs": 436,
+        "filmResources": [],
+        "currentFilm": null
+      },
+      "errors": []
+    },
+    {
+      "label": "audited-b25d9de",
+      "device": "desktop",
+      "trial": 2,
+      "recording": false,
+      "firstReadyMs": 304.7999999523163,
+      "transitions": [
+        { "to": "Chapter 2: How to play", "controlToPlayingMs": 512 },
+        { "to": "Chapter 3: Stay connected", "controlToPlayingMs": 40 },
+        { "to": "Skip introduction", "controlToPlayingMs": 43 }
+      ],
+      "pacing": {
+        "frames": 240,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.800000000000182,
+        "maxMs": 50,
+        "over25": 10
+      },
+      "metrics": {
+        "cls": 0.011078216597945601,
+        "lcp": 288,
+        "longTasks": [],
+        "fcpMs": 196,
+        "filmResources": [],
+        "currentFilm": null
+      },
+      "errors": []
+    },
+    {
+      "label": "audited-b25d9de",
+      "device": "phone",
+      "trial": 1,
+      "recording": false,
+      "firstReadyMs": 214.29999995231628,
+      "transitions": [
+        { "to": "Chapter 2: How to play", "controlToPlayingMs": 417 },
+        { "to": "Chapter 3: Stay connected", "controlToPlayingMs": 41 },
+        { "to": "Skip introduction", "controlToPlayingMs": 33 }
+      ],
+      "pacing": {
+        "frames": 240,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.799999999999727,
+        "maxMs": 16.800000000000182,
+        "over25": 0
+      },
+      "metrics": {
+        "cls": 0.12606589356564088,
+        "lcp": 176,
+        "longTasks": [88],
+        "fcpMs": 176,
+        "filmResources": [],
+        "currentFilm": null
+      },
+      "errors": []
+    },
+    {
+      "label": "audited-b25d9de",
+      "device": "phone",
+      "trial": 2,
+      "recording": false,
+      "firstReadyMs": 240.5,
+      "transitions": [
+        { "to": "Chapter 2: How to play", "controlToPlayingMs": 413 },
+        { "to": "Chapter 3: Stay connected", "controlToPlayingMs": 46 },
+        { "to": "Skip introduction", "controlToPlayingMs": 47 }
+      ],
+      "pacing": {
+        "frames": 240,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.799999999999727,
+        "maxMs": 16.800000000000182,
+        "over25": 0
+      },
+      "metrics": {
+        "cls": 0.12606589356564088,
+        "lcp": 196,
+        "longTasks": [79],
+        "fcpMs": 196,
+        "filmResources": [],
+        "currentFilm": null
+      },
+      "errors": []
+    },
+    {
+      "label": "previous-334d694",
+      "device": "desktop",
+      "trial": 1,
+      "recording": false,
+      "firstReadyMs": 629.5,
+      "transitions": [
+        { "to": "Chapter 2: How to play", "controlToPlayingMs": 534 },
+        { "to": "Chapter 3: Stay connected", "controlToPlayingMs": 56 },
+        { "to": "Skip introduction", "controlToPlayingMs": 67 }
+      ],
+      "pacing": {
+        "frames": 240,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "maxMs": 116.69999999999982,
+        "over25": 47
+      },
+      "metrics": {
+        "cls": 0.02480490694022473,
+        "lcp": 508,
+        "longTasks": [79, 134],
+        "fcpMs": 508,
+        "filmResources": [],
+        "currentFilm": null
+      },
+      "errors": []
+    },
+    {
+      "label": "previous-334d694",
+      "device": "desktop",
+      "trial": 2,
+      "recording": false,
+      "firstReadyMs": 318,
+      "transitions": [
+        { "to": "Chapter 2: How to play", "controlToPlayingMs": 607 },
+        { "to": "Chapter 3: Stay connected", "controlToPlayingMs": 79 },
+        { "to": "Skip introduction", "controlToPlayingMs": 54 }
+      ],
+      "pacing": {
+        "frames": 240,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 33.39999999999998,
+        "maxMs": 50,
+        "over25": 56
+      },
+      "metrics": {
+        "cls": 0.04107814199188609,
+        "lcp": 272,
+        "longTasks": [59],
+        "fcpMs": 196,
+        "filmResources": [],
+        "currentFilm": null
+      },
+      "errors": []
+    },
+    {
+      "label": "previous-334d694",
+      "device": "phone",
+      "trial": 1,
+      "recording": false,
+      "firstReadyMs": 321.60000002384186,
+      "transitions": [
+        { "to": "Chapter 2: How to play", "controlToPlayingMs": 485 },
+        { "to": "Chapter 3: Stay connected", "controlToPlayingMs": 48 },
+        { "to": "Skip introduction", "controlToPlayingMs": 48 }
+      ],
+      "pacing": {
+        "frames": 240,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.799999999999955,
+        "maxMs": 66.59999999999991,
+        "over25": 1
+      },
+      "metrics": {
+        "cls": 0.32968904331519727,
+        "lcp": 276,
+        "longTasks": [68],
+        "fcpMs": 160,
+        "filmResources": [],
+        "currentFilm": null
+      },
+      "errors": []
+    },
+    {
+      "label": "previous-334d694",
+      "device": "phone",
+      "trial": 2,
+      "recording": false,
+      "firstReadyMs": 247.39999997615814,
+      "transitions": [
+        { "to": "Chapter 2: How to play", "controlToPlayingMs": 1040 },
+        { "to": "Chapter 3: Stay connected", "controlToPlayingMs": 60 },
+        { "to": "Skip introduction", "controlToPlayingMs": 54 }
+      ],
+      "pacing": {
+        "frames": 240,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.700000000000728,
+        "maxMs": 66.70000000000005,
+        "over25": 1
+      },
+      "metrics": {
+        "cls": 0.32968904331519727,
+        "lcp": 228,
+        "longTasks": [82],
+        "fcpMs": 120,
+        "filmResources": [],
+        "currentFilm": null
+      },
+      "errors": []
+    },
+    {
+      "label": "films",
+      "device": "desktop",
+      "trial": 1,
+      "recording": false,
+      "firstReadyMs": 501.3000000715256,
+      "transitions": [
+        { "to": "Chapter 2: How to play", "controlToPlayingMs": 654 },
+        { "to": "Chapter 3: Stay connected", "controlToPlayingMs": 246 },
+        { "to": "Skip introduction", "controlToPlayingMs": 249 }
+      ],
+      "pacing": {
+        "frames": 240,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "maxMs": 83.29999999999995,
+        "over25": 38
+      },
+      "metrics": {
+        "cls": 0,
+        "lcp": 640,
+        "longTasks": [304],
+        "fcpMs": 564,
+        "filmResources": [
+          {
+            "path": "/motion/opening-1986-desktop.mp4",
+            "encodedBytes": 2136333,
+            "durationMs": 29.700000047683716
+          },
+          {
+            "path": "/motion/opening-2026-desktop.mp4",
+            "encodedBytes": 2147325,
+            "durationMs": 9
+          },
+          {
+            "path": "/motion/opening-2066-desktop.mp4",
+            "encodedBytes": 2103397,
+            "durationMs": 14.400000095367432
+          },
+          {
+            "path": "/motion/home-desktop.mp4",
+            "encodedBytes": 2472605,
+            "durationMs": 18.90000009536743
+          }
+        ],
+        "currentFilm": {
+          "decoded": 52,
+          "dropped": 0,
+          "size": [1920, 1080],
+          "paused": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "label": "films",
+      "device": "desktop",
+      "trial": 2,
+      "recording": false,
+      "firstReadyMs": 444.89999997615814,
+      "transitions": [
+        { "to": "Chapter 2: How to play", "controlToPlayingMs": 641 },
+        { "to": "Chapter 3: Stay connected", "controlToPlayingMs": 250 },
+        { "to": "Skip introduction", "controlToPlayingMs": 231 }
+      ],
+      "pacing": {
+        "frames": 240,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "maxMs": 66.60000000000002,
+        "over25": 27
+      },
+      "metrics": {
+        "cls": 0,
+        "lcp": 488,
+        "longTasks": [199],
+        "fcpMs": 424,
+        "filmResources": [
+          {
+            "path": "/motion/opening-1986-desktop.mp4",
+            "encodedBytes": 2136333,
+            "durationMs": 28
+          },
+          {
+            "path": "/motion/opening-2026-desktop.mp4",
+            "encodedBytes": 2147325,
+            "durationMs": 20.800000071525574
+          },
+          {
+            "path": "/motion/opening-2066-desktop.mp4",
+            "encodedBytes": 2103397,
+            "durationMs": 17.600000023841858
+          },
+          {
+            "path": "/motion/home-desktop.mp4",
+            "encodedBytes": 2472605,
+            "durationMs": 12.100000023841858
+          }
+        ],
+        "currentFilm": {
+          "decoded": 46,
+          "dropped": 0,
+          "size": [1920, 1080],
+          "paused": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "label": "films",
+      "device": "phone",
+      "trial": 1,
+      "recording": false,
+      "firstReadyMs": 300,
+      "transitions": [
+        { "to": "Chapter 2: How to play", "controlToPlayingMs": 575 },
+        { "to": "Chapter 3: Stay connected", "controlToPlayingMs": 187 },
+        { "to": "Skip introduction", "controlToPlayingMs": 192 }
+      ],
+      "pacing": {
+        "frames": 240,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.700000000000728,
+        "maxMs": 16.800000000000182,
+        "over25": 0
+      },
+      "metrics": {
+        "cls": 0,
+        "lcp": 276,
+        "longTasks": [154],
+        "fcpMs": 256,
+        "filmResources": [
+          {
+            "path": "/motion/opening-1986-phone.mp4",
+            "encodedBytes": 1000408,
+            "durationMs": 4.5
+          },
+          {
+            "path": "/motion/opening-2026-phone.mp4",
+            "encodedBytes": 1062375,
+            "durationMs": 5.399999976158142
+          },
+          {
+            "path": "/motion/opening-2066-phone.mp4",
+            "encodedBytes": 1031566,
+            "durationMs": 8.899999976158142
+          },
+          {
+            "path": "/motion/home-phone.mp4",
+            "encodedBytes": 1149621,
+            "durationMs": 14.899999976158142
+          }
+        ],
+        "currentFilm": {
+          "decoded": 37,
+          "dropped": 0,
+          "size": [720, 1280],
+          "paused": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "label": "films",
+      "device": "phone",
+      "trial": 2,
+      "recording": false,
+      "firstReadyMs": 309.60000002384186,
+      "transitions": [
+        { "to": "Chapter 2: How to play", "controlToPlayingMs": 542 },
+        { "to": "Chapter 3: Stay connected", "controlToPlayingMs": 209 },
+        { "to": "Skip introduction", "controlToPlayingMs": 207 }
+      ],
+      "pacing": {
+        "frames": 240,
+        "medianMs": 16.699999999999818,
+        "p95Ms": 16.700000000000273,
+        "maxMs": 16.800000000000182,
+        "over25": 0
+      },
+      "metrics": {
+        "cls": 0,
+        "lcp": 296,
+        "longTasks": [153],
+        "fcpMs": 268,
+        "filmResources": [
+          {
+            "path": "/motion/opening-1986-phone.mp4",
+            "encodedBytes": 1000408,
+            "durationMs": 5.400000095367432
+          },
+          {
+            "path": "/motion/opening-2026-phone.mp4",
+            "encodedBytes": 1062375,
+            "durationMs": 5
+          },
+          {
+            "path": "/motion/opening-2066-phone.mp4",
+            "encodedBytes": 1031566,
+            "durationMs": 10.200000047683716
+          },
+          {
+            "path": "/motion/home-phone.mp4",
+            "encodedBytes": 1149621,
+            "durationMs": 9
+          }
+        ],
+        "currentFilm": {
+          "decoded": 37,
+          "dropped": 0,
+          "size": [720, 1280],
+          "paused": false
+        }
+      },
+      "errors": []
+    }
+  ]
+}

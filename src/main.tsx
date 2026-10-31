@@ -26,3 +26,4 @@ import './final-interface.css';
 import '@fontsource/newsreader/latin-400.css';
 import '@fontsource/newsreader/latin-500.css';
 import './instrument-finish.css';
+import './viewport-console.css';

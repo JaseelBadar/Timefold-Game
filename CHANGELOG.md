@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-10-31 — Viewport game screens and evolved eras
+
+- Replace the continuous document flow with bounded game screens and explicit reading turns; preserve native overflow access for small screens and enlarged text.
+- Separate crew inspection, launch preparation, puzzle evidence, room inspection, recovery and archive content while retaining existing authoritative actions.
+- Keep the 1986 plate; evolve 2026 with modern diagnostics and electronic locks, and 2066 with ceramic instruments, fiber conduits and an advanced iris.
+- Regenerate 30 affected desktop/portrait films and add three apparatus inspections with distinct existing mechanical sounds.
+- Restore Relay panel position and dismiss Settings as reading panels or screens change.
+
 ## 2026-10-31 — Instrument finish and immediate audio attempt
 
 - Attempt music after page load where autoplay is permitted; retain the first-gesture fallback where browsers block it, and preserve mute/volume/suspension behavior.

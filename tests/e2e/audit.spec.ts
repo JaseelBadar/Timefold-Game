@@ -23,6 +23,7 @@ async function party(browser: Browser, count: number) {
     clients.push(client);
     await page.goto(i ? `/?room=${clients[0].state().code}` : '/');
     if (!i) await skipOpening(page);
+    await page.getByRole('button', { name: 'Entry', exact: true }).click();
     await page.getByLabel('Your name', { exact: true }).fill(client.name);
     await page
       .getByRole('button', { name: i ? 'Enter room' : 'Create a room', exact: true })
@@ -139,6 +140,7 @@ test('audit: a departing past, a swap and a replacement still produce a playable
       .toEqual([1986, 2066]);
     const page = clients[0].page;
     await page.goto(`/?room=${clients[1].state().code}`);
+    await page.getByRole('button', { name: 'Entry', exact: true }).click();
     await page.getByLabel('Your name', { exact: true }).fill(clients[0].name);
     await page.getByRole('button', { name: 'Enter room', exact: true }).click();
     await expect
@@ -194,6 +196,7 @@ test('playthrough: Relay drafts stay in their room', async ({ browser }) => {
     );
     await page.getByRole('button', { name: 'Close relay', exact: true }).click();
     await page.getByRole('button', { name: 'Leave room', exact: true }).click();
+    await page.getByRole('button', { name: 'Entry', exact: true }).click();
     await page.getByRole('button', { name: 'Create a room', exact: true }).click();
     await expect(page.getByText('Link established', { exact: true })).toBeVisible();
     await expect(page.getByTestId('room-code')).not.toHaveText(original);

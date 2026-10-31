@@ -99,6 +99,7 @@ test('opening: invitation and reconnect bypass; help preserves live room and Rel
   try {
     await a.goto('/');
     await a.getByRole('button', { name: 'Skip introduction' }).click();
+    await a.getByRole('button', { name: 'Entry', exact: true }).click();
     await a.getByLabel('Your name', { exact: true }).fill('Ada');
     await a.getByRole('button', { name: 'Create a room', exact: true }).click();
     await expect(a.getByText('Link established', { exact: true })).toBeVisible();
@@ -106,6 +107,7 @@ test('opening: invitation and reconnect bypass; help preserves live room and Rel
     await b.goto('/?room=' + code);
     await expect(b.locator('#opening-guide')).not.toBeVisible();
     await expect(b.getByLabel('Room code', { exact: true })).toHaveValue(code);
+    await b.getByRole('button', { name: 'Entry', exact: true }).click();
     await b.getByLabel('Your name', { exact: true }).fill('Lin');
     await b.getByRole('button', { name: 'Enter room', exact: true }).click();
     await expect(b.getByText('Link established', { exact: true })).toBeVisible();

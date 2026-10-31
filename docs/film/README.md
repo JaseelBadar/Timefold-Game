@@ -42,3 +42,9 @@ python scripts/validate-backgrounds.py
 ```
 
 `public/motion/manifest.json` records each file's dimensions, exact byte count, frame count, camera framing and SHA-256. `validation.json` records complete decoding, actual image change and the loop-boundary difference relative to ordinary adjacent frames. Browser regressions verify decoded playback, scene selection, phone media, visibility, comfort preferences, recovery after rejected playback and the real multiplayer stages. Headless results do not establish physical phone/Safari performance or artistic acceptance.
+
+## Evolved era plates — 31 October 2026
+
+1986 remains the approved original. The 2026 and 2066 lit/dark WebP plates were produced with the built-in image generation editing tool using that original as the spatial reference. This is AI-assisted image editing, not photography or licensed stock. Prompts required the same window, nine wall covers, desk, lens, lamp and door positions. 2026 adds insulated conduits, a diagnostic tablet and electronic lock; 2066 uses ceramic/titanium instruments, dark glass, fiber conduits, solid-state work surfaces and an advanced optical iris. Dark variants remove electrical illumination while retaining the composition. These plates are 1536 × 1024; full-HD films are resampled derivatives, not native 4K assets. Some fine surface details differ between powered/unpowered variants.
+
+Source generation identifiers: 2026 lit `exec-44508ae5-3156-43ab-ba9b-bc4a9acf8369`; 2066 lit `exec-d44b857c-7e3a-4631-ae3f-90afa6b366b1`; 2026 dark `exec-825482e8-82b2-4a35-9575-15d6373aed2e`; 2066 dark `exec-d83008c8-5155-4115-aa1c-f163bc4414f0`. Original generated PNGs are retained in the local generation output; optimized WebPs are the shipped source plates. FFmpeg quality 90 conversion is reproducible from those PNGs. The existing offline renderer supplies physical rain, light, clockwork and lens motion; no runtime generation or streaming is involved.

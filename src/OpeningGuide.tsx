@@ -1,3 +1,4 @@
+import { ReadingControls } from './ReadingControls';
 import { Chronograph } from './Chronograph';
 import { useEffect, useRef, useState } from 'react';
 import { RoomScene } from './RoomScene';
@@ -44,6 +45,7 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
     }
   });
   const [chapter, setChapter] = useState(0);
+  const [inspect, setInspect] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -76,6 +78,7 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
         aria-controls="opening-guide"
         onClick={() => {
           setChapter(0);
+          setInspect(false);
           setShowing(true);
         }}
       >
@@ -85,6 +88,7 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
         ref={dialog}
         id="opening-guide"
         className="opening-guide"
+        data-inspect={inspect}
         data-sound-era={current.year}
         aria-labelledby="opening-title"
         aria-describedby="opening-description"
@@ -104,6 +108,9 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
       >
         <header className="opening-masthead">
           <div id="opening-sound" />
+          <button className="quiet era-inspect-toggle" onClick={() => setInspect((v) => !v)}>
+            {inspect ? 'Read briefing' : 'Inspect era'}
+          </button>
           <span className="opening-wordmark">
             TIME<span>FOLD</span>
           </span>
@@ -153,6 +160,7 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
               <p className="opening-note">{current.note}</p>
               <FoldCircuit chapter={chapter} />
             </div>
+            <ReadingControls target=".opening-chapter" refresh={String(chapter)} />
             <div className="opening-navigation">
               {chapter > 0 && (
                 <button className="quiet" onClick={() => setChapter(chapter - 1)}>

@@ -123,6 +123,7 @@ test('diorama: real three-year game, private rendering, accessibility and finite
     await pages[0].locator('.sound-controls > summary').click();
     await expect(pages[0].getByRole('button', { name: 'Mute sound' })).toBeVisible();
     await pages[0].locator('.sound-controls > summary').click();
+    await pages[0].getByRole('button', { name: 'Entry', exact: true }).click();
     await pages[0].getByLabel('Your name', { exact: true }).fill('Ada');
     await pages[0].getByRole('button', { name: 'Create a room', exact: true }).click();
     await expect(pages[0].getByText('Link established', { exact: true })).toBeVisible();

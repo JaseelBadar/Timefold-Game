@@ -131,6 +131,7 @@ test('spatial presentation: touch remains still and narrow controls stay inside 
     await stage.dispatchEvent('pointermove', { pointerType: 'touch', clientX: 200, clientY: 200 });
     expect(await stage.evaluate((el) => el.style.getPropertyValue('--scene-x'))).toBe('');
     await skipOpening(page);
+    await page.getByRole('button', { name: 'Entry', exact: true }).click();
     await expect(page.getByLabel('Your name', { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,

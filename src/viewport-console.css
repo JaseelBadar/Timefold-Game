@@ -1,0 +1,669 @@
+/* Bounded game canvas. Overflow remains reachable through explicit page controls,
+   keyboard and native scrolling at enlarged text sizes. */
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+.app-shell {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px;
+}
+.app-shell > .masthead {
+  flex: 0 0 auto;
+  height: 76px;
+  padding-block: 12px;
+}
+.app-shell > main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 12px 4px 24px;
+  scroll-padding-block: 20px;
+  min-width: 0;
+}
+.app-shell > footer {
+  display: none;
+}
+.viewport-console {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 4px;
+  background: #0a1b1ef5;
+  border-top: 2px solid #a58d60;
+}
+.viewport-console > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.viewport-console button {
+  padding: 9px 15px;
+  border: 1px solid #a88f5e66;
+  background: #182d2c;
+  color: #ddcda8;
+  border-radius: 12px 2px;
+  font-size: 12px;
+  box-shadow:
+    inset 0 2px #dfc18b33,
+    0 3px #030a0b;
+}
+.viewport-console button[aria-pressed='true'] {
+  background: #d6b57e;
+  color: #122325;
+  border-color: #eaca96;
+}
+.viewport-pages span {
+  font: 12px var(--label);
+  color: #d3bd8e;
+}
+[data-console='home'] .entry,
+[data-console='entry'] .landing {
+  display: none;
+}
+[data-console='archive'] > main {
+  display: none;
+}
+.app-shell[data-console='archive'] > footer {
+  display: grid;
+  flex: 1;
+  overflow: auto;
+  margin: 20px 0;
+  order: 1;
+}
+[data-console='archive'] > .viewport-console {
+  order: 2;
+}
+.landing {
+  min-height: 0;
+  height: 100%;
+  padding: 24px;
+  margin: 0;
+  width: 100%;
+}
+.landing h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  margin-bottom: 14px;
+}
+.landing .lead {
+  font-size: 21px;
+  margin-block: 14px;
+}
+.landing .intro {
+  font-size: 17px;
+  line-height: 1.55;
+}
+.landing .facts {
+  margin-top: 18px;
+}
+.entry {
+  padding: 20px 0;
+  min-height: 0;
+}
+.entry-heading h2 {
+  font-size: 34px;
+}
+.entry-heading > p:not(.eyebrow) {
+  font-size: 17px;
+}
+.room-toolbar {
+  padding-block: 4px;
+}
+.room-actions {
+  position: sticky;
+  top: -12px;
+  z-index: 12;
+  min-height: 50px;
+  padding-block: 6px;
+}
+.lobby-intro {
+  padding-block: 18px;
+  gap: 24px;
+}
+.lobby-intro h1 {
+  font-size: 40px;
+}
+.players article {
+  padding: 16px;
+}
+.players .year {
+  font-size: 35px;
+}
+.players .year-room {
+  max-height: 180px;
+  overflow: hidden;
+}
+[data-console='crew'] .lobby-controls {
+  display: none;
+}
+[data-console='preparation'] .lobby-intro,
+[data-console='preparation'] .players {
+  display: none;
+}
+.lobby-controls {
+  padding-block: 24px;
+}
+.play-heading {
+  padding-block: 12px;
+}
+.play-heading h1 {
+  font-size: 32px;
+  margin: 0;
+}
+.progress {
+  margin-top: 0;
+  padding-bottom: 5px;
+}
+.progress > span {
+  padding-block: 8px;
+}
+.game-event {
+  font-size: 16px;
+  padding-block: 8px;
+}
+.play-grid {
+  display: block;
+}
+[data-console='evidence'] .room-panel {
+  display: none;
+}
+[data-console='room'] .play-grid > div,
+[data-console='recovery'] .play-grid > div {
+  display: none;
+}
+[data-console='room'] .room-panel .settings {
+  display: none;
+}
+[data-console='recovery'] .room-panel > :not(.settings) {
+  display: none;
+}
+.station {
+  max-width: 920px;
+  margin-inline: auto;
+  padding: 22px 30px;
+}
+.station h2 {
+  font-size: 28px;
+}
+.station-top {
+  margin-bottom: 12px !important;
+}
+.station .handoff {
+  margin-block: 10px;
+}
+.station .choices {
+  justify-content: flex-start;
+}
+.station .instruction {
+  margin-block: 12px;
+  padding-block: 10px;
+}
+.station .routing {
+  max-width: 600px;
+}
+.room-panel .scene-stage {
+  max-width: min(100%, 950px);
+  margin: 12px auto;
+}
+.ending {
+  padding: 12px;
+}
+.ending-triptych .scene-stage {
+  max-height: 240px;
+}
+.opening-guide {
+  height: calc(100dvh - 24px);
+  max-height: none;
+  overflow: auto;
+}
+.opening-guide[open] {
+  display: flex;
+  flex-direction: column;
+}
+.app-shell:has(.opening-guide[open]) > .viewport-console {
+  visibility: hidden;
+}
+.opening-masthead {
+  padding-block: 12px;
+}
+.opening-layout {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.opening-copy {
+  padding: 24px;
+  min-height: 0;
+  overflow: hidden;
+}
+.opening-chapter {
+  min-height: 0;
+  overflow: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  padding: 3px;
+}
+.opening-copy > .viewport-pages {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 8px;
+}
+.opening-copy > .viewport-pages button {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+.opening-navigation,
+.opening-reassurance {
+  flex-shrink: 0;
+}
+.landing-copy {
+  min-width: 0;
+  width: 100%;
+}
+.opening-copy .opening-reassurance {
+  line-height: 1.4;
+}
+.opening-visual {
+  min-height: 0;
+  overflow: auto;
+}
+.opening-copy .opening-navigation {
+  margin-top: 8px;
+}
+.app-shell .viewport-console button {
+  font-family: var(--label) !important;
+}
+.players .year {
+  float: none;
+}
+.app-shell > .masthead {
+  flex-wrap: wrap;
+}
+.players article {
+  overflow-wrap: anywhere;
+}
+.opening-masthead {
+  flex-shrink: 0;
+}
+.opening-copy h2 {
+  font-size: 31px;
+}
+.opening-copy .opening-description {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.opening-copy .fold-circuit {
+  margin-top: 14px;
+  padding: 12px;
+}
+.opening-copy .opening-note {
+  margin-block: 12px;
+}
+.opening-navigation {
+  position: sticky;
+  bottom: 0;
+  background: #0c1d20;
+  z-index: 2;
+  padding-block: 8px;
+}
+.opening-reassurance {
+  font-size: 11px;
+  margin-top: 8px;
+}
+@media (min-width: 1000px) and (min-height: 750px) {
+  .opening-layout {
+    height: calc(100% - 104px);
+  }
+  .opening-visual .scene-stage {
+    max-height: 55vh;
+  }
+  .opening-copy {
+    overflow: hidden;
+  }
+}
+@media (max-width: 700px) {
+  .app-shell {
+    padding-inline: 10px;
+  }
+  .app-shell > .masthead {
+    height: auto;
+    min-height: 58px;
+    padding-block: 6px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    gap: 4px;
+  }
+  .app-shell > .masthead .brand {
+    font-size: 15px;
+    letter-spacing: 0.08em;
+  }
+  .masthead .brand-mark > svg {
+    display: none;
+  }
+  .app-shell > .masthead .quiet,
+  .masthead .sound-controls > summary {
+    font-size: 10px;
+    padding-inline: 2px;
+    gap: 3px;
+  }
+  .masthead > .quiet .game-icon {
+    display: none;
+  }
+  .masthead > .opening-guide {
+    grid-column: auto;
+  }
+  .viewport-console {
+    gap: 6px;
+    flex-wrap: wrap;
+    padding-block: 8px;
+  }
+  .viewport-console button {
+    padding: 8px 10px;
+    font-size: 10px;
+    min-height: 36px;
+  }
+  .viewport-console > div {
+    gap: 5px;
+  }
+  .viewport-pages {
+    margin-left: auto;
+  }
+  .landing {
+    height: auto;
+    padding: 18px 8px;
+  }
+  .landing h1 {
+    font-size: 46px;
+  }
+  .landing .intro {
+    font-size: 16px;
+  }
+  .entry {
+    padding: 8px 0;
+    gap: 16px;
+  }
+  .entry-heading {
+    display: none;
+  }
+  .lobby-intro {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .lobby-intro > p {
+    font-size: 16px;
+    padding: 16px;
+  }
+  .players {
+    gap: 8px;
+  }
+  .players article {
+    padding: 12px;
+  }
+  .players .year-room {
+    display: block;
+  }
+  .lobby-controls {
+    padding: 12px 0;
+    gap: 16px;
+  }
+  .room-actions {
+    grid-template-rows: 36px 32px;
+  }
+  .room-actions .relay-trigger {
+    height: 36px;
+    min-height: 36px;
+  }
+  .play-heading h1 {
+    font-size: 25px;
+  }
+  .progress > span {
+    padding-block: 6px;
+  }
+  .progress i {
+    display: none;
+  }
+  .progress small,
+  .progress b {
+    grid-row: auto;
+  }
+  .station {
+    padding: 18px;
+  }
+  .station p {
+    font-size: 17px;
+  }
+  .station .handoff {
+    font-size: 16px;
+  }
+  .opening-visual {
+    padding-top: 42px;
+  }
+  .opening-scene {
+    width: 220px;
+  }
+  .opening-caption {
+    display: none;
+  }
+  .opening-years {
+    padding-bottom: 8px;
+  }
+  .opening-copy {
+    padding: 18px;
+  }
+  .opening-copy h2 {
+    font-size: 26px;
+  }
+  .opening-copy .opening-description {
+    font-size: 17px;
+  }
+  .opening-copy .fold-circuit {
+    display: none;
+  }
+  .opening-copy .opening-note {
+    font-size: 14px;
+  }
+}
+.era-inspect-toggle {
+  display: none !important;
+}
+.scene-inspections {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 5%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 6;
+}
+.scene-inspections button {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid #c3a66c;
+  background: #10282dea;
+  color: #f1d6a4;
+  border-radius: 14px 2px;
+  font-size: 11px;
+}
+.inspection-caption {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 15%;
+  z-index: 7;
+  padding: 10px;
+  margin: 0;
+  background: #07181df5;
+  color: #f0ddbd;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+@media (max-width: 700px) {
+  .era-inspect-toggle {
+    display: inline-flex !important;
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: start;
+    font-size: 10px !important;
+  }
+  .opening-masthead > .era-inspect-toggle {
+    grid-column: 1;
+    justify-self: start;
+    margin-left: 0;
+  }
+  .opening-masthead > button:last-child {
+    grid-column: 2;
+    font-size: 10px;
+  }
+  .opening-guide:not([data-inspect='true']) .opening-visual {
+    display: none;
+  }
+  .opening-guide[data-inspect='true'] .opening-copy {
+    display: none;
+  }
+  .opening-guide[data-inspect='true'] .opening-scene {
+    width: calc(100% - 32px);
+  }
+}
+[data-console='preparation'] .players {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+[data-console='preparation'] .players .year-room {
+  display: none;
+}
+[data-console='preparation'] .players article {
+  padding: 12px;
+}
+[data-console='preparation'] .players .year {
+  position: static;
+  display: block;
+  margin: 0;
+  line-height: 1.2;
+}
+[data-console='preparation'] .players p {
+  font-size: 11px;
+}
+[data-console='preparation'] .players .year {
+  font-size: 25px;
+}
+@media (min-width: 1000px) {
+  [data-console='evidence'] .play-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr);
+    gap: 22px;
+  }
+  [data-console='evidence'] .room-panel {
+    display: block;
+  }
+  [data-console='evidence'] .room-panel .settings {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .opening-layout {
+    display: flex;
+    flex-direction: column;
+  }
+  .opening-copy {
+    flex: 1;
+  }
+  .opening-visual {
+    flex: 0 0 auto;
+  }
+  .opening-guide[data-inspect='true'] .opening-visual {
+    flex: 1;
+  }
+  [data-console='preparation'] .players article {
+    padding: 8px;
+    border-radius: 16px 3px;
+  }
+  [data-console='preparation'] .players .eyebrow {
+    display: none;
+  }
+  [data-console='preparation'] .players .year {
+    font-size: 20px;
+  }
+  [data-console='preparation'] .players .player-name {
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  [data-console='preparation'] .players p {
+    white-space: normal;
+    line-height: 1.3;
+    font-size: 10px;
+  }
+  .lobby-controls > div {
+    padding: 14px;
+  }
+  .lobby-controls .crew-arrangement {
+    margin: 0 0 12px;
+  }
+  .lobby-controls .check-label {
+    margin-block: 12px;
+    padding-block: 12px;
+  }
+  .lobby-controls .start-actions {
+    grid-template-columns: 1fr 1.5fr;
+    min-width: 0;
+  }
+  .launch-status {
+    font-size: 15px;
+    margin-top: 14px;
+    padding: 12px;
+  }
+  .players {
+    grid-template-columns: 1fr;
+  }
+  [data-console='crew'] .players .year-room {
+    max-height: none;
+  }
+  .opening-guide:not([data-inspect='true']) .opening-visual {
+    display: block;
+    padding-top: 0;
+  }
+  .opening-guide:not([data-inspect='true']) .opening-visual > :not(.opening-years) {
+    display: none;
+  }
+  .opening-guide:not([data-inspect='true']) .opening-years span {
+    display: none;
+  }
+  .opening-years {
+    padding: 6px 16px;
+  }
+  .opening-years button {
+    min-height: 36px;
+    padding: 8px 3px;
+  }
+}
+[data-console='preparation'] .players article {
+  display: block;
+}
+[data-console='preparation'] .players .year {
+  white-space: nowrap;
+}
+[data-console='preparation'] .players .player-name {
+  grid-column: auto;
+}
+[data-console='preparation'] .players article > p {
+  grid-column: auto;
+}
+@media (max-width: 700px) {
+  [data-console='crew'] .players article {
+    display: block;
+  }
+  [data-console='crew'] .players .year {
+    position: static;
+  }
+}
