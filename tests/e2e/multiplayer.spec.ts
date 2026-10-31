@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Browser, type BrowserContext } from '@playwright/test';
-import { skipOpening } from './guide-helpers';
+import { skipOpening, viewportFits } from './guide-helpers';
 async function create(p: Page) {
   await p.goto('/');
   await skipOpening(p);
@@ -115,9 +115,7 @@ test('private clues, text-only relay, wrong inputs, late join and mobile complet
     await finish(pages);
     for (const width of [320, 390, 844]) {
       await future.setViewportSize({ width, height: 844 });
-      expect(await future.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
-        true,
-      );
+      expect(await viewportFits(future)).toBe(true);
     }
   } finally {
     for (const c of [...contexts, extra]) await c.close();
@@ -178,7 +176,7 @@ test('untimed, deliberate hint reveal, keyboard and 320px reduced motion complet
   try {
     const code = await create(a);
     await join(b, code, 'Lin');
-    expect(await b.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(await viewportFits(b)).toBe(true);
     await a.getByLabel('Untimed play', { exact: false }).click();
     await expect(a.getByLabel('Untimed play', { exact: false })).toBeChecked();
     for (const p of [a, b])
@@ -192,7 +190,7 @@ test('untimed, deliberate hint reveal, keyboard and 320px reduced motion complet
     await a.getByRole('button', { name: 'Another nudge', exact: true }).click();
     await a.getByRole('button', { name: 'Reveal this step’s solution', exact: true }).click();
     await expect(b.locator('.hint-panel')).toContainText('Connect feed C');
-    expect(await a.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(await viewportFits(a)).toBe(true);
     await finish([a, b]);
     expect(soundRequests).toEqual([]);
   } finally {
@@ -299,12 +297,11 @@ test('rendered desktop and phone screens have no overflow or browser errors', as
           }),
         ).toBe(true);
       }
-      expect(await b.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect(await viewportFits(b)).toBe(true);
     }
     await b.setViewportSize({ width: 390, height: 844 });
     await b.screenshot({ path: testInfo.outputPath('wall-phone.png'), fullPage: true });
-    for (const p of [a, b])
-      expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    for (const p of [a, b]) expect(await viewportFits(p)).toBe(true);
     expect(errors).toEqual([]);
   } finally {
     await desktop.close();
@@ -445,9 +442,7 @@ for (const count of [2, 3])
             await expect(page.locator('.ending-contributions')).toContainText(
               'entered the sequence',
             );
-            expect(
-              await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-            ).toBe(true);
+            expect(await viewportFits(page)).toBe(true);
           }
           await expect(future.locator('.ending-contributions')).toContainText(
             count === 2 ? 'Lin, you' : 'Sam, you',

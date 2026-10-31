@@ -1,3 +1,4 @@
+import { viewportFits } from './guide-helpers';
 import { test, expect } from '@playwright/test';
 
 test('interface: isolated chapters, loaded body font, Settings comfort control and navigation icons', async ({
@@ -18,9 +19,7 @@ test('interface: isolated chapters, loaded body font, Settings comfort control a
           .locator('.opening-description')
           .evaluate((el) => getComputedStyle(el).fontFamily),
       ).toContain('IBM Plex Sans');
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
-        true,
-      );
+      expect(await viewportFits(page)).toBe(true);
       await page.locator('#opening-guide .sound-controls > summary').click();
       const comfort = page.getByRole('checkbox', { name: /^Still scene/ });
       await expect(comfort).toHaveCount(1);
@@ -44,9 +43,7 @@ test('interface: isolated chapters, loaded body font, Settings comfort control a
         page.getByRole('button', { name: 'Leave room', exact: true }).locator('svg'),
       ).toHaveCount(1);
       await expect(page.locator('.sound-controls > summary svg')).toHaveCount(1);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
-        true,
-      );
+      expect(await viewportFits(page)).toBe(true);
       await page.getByRole('button', { name: 'Leave room', exact: true }).click();
     } finally {
       await context.close();
