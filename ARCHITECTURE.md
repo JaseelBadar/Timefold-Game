@@ -1,5 +1,11 @@
 # TIMEFOLD architecture
 
+## Instrument finish and page-load audio, 31 October 2026
+
+`instrument-finish.css` fits the chapter protocol, wired channel rail, lobby preparation/launch cases, recovery controls, station inserts, four stage plates and engraved footer into a consistent material system. `BrandMark` is shared by header/footer; `FoldCircuit` and extended `GameIcon` provide original SVG geometry. Prose uses local Newsreader, with Cinzel headings and Plex controls. Three small native CSS cursor assets need no pointer-tracking work. Mobile focus scroll margins clear the communication rail. Existing single-film lifecycle and reduced-motion behavior remain intact.
+
+`Soundscape` makes one page-load unlock attempt; browser refusal retains the existing pointer/key fallback. Persisted mute, hidden-tab and game suspension guards also govern the automatic attempt. Settings closes on outside input, navigation or meaningful outside scroll; a position snapshot ignores queued zero-distance scroll events and scrolling inside the panel. Clipboard copies only the room code. Launch explanations read existing player/ready/connection state and do not modify admission, readiness or start rules. There are no Worker, shared protocol, transport or persistence changes.
+
 ## Final interface revision, 31 October 2026
 
 The introduction hides underlying homepage content while its modal is open and uses an opaque reading plane. `final-interface.css` owns the final responsive material and typography overrides: locally hosted IBM Plex Sans for body/controls and existing Cinzel for headings. `GameMarks` supplies small original SVG navigation symbols and the three-era rail. `Soundscape` now hosts the sole Still Scene control inside Settings, retaining the existing provider and persistence. Timeline presence in the communication rail reads existing snapshots; no protocol, transport, rules, persistence, asset-film or sound-engine behavior changes. Narrative, provenance and visual evidence are in `docs/interface/README.md`.

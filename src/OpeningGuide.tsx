@@ -1,7 +1,7 @@
 import { Chronograph } from './Chronograph';
 import { useEffect, useRef, useState } from 'react';
 import { RoomScene } from './RoomScene';
-import { GameIcon } from './GameMarks';
+import { FoldCircuit, GameIcon } from './GameMarks';
 
 const SEEN_KEY = 'timefold.opening.v1';
 const chapters = [
@@ -151,6 +151,7 @@ export function OpeningGuide({ canAutoOpen, active }: { canAutoOpen: boolean; ac
                 {current.text}
               </p>
               <p className="opening-note">{current.note}</p>
+              <FoldCircuit chapter={chapter} />
             </div>
             <div className="opening-navigation">
               {chapter > 0 && (

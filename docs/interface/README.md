@@ -1,5 +1,19 @@
 # Interface and narrative revision
 
+## Instrument finish — 31 October 2026
+
+The latest twelve-image review is addressed by `instrument-finish.css` and shared original SVG marks. Newsreader 400/500 now provides the prose face; local IBM Plex Sans remains on controls and labels, and Cinzel on headings. Newsreader is an authored Production Type design distributed by the already installed Fontsource package. Its SIL OFL is included in `OFL-Newsreader.txt`. Paragraph justification applies to long briefing/reading passages; short operational clues retain natural spacing.
+
+The footer shares the masthead's actual wordmark component and gains an engraved backplate, wired era instrument and recessed light emblem. Introduction chapters include an Observe/Compare/Change protocol diagram instead of a large empty gap. Matched preparation and launch cases frame the lobby controls, and live readiness reasons underneath Begin experiment derive only from existing snapshots. The channel rail, recovery equipment, puzzle cases and four stage-index plates use the same brass/enamel/paper vocabulary. `evidence/instruments/` contains actual desktop and phone renders. Custom brass pointer, action reticle and text cursors use small local SVGs, no pointer-tracking script; native fallbacks remain available.
+
+Settings dismisses on navigation, outside interaction or actual page/guide scrolling, while scrolling inside its own equipment panel leaves it open. A small queued layout scroll when opening does not immediately dismiss it. Copy room code now writes only the visible eight-character code; invitation URLs remain accepted by joining. Clipboard rejection provides a manual-selection instruction.
+
+Music attempts to unlock once after page load, respecting persisted mute, hidden tabs and suspended games. If browser policy permits it, playback begins without a click. If policy blocks it, the first pointer/key gesture resumes the same audio context. No timers retry autoplay and no media is fetched while a blocked context remains suspended. Explicit Chromium permitted/blocked-policy tests use CDP evaluations with `userGesture: false` so inspection itself cannot accidentally unlock playback. Safari's first-gesture requirement cannot be bypassed; physical-device acceptance is still outstanding. Score assets, independent 50% defaults, mute and original effects are unchanged.
+
+All changes are client presentation. Worker/shared rules, reconnection, security and quota implementations remain untouched. No deployments or paid/external runtime resources are introduced.
+
+## Previous interface pass
+
 This pass responds to the twelve supplied screenshots without changing the multiplayer rules, room art, films or sound engine.
 
 - The introduction has an opaque reading surface; the underlying home content is hidden while its modal is open. The live film remains around it, and the observation diorama retains its local physical motion. Mobile navigation follows the text instead of covering it.

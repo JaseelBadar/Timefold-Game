@@ -1,7 +1,20 @@
 export function GameIcon({
   name,
 }: {
-  name: 'help' | 'exit' | 'signal' | 'crew' | 'platform' | 'key' | 'create' | 'join';
+  name:
+    | 'help'
+    | 'exit'
+    | 'signal'
+    | 'crew'
+    | 'platform'
+    | 'key'
+    | 'create'
+    | 'join'
+    | 'power'
+    | 'wall'
+    | 'sequence'
+    | 'clock'
+    | 'copy';
 }) {
   const paths = {
     help: 'M5 3h14v18l-7-4-7 4V3Zm4 5a3 3 0 0 1 6 0c0 2-3 2-3 4m0 2v1',
@@ -12,6 +25,11 @@ export function GameIcon({
     key: 'M10 14a6 6 0 1 1 3-4l9 9-3 3-3-3v-3h-3l-3-2ZM6 6l1 1',
     create: 'M4 3h16v18H4V3Zm4 9h8m-4-4v8',
     join: 'M14 3h6v18h-6M2 12h13m-5-5 5 5-5 5',
+    power: 'M13 2 4 14h7l-1 8 10-13h-7l0-7Z',
+    wall: 'M3 3h18v18H3V3Zm0 6h18M3 15h18M9 3v6m6 0v6M9 15v6',
+    sequence: 'M3 8h18M3 16h18M7 4v8m10 0v8M4 4h6m4 16h6',
+    clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 3v6l4 3',
+    copy: 'M8 7h13v14H8V7ZM4 17H2V2h13v2',
   };
   return (
     <svg
@@ -26,6 +44,55 @@ export function GameIcon({
     >
       <path d={paths[name]} />
     </svg>
+  );
+}
+
+export function BrandMark() {
+  return (
+    <span className="brand-mark">
+      <svg width="25" height="29" viewBox="0 0 25 29" aria-hidden="true">
+        <path
+          d="M1 2h23L2 27h22M7 2v25M18 2v25"
+          stroke="currentColor"
+          fill="none"
+          strokeWidth="1.5"
+        />
+      </svg>
+      <span>
+        TIME<span className="brand-fold">FOLD</span>
+      </span>
+    </span>
+  );
+}
+
+// An engraved three-stage circuit, not a decorative live data readout.
+export function FoldCircuit({ chapter = 0 }: { chapter?: number }) {
+  return (
+    <div
+      className="fold-circuit"
+      aria-label="Observe your room. Compare the evidence. Change their future."
+    >
+      <span className="eyebrow">THE EXPERIMENT / FIELD PROTOCOL</span>
+      <div>
+        {(['power', 'signal', 'key'] as const).map((icon, i) => (
+          <span key={icon} data-active={chapter === i}>
+            <i>
+              <GameIcon name={icon} />
+            </i>
+            <b>{['Observe', 'Compare', 'Change'][i]}</b>
+            <small>
+              {
+                [
+                  'Your room holds a fragment.',
+                  'Their voice completes it.',
+                  'Your hands rewrite it.',
+                ][i]
+              }
+            </small>
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 

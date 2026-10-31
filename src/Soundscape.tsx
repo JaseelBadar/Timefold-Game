@@ -18,6 +18,7 @@ export function Soundscape({
   effect,
   relay,
   error,
+  navigationKey,
 }: {
   cue: Cue;
   era: number;
@@ -25,8 +26,11 @@ export function Soundscape({
   effect?: number;
   relay?: number;
   error?: string;
+  navigationKey: string;
 }) {
   const [engine] = useState(() => new SoundEngine());
+  const controlsRef = useRef<HTMLDetailsElement>(null);
+  const scrollOrigin = useRef(new Map<EventTarget, { x: number; y: number }>());
   const [portal, setPortal] = useState<HTMLElement | null>(null),
     [introEra, setIntroEra] = useState<number | null>(null);
   const [on, setOn] = useState(() => preference('timefold.sound.v2', 1) === 1);
@@ -41,7 +45,7 @@ export function Soundscape({
     setStatus('Audio could not start. Use Enable sound to retry.');
     setStarted(false);
   };
-  const activate = () => {
+  const activate = (automatic = false) => {
     if (!live.current.on || live.current.suspended || document.hidden) return;
     void engine
       .unlock()
@@ -51,8 +55,36 @@ export function Soundscape({
         setStatus('');
         return engine.scene(live.current.cue, live.current.era);
       })
-      .catch(fail);
+      .catch(() => {
+        // A policy-blocked automatic attempt is normal; a gesture remains the fallback.
+        if (!automatic) fail();
+      });
   };
+  useEffect(() => {
+    if (controlsRef.current) controlsRef.current.open = false;
+  }, [navigationKey, era, portal]);
+  useEffect(() => {
+    const dismiss = (event: Event) => {
+      const controls = controlsRef.current;
+      if (!controls?.open) return;
+      if (event.target instanceof Node && controls.contains(event.target)) return;
+      if (event.type === 'scroll') {
+        const target = event.target;
+        const origin = target && scrollOrigin.current.get(target);
+        const x = target instanceof Element ? target.scrollLeft : window.scrollX;
+        const y = target instanceof Element ? target.scrollTop : window.scrollY;
+        // Ignore queued, zero-distance scroll/anchor notifications when opening.
+        if (!origin || Math.abs(x - origin.x) + Math.abs(y - origin.y) < 8) return;
+      }
+      controls.open = false;
+    };
+    document.addEventListener('scroll', dismiss, true);
+    document.addEventListener('pointerdown', dismiss);
+    return () => {
+      document.removeEventListener('scroll', dismiss, true);
+      document.removeEventListener('pointerdown', dismiss);
+    };
+  }, []);
   useEffect(() => {
     const guide = document.getElementById('opening-guide');
     if (!guide) return;
@@ -146,6 +178,10 @@ export function Soundscape({
     document.addEventListener('focusin', hover);
     document.addEventListener('change', change);
     document.addEventListener('visibilitychange', visibility);
+    // Try once after the page loads. Never retry in a loop or fetch muted audio.
+    const loaded = () => activate(true);
+    if (document.readyState === 'complete') loaded();
+    else window.addEventListener('load', loaded, { once: true });
     visibility();
     return () => {
       document.removeEventListener('pointerdown', gesture, true);
@@ -155,6 +191,7 @@ export function Soundscape({
       document.removeEventListener('focusin', hover);
       document.removeEventListener('change', change);
       document.removeEventListener('visibilitychange', visibility);
+      window.removeEventListener('load', loaded);
       void engine.suspend().catch(() => {});
     };
   }, [engine]);
@@ -180,7 +217,15 @@ export function Soundscape({
     if (name) void engine.effect(name);
   }, [cue, era, effect, relay, error, suspended, engine]);
   const controls = (
-    <details className="sound-controls">
+    <details
+      className="sound-controls"
+      ref={controlsRef}
+      onToggle={() => {
+        scrollOrigin.current.set(document, { x: scrollX, y: scrollY });
+        const guide = document.getElementById('opening-guide');
+        if (guide) scrollOrigin.current.set(guide, { x: guide.scrollLeft, y: guide.scrollTop });
+      }}
+    >
       <summary>
         <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
           <path
@@ -211,7 +256,9 @@ export function Soundscape({
           {on ? 'Mute sound' : 'Enable sound'}
         </button>
         {on && !started && (
-          <p className="sound-entry">Sound is enabled. Your first click or key starts playback.</p>
+          <p className="sound-entry">
+            Sound is on. If your browser holds playback, click or press a key to open the channel.
+          </p>
         )}
         <label>
           Music <output>{Math.round(music * 100)}%</output>
@@ -259,7 +306,7 @@ export function Soundscape({
         {status && (
           <p role="status">
             {status}
-            <button className="primary" onClick={activate}>
+            <button className="primary" onClick={() => activate()}>
               Enable sound
             </button>
           </p>

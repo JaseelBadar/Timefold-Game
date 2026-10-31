@@ -19,7 +19,7 @@ import {
 import { useRoom } from './useRoom';
 import { RoomScene } from './RoomScene';
 import { OpeningGuide } from './OpeningGuide';
-import { EraRail, GameIcon } from './GameMarks';
+import { BrandMark, EraRail, GameIcon } from './GameMarks';
 
 const eras = { 1986: 'The beginning', 2026: 'The repair', 2066: 'What remains' };
 const stages = {
@@ -536,12 +536,12 @@ export function App() {
     if (game.busy) return;
     void game.enter(name, mode === 'join' ? code : undefined);
   };
-  async function copyInvite() {
+  async function copyRoomCode() {
     try {
-      await navigator.clipboard.writeText(`${location.origin}/?room=${game.session!.code}`);
-      setCopyStatus('Invitation copied');
+      await navigator.clipboard.writeText(game.session!.code);
+      setCopyStatus('Room code copied');
     } catch {
-      setCopyStatus('Copy the room code below to invite a friend.');
+      setCopyStatus('Clipboard unavailable. Select and copy the room code shown here.');
     }
   }
   function openRelay() {
@@ -565,6 +565,20 @@ export function App() {
   }, [view?.runId, view?.stage]);
   const unread = view?.relay.filter((m) => m.id > unreadAt && m.name !== me?.name).length ?? 0;
   const act = (a: GameAction) => game.act(a);
+  const unready =
+    game.room?.players.filter((p) => p.connected && !view?.ready.includes(p.id)) ?? [];
+  const launchMessage =
+    game.connection !== 'online'
+      ? 'The channel is reconnecting. Your places are held; launch resumes when the link returns.'
+      : connected < 2
+        ? 'One more voice is needed. Share the room code with a friend, then both select “I am ready”.'
+        : game.room?.players.some((p) => !p.connected)
+          ? 'A crew member has lost the channel. Wait for their return before beginning.'
+          : unready.length
+            ? `Waiting for ${unready.map((p) => (p.id === me?.id ? 'you' : p.name)).join(' and ')} to select “I am ready”. Every voice must be accounted for.`
+            : locked
+              ? 'Securing the channel. Your last selection is being confirmed.'
+              : 'Every voice is accounted for. The host can now begin the experiment.';
   return (
     <div className="app-shell" data-era={year}>
       <FilmBackdrop
@@ -576,15 +590,7 @@ export function App() {
       />
       <header className="masthead">
         <a href="/" className="brand" aria-label="TIMEFOLD home">
-          <svg width="25" height="29" viewBox="0 0 25 29" aria-hidden="true">
-            <path
-              d="M1 2h23L2 27h22M7 2v25M18 2v25"
-              stroke="currentColor"
-              fill="none"
-              strokeWidth="1.5"
-            />
-          </svg>
-          TIME<span className="brand-fold">FOLD</span>
+          <BrandMark />
         </a>
         <div className="edition">
           <GameIcon name="signal" />
@@ -593,6 +599,7 @@ export function App() {
           </span>
         </div>
         <Soundscape
+          navigationKey={`${mode}:${game.session?.code ?? ''}:${view?.stage ?? 'home'}`}
           cue={view?.stage ?? 'home'}
           era={year}
           suspended={
@@ -756,8 +763,8 @@ export function App() {
               <div>
                 <span className="eyebrow">ROOM</span>
                 <strong data-testid="room-code">{game.session.code}</strong>
-                <ActionButton className="quiet" onClick={() => void copyInvite()}>
-                  Copy invitation
+                <ActionButton className="quiet" onClick={() => void copyRoomCode()}>
+                  <GameIcon name="copy" /> Copy room code
                 </ActionButton>
                 <span className="copy-status" role="status">
                   {copyStatus}
@@ -849,9 +856,12 @@ export function App() {
                 </div>
                 <div className="lobby-controls">
                   <div>
-                    <p>
-                      <b>Two players?</b> You will occupy 1986 and 2066. The missing year’s clues
-                      travel with you.
+                    <p className="crew-arrangement">
+                      <GameIcon name="crew" />
+                      <span>
+                        <b>Two voices. Eighty years apart.</b> With two players, you occupy 1986 and
+                        2066. The missing year’s clues travel with you.
+                      </span>
                     </p>
                     <label className="check-label">
                       <input
@@ -866,11 +876,13 @@ export function App() {
                             act({ kind: 'timed', value: !e.target.checked });
                         }}
                       />{' '}
-                      Untimed play{' '}
-                      <span>
-                        {view.timed
-                          ? 'Countdown challenge · you can continue after it ends'
-                          : 'Exploration mode · follow the evidence at your own pace'}
+                      <span className="check-copy">
+                        <b>Untimed play</b>
+                        <small>
+                          {view.timed
+                            ? 'Countdown challenge · you can continue after it ends'
+                            : 'Exploration mode · follow the evidence at your own pace'}
+                        </small>
                       </span>
                     </label>
                     <ActionButton
@@ -878,32 +890,43 @@ export function App() {
                       disabled={locked || connected < 2}
                       onClick={() => act({ kind: 'rotate' })}
                     >
-                      Swap years
+                      <GameIcon name="sequence" /> Swap years
                     </ActionButton>
                   </div>
-                  <div className="start-actions">
-                    <ActionButton
-                      className="secondary"
-                      disabled={locked}
-                      onClick={() => act({ kind: 'ready', value: !view.ready.includes(me!.id) })}
-                    >
-                      {view.ready.includes(me?.id ?? '') ? 'Not ready' : 'I am ready'}
-                    </ActionButton>
-                    {view.hostId === me?.id ? (
+                  <div className="launch-console">
+                    <span className="eyebrow">
+                      <GameIcon name="key" /> LAUNCH AUTHORIZATION
+                    </span>
+                    <div className="start-actions">
                       <ActionButton
-                        className="primary"
-                        disabled={
-                          locked ||
-                          connected < 2 ||
-                          game.room!.players.some((p) => !p.connected || !view.ready.includes(p.id))
-                        }
-                        onClick={() => act({ kind: 'start' })}
+                        className="secondary"
+                        disabled={locked}
+                        onClick={() => act({ kind: 'ready', value: !view.ready.includes(me!.id) })}
                       >
-                        Begin experiment <span aria-hidden="true">↗</span>
+                        {view.ready.includes(me?.id ?? '') ? 'Not ready' : 'I am ready'}
                       </ActionButton>
-                    ) : (
-                      <p className="muted">The room host starts when everyone is ready.</p>
-                    )}
+                      {view.hostId === me?.id ? (
+                        <ActionButton
+                          className="primary"
+                          disabled={
+                            locked ||
+                            connected < 2 ||
+                            game.room!.players.some(
+                              (p) => !p.connected || !view.ready.includes(p.id),
+                            )
+                          }
+                          aria-describedby="launch-status"
+                          onClick={() => act({ kind: 'start' })}
+                        >
+                          Begin experiment <span aria-hidden="true">↗</span>
+                        </ActionButton>
+                      ) : (
+                        <p className="muted">The room host starts when everyone is ready.</p>
+                      )}
+                    </div>
+                    <p id="launch-status" className="launch-status" role="status">
+                      {launchMessage}
+                    </p>
                   </div>
                 </div>
               </section>
@@ -945,7 +968,10 @@ export function App() {
                       aria-current={view.stage === s ? 'step' : undefined}
                       className={view.stage === s ? 'current' : ''}
                     >
-                      {String(i + 1).padStart(2, '0')}
+                      <i>
+                        <GameIcon name={(['power', 'wall', 'sequence', 'exit'] as const)[i]} />
+                      </i>
+                      <small>{String(i + 1).padStart(2, '0')}</small>
                       <b>
                         {s === 'power'
                           ? 'Power'
@@ -1078,42 +1104,47 @@ export function App() {
                       </div>
 
                       <details className="settings">
-                        <summary>Comfort and recovery</summary>
-                        <label className="check-label">
-                          <input
-                            type="checkbox"
-                            checked={hideClock}
-                            onChange={(e) => {
-                              setHideClock(e.target.checked);
-                              try {
-                                localStorage.setItem(
-                                  'timefold.hideClock',
-                                  String(e.target.checked),
-                                );
-                              } catch {
-                                /* local preference only */
-                              }
-                            }}
-                          />{' '}
-                          Hide my countdown
-                        </label>
-                        <p>
-                          Time stops when paused. After eight minutes, you can continue without a
-                          timer. Reduced motion follows your device setting.
-                        </p>
-                        <ActionButton
-                          className="quiet"
-                          disabled={locked}
-                          onClick={() => act({ kind: 'restart' })}
-                        >
-                          {view.votes.includes(me.id)
-                            ? 'Cancel restart vote'
-                            : 'Vote to return to lobby'}
-                        </ActionButton>
-                        <p>
-                          {view.votes.length} restart votes. Everyone connected must agree. Missing
-                          players have a 90-second return window.
-                        </p>
+                        <summary>
+                          <GameIcon name="clock" /> Comfort and recovery
+                        </summary>
+                        <div className="recovery-equipment">
+                          <label className="check-label">
+                            <input
+                              type="checkbox"
+                              checked={hideClock}
+                              onChange={(e) => {
+                                setHideClock(e.target.checked);
+                                try {
+                                  localStorage.setItem(
+                                    'timefold.hideClock',
+                                    String(e.target.checked),
+                                  );
+                                } catch {
+                                  /* local preference only */
+                                }
+                              }}
+                            />{' '}
+                            Hide my countdown
+                          </label>
+                          <p>
+                            Pause together to hold the room in time. If the countdown runs out, your
+                            crew can keep following the evidence without a timer. Motion preferences
+                            live in Settings.
+                          </p>
+                          <ActionButton
+                            className="quiet"
+                            disabled={locked}
+                            onClick={() => act({ kind: 'restart' })}
+                          >
+                            {view.votes.includes(me.id)
+                              ? 'Cancel restart vote'
+                              : 'Vote to return to lobby'}
+                          </ActionButton>
+                          <p>
+                            {view.votes.length} restart votes. Everyone connected must agree.
+                            Missing players have a 90-second return window.
+                          </p>
+                        </div>
                       </details>
                     </section>
                     <div>
@@ -1279,16 +1310,22 @@ export function App() {
       </main>
       <footer>
         <div className="footer-signature">
-          <GameIcon name="signal" />
           <div>
-            <b>TIMEFOLD</b>
+            <BrandMark />
             <span>THE EXPERIMENT CONTINUES THROUGH YOU.</span>
           </div>
         </div>
-        <EraRail />
-        <p>
-          Leave the light on.<small>Someone in another year may need it.</small>
-        </p>
+        <div className="footer-transmission">
+          <span className="eyebrow">TEMPORAL CONTINUITY / THREE ERAS CONNECTED</span>
+          <EraRail />
+          <span className="footer-inscription">WHAT YOU CHANGE BECOMES THEIR HISTORY.</span>
+        </div>
+        <div className="footer-light">
+          <GameIcon name="power" />
+          <p>
+            Leave the light on.<small>Someone in another year may need it.</small>
+          </p>
+        </div>
       </footer>
     </div>
   );

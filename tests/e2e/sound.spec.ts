@@ -21,7 +21,7 @@ test('sound: gesture, real PCM decoding, mute, storage, guide eras and unavailab
     };
   });
   await page.goto('/');
-  expect(requests).toHaveLength(0);
+  // Autoplay availability depends on the browser policy; both paths are covered below.
   await page.locator('#opening-guide .sound-controls > summary').click();
   await expect(page.getByRole('button', { name: 'Mute sound' })).toBeVisible();
   await expect(page.getByLabel('Music volume')).toHaveValue('0.5');
@@ -85,6 +85,61 @@ test('sound: gesture, real PCM decoding, mute, storage, guide eras and unavailab
     }),
   );
 });
+
+for (const allowed of [true, false]) {
+  test(`music attempts page-load playback: autoplay ${allowed ? 'permitted' : 'blocked'}`, async ({
+    browser,
+    baseURL,
+  }) => {
+    const controlled = await browser.browserType().launch({
+      ...(process.env.TIMEFOLD_CHROMIUM_PATH
+        ? { executablePath: process.env.TIMEFOLD_CHROMIUM_PATH }
+        : {}),
+      args: [
+        `--autoplay-policy=${allowed ? 'no-user-gesture-required' : 'document-user-activation-required'}`,
+      ],
+    });
+    try {
+      const context = await controlled.newContext();
+      const page = await context.newPage();
+      const cdp = await context.newCDPSession(page);
+      const withoutGesture = async (expression: string) =>
+        (
+          await cdp.send('Runtime.evaluate', {
+            expression,
+            returnByValue: true,
+            userGesture: false,
+          })
+        ).result.value;
+      const tracks: string[] = [];
+      page.on('request', (r) => {
+        if (r.url().endsWith('/licensed/descent.mp3')) tracks.push(r.url());
+      });
+      await page.addInitScript(() => {
+        const Original = window.AudioContext;
+        (window as any).audioContexts = [];
+        window.AudioContext = class extends Original {
+          constructor(options?: AudioContextOptions) {
+            super(options);
+            (window as any).audioContexts.push(this);
+          }
+        };
+      });
+      await page.goto(baseURL!);
+      await expect.poll(() => withoutGesture('window.audioContexts.length')).toBe(1);
+      if (!allowed) {
+        expect(await withoutGesture('window.audioContexts[0].state')).toBe('suspended');
+        expect(tracks).toHaveLength(0);
+        await page.getByRole('button', { name: 'Skip introduction' }).click();
+      }
+      await expect.poll(() => tracks.length).toBe(1);
+      await expect.poll(() => withoutGesture('window.audioContexts[0].state')).toBe('running');
+      expect(await withoutGesture('navigator.userActivation.hasBeenActive')).toBe(!allowed);
+    } finally {
+      await controlled.close();
+    }
+  });
+}
 test('sound failure is recoverable and never blocks room entry', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, 'AudioContext', { value: undefined });
