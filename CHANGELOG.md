@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-01 — Archive observation cabinet
+
+- Replace the empty Archive backplate with three animated, interactive era observations, framed year plates, material inscriptions and field notes.
+- Add an engraved continuity track and moving temporal indicator to the bottom navigation; retain compact phone controls.
+- Mount the gallery only when selected, with one readable era at a time on phones, shared mechanical sounds and preserved motion accessibility.
+
 ## 2026-11-01 — Settings dismissal timing
 
 - Capture reading-panel positions synchronously on Settings activation, avoiding a queued native toggle overwriting the scroll baseline.
