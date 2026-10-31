@@ -369,8 +369,11 @@ for (const count of [2, 3])
           await past.keyboard.press('Escape');
           await expect(launcher).toHaveText(/1 unread/);
           await expect(launcher).toBeInViewport();
-          const scrollBefore = await future.evaluate(() => scrollY);
           await launcher.focus();
+          // Keyboard focus may legitimately scroll a partially visible sticky
+          // control on Linux. Measure modal restoration from its focused position.
+          await expect(launcher).toBeInViewport({ ratio: 1 });
+          const scrollBefore = await future.evaluate(() => scrollY);
           await future.keyboard.press('Enter');
           const dialog = future.getByRole('dialog');
           await expect(future.getByLabel('Message to the other years')).toBeFocused();
