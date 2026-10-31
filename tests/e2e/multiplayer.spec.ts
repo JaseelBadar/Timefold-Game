@@ -144,10 +144,13 @@ test('refresh and offline recovery retain role and controls, require explicit co
     );
     await a.getByRole('button', { name: 'Continue together', exact: true }).click();
     await contexts[1].setOffline(true);
+    await expect(b.locator('.film-backdrop')).toHaveAttribute('data-film', 'recovery');
     await expect(a.getByText('The room is paused.', { exact: true })).toBeVisible();
+    await expect(a.locator('.film-backdrop')).toHaveAttribute('data-film', 'paused');
     await contexts[1].setOffline(false);
     await expect(b.getByText('Link established', { exact: true })).toBeVisible();
     await b.getByRole('button', { name: 'Continue together', exact: true }).click();
+    await expect(b.locator('.film-backdrop')).toHaveAttribute('data-film', 'power-2066');
     await finish(pages);
   } finally {
     for (const c of contexts) await c.close();

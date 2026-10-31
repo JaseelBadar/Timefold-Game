@@ -1,0 +1,391 @@
+{
+  "codec": "H.264/yuv420p, no audio stream",
+  "files": 48,
+  "totalBytes": 74072817,
+  "records": [
+    {
+      "file": "create-desktop.mp4",
+      "bytes": 2176778,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 12.816,
+      "joinMeanPixelChange": 1.259,
+      "maximumAdjacentFrameChange": 1.26
+    },
+    {
+      "file": "create-phone.mp4",
+      "bytes": 985033,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 18.549,
+      "joinMeanPixelChange": 2.458,
+      "maximumAdjacentFrameChange": 2.623
+    },
+    {
+      "file": "door-1986-desktop.mp4",
+      "bytes": 1921862,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 14.455,
+      "joinMeanPixelChange": 1.142,
+      "maximumAdjacentFrameChange": 1.194
+    },
+    {
+      "file": "door-1986-phone.mp4",
+      "bytes": 1131715,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 20.861,
+      "joinMeanPixelChange": 2.947,
+      "maximumAdjacentFrameChange": 2.886
+    },
+    {
+      "file": "door-2026-desktop.mp4",
+      "bytes": 1803268,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 15.796,
+      "joinMeanPixelChange": 1.229,
+      "maximumAdjacentFrameChange": 1.183
+    },
+    {
+      "file": "door-2026-phone.mp4",
+      "bytes": 1012386,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 22.256,
+      "joinMeanPixelChange": 2.755,
+      "maximumAdjacentFrameChange": 2.811
+    },
+    {
+      "file": "door-2066-desktop.mp4",
+      "bytes": 2057552,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 15.768,
+      "joinMeanPixelChange": 1.256,
+      "maximumAdjacentFrameChange": 1.189
+    },
+    {
+      "file": "door-2066-phone.mp4",
+      "bytes": 1145253,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 21.632,
+      "joinMeanPixelChange": 3.072,
+      "maximumAdjacentFrameChange": 3.099
+    },
+    {
+      "file": "ending-desktop.mp4",
+      "bytes": 2325437,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 17.218,
+      "joinMeanPixelChange": 1.214,
+      "maximumAdjacentFrameChange": 1.089
+    },
+    {
+      "file": "ending-phone.mp4",
+      "bytes": 1206497,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 21.873,
+      "joinMeanPixelChange": 2.917,
+      "maximumAdjacentFrameChange": 2.804
+    },
+    {
+      "file": "exit-1986-desktop.mp4",
+      "bytes": 2305052,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 15.371,
+      "joinMeanPixelChange": 1.221,
+      "maximumAdjacentFrameChange": 1.045
+    },
+    {
+      "file": "exit-1986-phone.mp4",
+      "bytes": 1190676,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 19.785,
+      "joinMeanPixelChange": 2.922,
+      "maximumAdjacentFrameChange": 2.78
+    },
+    {
+      "file": "exit-2026-desktop.mp4",
+      "bytes": 2056401,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 15.932,
+      "joinMeanPixelChange": 1.231,
+      "maximumAdjacentFrameChange": 1.045
+    },
+    {
+      "file": "exit-2026-phone.mp4",
+      "bytes": 1047007,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 20.502,
+      "joinMeanPixelChange": 2.771,
+      "maximumAdjacentFrameChange": 2.626
+    },
+    {
+      "file": "exit-2066-desktop.mp4",
+      "bytes": 2288160,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 16.606,
+      "joinMeanPixelChange": 1.232,
+      "maximumAdjacentFrameChange": 1.037
+    },
+    {
+      "file": "exit-2066-phone.mp4",
+      "bytes": 1201627,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 20.298,
+      "joinMeanPixelChange": 3.017,
+      "maximumAdjacentFrameChange": 2.803
+    },
+    {
+      "file": "home-desktop.mp4",
+      "bytes": 2472605,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 20.608,
+      "joinMeanPixelChange": 1.643,
+      "maximumAdjacentFrameChange": 1.684
+    },
+    {
+      "file": "home-phone.mp4",
+      "bytes": 1149621,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 23.591,
+      "joinMeanPixelChange": 3.164,
+      "maximumAdjacentFrameChange": 3.285
+    },
+    {
+      "file": "join-desktop.mp4",
+      "bytes": 1713026,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 18.411,
+      "joinMeanPixelChange": 1.048,
+      "maximumAdjacentFrameChange": 1.031
+    },
+    {
+      "file": "join-phone.mp4",
+      "bytes": 892147,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 28.363,
+      "joinMeanPixelChange": 2.849,
+      "maximumAdjacentFrameChange": 2.984
+    },
+    {
+      "file": "lobby-desktop.mp4",
+      "bytes": 2393984,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 22.472,
+      "joinMeanPixelChange": 1.784,
+      "maximumAdjacentFrameChange": 1.761
+    },
+    {
+      "file": "lobby-phone.mp4",
+      "bytes": 1096863,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 17.142,
+      "joinMeanPixelChange": 2.224,
+      "maximumAdjacentFrameChange": 2.284
+    },
+    {
+      "file": "opening-1986-desktop.mp4",
+      "bytes": 2136333,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 18.863,
+      "joinMeanPixelChange": 1.265,
+      "maximumAdjacentFrameChange": 1.336
+    },
+    {
+      "file": "opening-1986-phone.mp4",
+      "bytes": 1000408,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 24.463,
+      "joinMeanPixelChange": 3.112,
+      "maximumAdjacentFrameChange": 3.263
+    },
+    {
+      "file": "opening-2026-desktop.mp4",
+      "bytes": 2038412,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 19.818,
+      "joinMeanPixelChange": 1.788,
+      "maximumAdjacentFrameChange": 1.798
+    },
+    {
+      "file": "opening-2026-phone.mp4",
+      "bytes": 1000099,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 18.407,
+      "joinMeanPixelChange": 2.471,
+      "maximumAdjacentFrameChange": 2.481
+    },
+    {
+      "file": "opening-2066-desktop.mp4",
+      "bytes": 2283685,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 17.22,
+      "joinMeanPixelChange": 1.293,
+      "maximumAdjacentFrameChange": 1.147
+    },
+    {
+      "file": "opening-2066-phone.mp4",
+      "bytes": 1047393,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 23.151,
+      "joinMeanPixelChange": 2.818,
+      "maximumAdjacentFrameChange": 2.694
+    },
+    {
+      "file": "paused-desktop.mp4",
+      "bytes": 2150981,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 17.847,
+      "joinMeanPixelChange": 1.315,
+      "maximumAdjacentFrameChange": 1.214
+    },
+    {
+      "file": "paused-phone.mp4",
+      "bytes": 944099,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 21.777,
+      "joinMeanPixelChange": 3.111,
+      "maximumAdjacentFrameChange": 3.203
+    },
+    {
+      "file": "power-1986-desktop.mp4",
+      "bytes": 2041430,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 13.993,
+      "joinMeanPixelChange": 1.101,
+      "maximumAdjacentFrameChange": 1.38
+    },
+    {
+      "file": "power-1986-phone.mp4",
+      "bytes": 888620,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 14.891,
+      "joinMeanPixelChange": 2.176,
+      "maximumAdjacentFrameChange": 2.232
+    },
+    {
+      "file": "power-2026-desktop.mp4",
+      "bytes": 2145647,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 15.313,
+      "joinMeanPixelChange": 1.202,
+      "maximumAdjacentFrameChange": 1.491
+    },
+    {
+      "file": "power-2026-phone.mp4",
+      "bytes": 934147,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 16.336,
+      "joinMeanPixelChange": 2.341,
+      "maximumAdjacentFrameChange": 2.325
+    },
+    {
+      "file": "power-2066-desktop.mp4",
+      "bytes": 2320955,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 15.864,
+      "joinMeanPixelChange": 1.241,
+      "maximumAdjacentFrameChange": 1.464
+    },
+    {
+      "file": "power-2066-phone.mp4",
+      "bytes": 1090313,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 15.494,
+      "joinMeanPixelChange": 2.471,
+      "maximumAdjacentFrameChange": 2.415
+    },
+    {
+      "file": "recovery-desktop.mp4",
+      "bytes": 1749891,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 17.835,
+      "joinMeanPixelChange": 1.037,
+      "maximumAdjacentFrameChange": 1.007
+    },
+    {
+      "file": "recovery-phone.mp4",
+      "bytes": 856922,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 19.929,
+      "joinMeanPixelChange": 1.29,
+      "maximumAdjacentFrameChange": 2.416
+    },
+    {
+      "file": "relay-desktop.mp4",
+      "bytes": 1627783,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 14.47,
+      "joinMeanPixelChange": 0.804,
+      "maximumAdjacentFrameChange": 0.924
+    },
+    {
+      "file": "relay-phone.mp4",
+      "bytes": 836664,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 22.167,
+      "joinMeanPixelChange": 2.491,
+      "maximumAdjacentFrameChange": 2.778
+    },
+    {
+      "file": "settings-desktop.mp4",
+      "bytes": 1886346,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 14.212,
+      "joinMeanPixelChange": 1.151,
+      "maximumAdjacentFrameChange": 1.383
+    },
+    {
+      "file": "settings-phone.mp4",
+      "bytes": 1023727,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 18.518,
+      "joinMeanPixelChange": 2.737,
+      "maximumAdjacentFrameChange": 2.923
+    },
+    {
+      "file": "wall-1986-desktop.mp4",
+      "bytes": 1940881,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 18.92,
+      "joinMeanPixelChange": 1.651,
+      "maximumAdjacentFrameChange": 1.678
+    },
+    {
+      "file": "wall-1986-phone.mp4",
+      "bytes": 862925,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 14.662,
+      "joinMeanPixelChange": 2.277,
+      "maximumAdjacentFrameChange": 2.333
+    },
+    {
+      "file": "wall-2026-desktop.mp4",
+      "bytes": 1883738,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 21.266,
+      "joinMeanPixelChange": 1.813,
+      "maximumAdjacentFrameChange": 1.791
+    },
+    {
+      "file": "wall-2026-phone.mp4",
+      "bytes": 822791,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 15.874,
+      "joinMeanPixelChange": 2.29,
+      "maximumAdjacentFrameChange": 2.421
+    },
+    {
+      "file": "wall-2066-desktop.mp4",
+      "bytes": 2019389,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 19.373,
+      "joinMeanPixelChange": 1.732,
+      "maximumAdjacentFrameChange": 1.724
+    },
+    {
+      "file": "wall-2066-phone.mp4",
+      "bytes": 966288,
+      "decodedFrames": 192,
+      "quarterLoopMeanPixelChange": 14.755,
+      "joinMeanPixelChange": 2.464,
+      "maximumAdjacentFrameChange": 2.428
+    }
+  ]
+}

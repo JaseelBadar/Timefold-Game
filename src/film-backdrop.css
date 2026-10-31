@@ -1,0 +1,134 @@
+/* Full-frame locally rendered films replace the stationary page wallpaper. */
+.film-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #071114;
+  contain: strict;
+}
+.film-video,
+.film-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film-video {
+  opacity: 0;
+  transition: opacity 650ms ease;
+}
+.film-backdrop[data-ready='true'] .film-video {
+  opacity: 1;
+}
+.film-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #031013a6, #03101359 44%, #03101326 76%, #03101359),
+    linear-gradient(0deg, #0310138c, transparent 38%, transparent 76%, #03101380);
+}
+.film-fallback-shadow {
+  position: absolute;
+  left: 0;
+  top: 10%;
+  width: 32%;
+  height: 70%;
+  background: #07111544;
+  clip-path: polygon(0 0, 8% 0, 100% 100%, 84% 100%);
+  transform-origin: top left;
+  animation: outside-branches 9s ease-in-out infinite alternate;
+}
+.film-backdrop[data-ready='true'] .film-fallback-shadow {
+  display: none;
+}
+.film-backdrop[data-visible='false'] * {
+  animation-play-state: paused !important;
+}
+.app-shell::before,
+.app-shell::after {
+  display: none;
+}
+/* The home screen uses the full-frame film; the puzzle's observation windows remain intact. */
+.landing {
+  background: transparent;
+  box-shadow: none;
+}
+.landing-art::after {
+  background: linear-gradient(90deg, #03101359, transparent 72%);
+}
+.landing {
+  border-color: #b9a17444;
+}
+.entry-heading,
+.lobby-intro,
+.play-heading,
+.ending,
+.entry > .error {
+  text-shadow:
+    0 2px 5px #000,
+    0 1px 2px #000;
+}
+.masthead,
+.room-bar {
+  background: #07121655;
+}
+.room-actions {
+  background: #0b191be8;
+}
+.players article {
+  background: #0d1b1ed9;
+}
+.opening-guide {
+  background: transparent;
+}
+.opening-guide::backdrop,
+.relay-dialog::backdrop {
+  background: #030c104d;
+}
+.opening-masthead {
+  background: #071216d1;
+}
+.opening-visual {
+  background: #07121633;
+}
+.opening-copy {
+  background: #071216b8;
+}
+.opening-navigation {
+  background: transparent;
+}
+.sound-panel {
+  background: #102023ed;
+}
+/* Translucent paper has the room behind it, with enough opacity for private clues. */
+.entry-form,
+.station,
+.relay-dialog {
+  background: linear-gradient(115deg, #eee1c6f2, #d7c7a7ed);
+}
+@media (max-width: 760px) {
+  .landing-art::after {
+    background: linear-gradient(180deg, #06111659, #06111633 70%, #06111666);
+  }
+  .film-backdrop::after {
+    background: linear-gradient(180deg, #03101394, #03101373 50%, #03101326 78%, #03101380);
+  }
+  .opening-navigation {
+    background: #0d1b1ee6;
+  }
+}
+html[data-scene-motion='off'] .film-fallback-shadow {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-video {
+    transition: none;
+  }
+  .film-fallback-shadow {
+    animation: none;
+  }
+}

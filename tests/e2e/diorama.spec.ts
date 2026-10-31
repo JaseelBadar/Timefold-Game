@@ -87,6 +87,23 @@ test('diorama: real three-year game, private rendering, accessibility and finite
     )[cue];
     await expect.poll(() => soundRequests.includes(`/audio/licensed/${track}.mp3`)).toBe(true);
     for (let i = 0; i < 3; i++) {
+      const scene =
+        cue === 'won' ? 'ending' : cue === 'lobby' ? 'lobby' : `${cue}-${[1986, 2026, 2066][i]}`;
+      await expect(pages[i].locator('.film-backdrop')).toHaveAttribute('data-film', scene);
+      if (await pages[i].evaluate(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        await expect(pages[i].locator('video')).toHaveAttribute(
+          'src',
+          `/motion/${scene}-${i === 2 ? 'phone' : 'desktop'}.mp4`,
+        );
+        await expect(pages[i].locator('.film-backdrop')).toHaveAttribute('data-ready', 'true');
+        await expect
+          .poll(() =>
+            pages[i]
+              .locator('video')
+              .evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0.1),
+          )
+          .toBe(true);
+      }
       await pages[i].evaluate(() => document.fonts.ready);
       await pages[i].evaluate(() => window.scrollTo(0, 0));
       await pages[i].screenshot({
@@ -184,6 +201,8 @@ test('diorama: real three-year game, private rendering, accessibility and finite
     await shot('sequence');
     await audit(pages[2], 'sequence-phone');
     await pages[2].getByRole('button', { name: 'Open relay', exact: true }).click();
+    await expect(pages[2].locator('.film-backdrop')).toHaveAttribute('data-film', 'relay');
+    await expect(pages[2].locator('.film-backdrop')).toHaveAttribute('data-ready', 'true');
     await audit(pages[2], 'relay-phone');
     await pages[2].getByLabel('Message to the other years').press('Escape');
     await pages[2].getByLabel('Four-digit sequence').fill('4792');

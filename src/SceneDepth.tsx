@@ -23,6 +23,10 @@ export function SceneDepthProvider({ children }: { children: ReactNode }) {
   );
 }
 
+export function useSceneMotionEnabled() {
+  return useContext(DepthContext).enabled;
+}
+
 export function SceneMotionControl() {
   const { enabled, toggle } = useContext(DepthContext);
   return (

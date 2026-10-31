@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-10-31 — Animated room backgrounds
+
+- Replace the static page wallpaper with 24 locally rendered room films and separate portrait encodings. Give the introduction, home, entry, lobby, every puzzle/era, Relay, Settings, recovery, pause and ending their own shot.
+- Preserve the approved rooms while adding cyclic camera movement, window weather, reflected light and peripheral physical mechanisms. Use translucent interface surfaces to keep the world visible.
+- Keep one silent video decoder, defer hidden-tab changes, release media for Still Scene/reduced motion, and recover safely from refused playback. Preserve the existing orchestral score, 50% audio defaults and audited multiplayer/security/quota behavior.
+- Add media-integrity, actual decoded-motion, mobile, lifecycle and real multiplayer background regressions, plus reproducible frame-pacing comparisons against both earlier builds.
+
 ## 2026-10-30 — Orchestral score and clockwork revision
 
 - Replace the sparse synthetic music with three locally hosted, credited CC BY 4.0 orchestral compositions by Kevin MacLeod, edited for exploration, tension and the ending. Retain original era ambience and add distinct physical interface sounds.

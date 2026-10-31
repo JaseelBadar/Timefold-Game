@@ -1,3 +1,27 @@
+# Final room-film revision — 31 October 2026
+
+**GO for final local creative review; release/submission acceptance still requires a physical-device check.** Isolated branch `codex/cinematic-backgrounds` extends `334d694`, preserving audited `b25d9de` ancestry. No deployment, merge or submission. The complete game is running at `http://127.0.0.1:8793/`.
+
+The static page wallpaper is replaced by 24 distinct eight-second room films: home, creation/joining, three opening chapters, lobby, four stages in each era, Relay, Settings, recovery, pause and ending. Each has a desktop 1920×1080 and portrait 720×1280 encoding. All retain the approved room artwork, with original offline camera, rain, window-shadow, reflected-light and mechanical animation. They are full-HD deliveries derived from 1536×1024 plates, not native 4K footage. Music, 50% audio defaults and existing interaction effects are preserved.
+
+Final consolidated local gate: **84/84 Vitest and 45/45 Playwright PASS**, both TypeScript projects PASS, production build PASS and repository formatting PASS. Browser suite: 5.7 minutes, no retries. Integration uses independent contexts and actual workerd/WebSocket rooms. Coverage includes pair/trio escapes and rotation, all configurations, private clues, admission/security/quota rules, reconnect, expired retries, duplicate tabs, Relay, mute, unavailable audio, ending/replay, narrow layouts and accessibility. The expected deliberately aborted stalled-upload diagnostic does not fail its test.
+
+New film checks verify actual decoded pixel changes, every opening/menu shot, all real three-era puzzle stages, Relay, paused/recovery selection, portrait dimensions, a single muted looping video, hidden-tab suspension/resume, persisted Still Scene with zero movie requests, reduced motion with zero movie requests, rapid source changes and recovery from refused playback without blocking room entry. The old pointer-depth test now measures the visible introduction diorama rather than an invisible homepage image. Its initial ambiguous checkbox selector was corrected to target the open guide; the complete rerun passed.
+
+All **48 MP4s / 74,072,817 bytes** fully decode: H.264/yuv420p, 192 frames, eight seconds, 24 fps, no audio streams. SHA-256/size checks pass; actual motion and circular joins pass for every file. No file exceeds 4 MB. Only the active shot is requested, with no movie prefetch. Still Scene/reduced motion release the source; hidden tabs pause decoding and defer new sources. Offline or refused media has a readable fallback. Provenance and reproduction: `docs/film/README.md`; per-file evidence: `docs/film/validation.json` and `public/motion/manifest.json`.
+
+Production JS **279.06 kB / 86.72 kB gzip**, CSS **63.86 kB / 15.07 kB gzip**. Combined gzip growth is approximately **1.37 kB over 334d694** and **7.81 kB over b25d9de**. No runtime dependency, server request protocol, alarm, storage write or Worker/shared/transport implementation changed. These files and package manifests match the audited base exactly.
+
+Frame comparison: two fresh-context, unrecorded trials per desktop/phone viewport, 240 UI frame intervals spanning chapters and return home, local HTTP with range support. Desktop p95: audited **16.8/16.8 ms**, previous **33.3/33.4 ms**, films **33.3/33.3 ms**. Phone viewport: audited **16.8/16.8 ms**, previous **16.7/16.8 ms**, films **16.8/16.7 ms**. Film transition maxima were **100/49.9 ms desktop** and **33.3/33.4 ms phone**. Initial film-ready time was **186.6–244.4 ms on local HTTP**, not a remote-network loading estimate. No browser exceptions. Raw data includes initial phone layout shifts already present in the previous build (approximately 0.28–0.29); this pass does not claim a zero-shift introduction.
+
+Three simultaneous-client lighting transitions measured **49.9–50 ms p95**, mean **25.6–26.2 ms**; the prior score revision measured 50 ms p95. Subsequent idle gameplay samples measured **33.2 ms desktop / 16.7 ms phone p95**, with **zero animation-generated requests** and no browser errors. Visible diorama pointer depth measured **33.3 ms p95**, no long tasks; Still Scene had zero running CSS animations. These headless measurements do **not** prove hardware 60 FPS, native Safari playback, battery use or artistic approval. Chrome DevTools MCP was unavailable; the checked-in Playwright measurement harness supplies the reported evidence.
+
+Representative screenshots and recorded desktop/phone transitions: `docs/film/evidence/`. Real multiplayer stage/ending images and zero-violation accessibility scans: `docs/design/evidence/spatial/`. Recordings are visual evidence; the separately validated score is played by the game. Hosted checks run on the pushed branch and are linked in the draft PR/final handoff.
+
+Remaining acceptance: listen on speakers/headphones, check a physical iPhone/Safari and a weaker phone, and approve the moving presentation. **NO-GO for an unconditional release claim until those checks pass.** Implementation and automated local gates are complete; no further creative experiment is required for this candidate.
+
+---
+
 # Hands-on end-to-end playthrough — 30 October 2026
 
 **RELEASE NO-GO pending corrected-preview and real-device/human acceptance.** Continued on `codex/final-adversarial-audit` from `e051855`. No deployment, production change, PR merge, public game request or paid service.
