@@ -5,7 +5,14 @@ const commands = [
   ['node_modules/vitest/vitest.mjs', 'run'],
   ['node_modules/vite/bin/vite.js', 'build'],
   // Fail fast with element bounds before spending minutes on room/protocol coverage.
-  ['node_modules/@playwright/test/cli.js', 'test', 'tests/e2e/interface.spec.ts'],
+  [
+    'node_modules/@playwright/test/cli.js',
+    'test',
+    'tests/e2e/interface.spec.ts',
+    'tests/e2e/multiplayer.spec.ts',
+    '--grep',
+    'interface:|players: keyboard.*320px',
+  ],
   ['node_modules/@playwright/test/cli.js', 'test'],
 ];
 for (const args of commands) {

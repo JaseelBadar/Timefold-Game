@@ -374,6 +374,11 @@ for (const count of [2, 3])
           // control on Linux. Measure modal restoration from its focused position.
           await expect(launcher).toBeInViewport({ ratio: 1 });
           const scrollBefore = await future.evaluate(() => scrollY);
+          const beforeLayout = await future.evaluate(() => ({
+            y: scrollY,
+            height: document.documentElement.scrollHeight,
+            rail: document.querySelector('.room-actions')?.getBoundingClientRect().height,
+          }));
           await future.keyboard.press('Enter');
           const dialog = future.getByRole('dialog');
           await expect(future.getByLabel('Message to the other years')).toBeFocused();
@@ -382,7 +387,15 @@ for (const count of [2, 3])
           await expect(dialog.getByRole('button', { name: 'Close relay' })).toBeFocused();
           await future.keyboard.press('Escape');
           await expect(launcher).toBeFocused();
-          expect(Math.abs((await future.evaluate(() => scrollY)) - scrollBefore)).toBeLessThan(3);
+          const afterLayout = await future.evaluate(() => ({
+            y: scrollY,
+            height: document.documentElement.scrollHeight,
+            rail: document.querySelector('.room-actions')?.getBoundingClientRect().height,
+          }));
+          expect(
+            Math.abs(afterLayout.y - scrollBefore),
+            JSON.stringify({ beforeLayout, afterLayout }),
+          ).toBeLessThan(3);
           await past
             .getByRole('button', { name: 'Middle row, right column, removable', exact: true })
             .click();

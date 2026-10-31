@@ -644,6 +644,18 @@ footer p small {
     gap: 8px;
     padding: 8px 10px;
     flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 44px 38px;
+  }
+  .room-actions .connection {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .room-actions .relay-trigger {
+    grid-column: 2;
+    grid-row: 1;
+    height: 44px;
   }
   .channel-roster {
     order: 3;
@@ -651,6 +663,9 @@ footer p small {
     padding-block: 6px 2px;
     gap: 24px;
     border-top: 1px solid #a68e5c44;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
   }
   .era-rail {
     gap: 10px;
