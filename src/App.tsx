@@ -1,3 +1,4 @@
+import { ArchiveGallery } from './ArchiveGallery';
 import { FilmBackdrop } from './FilmBackdrop';
 import { ViewportConsole } from './ViewportConsole';
 import { Soundscape } from './Soundscape';
@@ -1316,23 +1317,7 @@ export function App() {
       </main>
       <ViewportConsole stage={view?.stage ?? 'home'} invited={!!invite} />
       <footer>
-        <div className="footer-signature">
-          <div>
-            <BrandMark />
-            <span>THE EXPERIMENT CONTINUES THROUGH YOU.</span>
-          </div>
-        </div>
-        <div className="footer-transmission">
-          <span className="eyebrow">TEMPORAL CONTINUITY / THREE ERAS CONNECTED</span>
-          <EraRail />
-          <span className="footer-inscription">WHAT YOU CHANGE BECOMES THEIR HISTORY.</span>
-        </div>
-        <div className="footer-light">
-          <GameIcon name="power" />
-          <p>
-            Leave the light on.<small>Someone in another year may need it.</small>
-          </p>
-        </div>
+        <ArchiveGallery />{' '}
       </footer>
     </div>
   );

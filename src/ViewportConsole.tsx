@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { GameIcon } from './GameMarks';
 import { ReadingControls } from './ReadingControls';
 
 /** Local presentation only. Existing forms, clues and authoritative actions stay mounted. */
@@ -63,6 +64,22 @@ export function ViewportConsole({ stage, invited }: { stage: string; invited: bo
             {label}
           </button>
         ))}
+      </div>
+      <div className="console-continuity" aria-hidden="true">
+        <GameIcon name="clock" />
+        <span className="console-track">
+          <i />
+          {[1986, 2026, 2066].map((year) => (
+            <b key={year}>{year}</b>
+          ))}
+        </span>
+      </div>
+      <div className="console-location" aria-hidden="true">
+        <span>OBSERVATION DESK</span>
+        <strong>
+          {selected}
+          <i> / TIMEFOLD</i>
+        </strong>
       </div>
       <ReadingControls
         target={selected === 'Archive' ? '.app-shell > footer' : '.app-shell > main'}

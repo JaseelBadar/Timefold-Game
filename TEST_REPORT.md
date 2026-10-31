@@ -1,5 +1,17 @@
 # Instrument finish and page-load music — 31 October 2026
 
+## Archive observation cabinet — 1 November 2026
+
+Branch `codex/archive-observatory`, based on preserved `9963357`. The empty archive is replaced by three animated room plates and physical frame/caption treatments; the bottom console now carries an engraved continuity track and moving indicator. Phone layouts select one readable era. All gallery controls reuse existing local mechanical effects.
+
+- Both typechecks PASS; Vitest **84/84 PASS**; full local workerd Playwright **51/51 PASS** (6.1 minutes). After the final spacing adjustment, all **3 Archive/interface browser regressions PASS**. Build and formatting checked on the final candidate.
+- New coverage verifies all three animated rooms, apparatus inspection, one video element, phone year selection, gallery unmounting on departure and Still Scene stopping gallery animations. Existing independent-context coverage includes all puzzles, role rotation, pair/trio escape/replay, reconnect, security and quotas.
+- Desktop/phone screenshots, accessibility and frame measurements: `docs/interface/evidence/archive/`. Both accessibility scans have zero violations. Review uses headless Chromium, not physical Safari or guaranteed hardware performance; consult `review.json` for measured pacing and bounds.
+- JS **293.04 kB / 91.20 kB gzip**; CSS **105.56 kB / 23.73 kB gzip**. No new image/audio/video downloads, dependencies or video elements were introduced. The gallery reuses the existing 1536 × 1024 source plates with their original environmental animation layers; it does not claim native 4K photography.
+- `worker/`, `shared/`, `src/useRoom.ts`, `public/` assets and dependency manifests are unchanged from the base. No deployment, merge or submission.
+
+GO for visual review; physical-device/Safari acceptance remains outstanding. Hosted checks are linked from the draft PR.
+
 ## Settings activation race correction — 1 November 2026
 
 The first hosted full run passed 49/50 browser tests but exposed a Settings dismissal race: a queued native `toggle` could overwrite the outside-scroll baseline after scrolling. Capture now happens synchronously on summary activation, before the native toggle. Both typechecks, all 84 unit tests, production build and the 8 focused interface/audio/viewport browser tests pass after correction. Earlier full local coverage remains 50/50. Hosted verification is rerun for the correction; consult PR #5 checks for its final result.

@@ -1,5 +1,9 @@
 # TIMEFOLD architecture
 
+## Archive observation gallery, 1 November 2026
+
+`ArchiveGallery` mounts only while the local Archive screen is selected, reusing the three existing `RoomScene` plates, environmental layers and apparatus inspection sounds. Desktop shows all three eras side by side; narrow screens select one readable plate through the era index. No additional video elements, assets, audio sources, transport messages or dependencies are added. The bottom console gains engraved continuity tracks and a local screen inscription. CSS signal/indicator motion respects Still Scene, reduced motion and document visibility. Screen selection and all gallery interactions remain local; existing multiplayer actions are unchanged.
+
 ## Viewport console and era evolution, 31 October 2026
 
 `ViewportConsole` divides the mounted presentation into Home/Entry/Archive, Crew/Preparation, and Evidence/Room/Recovery screens. The shell fills the dynamic viewport; only the selected panel is displayed. `ReadingControls` offers explicit Previous/Next reading turns when content exceeds its available height, including chapter copy and the archive. Native scrolling remains available for keyboard navigation, enlarged text and very small screens. Resize and content observers measure on changes; no frame-driven React animation is added.

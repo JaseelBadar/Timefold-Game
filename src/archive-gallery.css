@@ -1,0 +1,494 @@
+/* Observation cabinet: three framed moving plates, engraved rails, no extra video decoders. */
+.app-shell[data-console='archive'] > footer {
+  display: block;
+  min-height: 0;
+  padding: 22px 26px;
+  margin: 14px 0 18px;
+  background: #081719 url('/interface/engraving.svg') center / cover;
+  border-width: 4px;
+}
+.archive-gallery {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.archive-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.archive-heading .eyebrow {
+  color: #c9aa72;
+  font-size: 10px;
+}
+.archive-heading h1 {
+  font-size: clamp(25px, 2.4vw, 40px);
+  margin: 8px 0 0;
+  line-height: 1.2;
+}
+.archive-heading h1 em {
+  color: #e7bd80;
+}
+.archive-heading > p {
+  margin: 0;
+  font-size: 19px;
+  color: #e1d7be;
+}
+.archive-heading > p span {
+  font: 11px var(--label);
+  color: #bcc7bd;
+}
+.archive-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.archive-index button {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 14px;
+  color: #c8c6b4;
+  background: #122729;
+  border: 1px solid #8e805755;
+  border-radius: 12px 2px;
+  box-shadow:
+    inset 0 2px #dac49322,
+    0 3px #02090b;
+}
+.archive-index button[aria-pressed='true'] {
+  border-color: #d8b775;
+  color: #ffe1aa;
+}
+.archive-index button span {
+  font-size: 10px;
+  opacity: 0.8;
+}
+.archive-index button b {
+  font-size: 18px;
+}
+.archive-index button small {
+  margin-left: auto;
+  font-size: 11px;
+}
+.archive-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  flex: 1;
+  align-content: center;
+}
+.archive-record {
+  position: relative;
+  min-width: 0;
+  background: #14292b;
+  border: 1px solid #9d885e;
+  border-radius: 22px 3px 18px 3px;
+  box-shadow:
+    inset 0 3px #ead9ae33,
+    5px 7px #020b0d,
+    0 16px 25px #0004;
+}
+.archive-record[data-selected='true'] {
+  border-color: #e3bf7e;
+}
+.archive-record > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid #a4936244;
+  background: url('/interface/engraving.svg') center / cover;
+}
+.archive-record > header strong {
+  font:
+    30px Cinzel,
+    serif !important;
+  color: #efd5a0;
+  letter-spacing: 0.06em;
+}
+.archive-serial {
+  font: 9px var(--label) !important;
+  letter-spacing: 0.14em;
+  color: #d7bb84;
+}
+.archive-record > header svg {
+  color: #e0c38a;
+}
+.archive-record .scene-stage {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+}
+.archive-record .diorama {
+  border: 0;
+  border-radius: 0;
+}
+.archive-record .scene-inspections {
+  gap: 5px;
+  bottom: 4%;
+}
+.archive-record .scene-inspections button {
+  padding: 6px 10px;
+  font-size: 10px;
+  background: #0c2227f5;
+}
+.archive-record .inspection-caption {
+  font-size: 14px !important;
+  text-align: left;
+}
+.archive-caption {
+  padding: 16px 20px 10px;
+  border-top: 3px solid #8b7750;
+  background: #15292c;
+}
+.archive-caption .eyebrow {
+  font-size: 8px;
+  color: #c9b990;
+  letter-spacing: 0.11em;
+}
+.archive-caption h2 {
+  font-size: clamp(19px, 1.8vw, 27px);
+  line-height: 1.2;
+  color: #f0dfbd;
+  margin: 9px 0;
+}
+.archive-caption p {
+  font-size: 17px;
+  line-height: 1.45;
+  color: #dbddce;
+  margin: 0;
+}
+.archive-registration {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  color: #acbcb4;
+  font: 8px var(--label) !important;
+  letter-spacing: 0.14em;
+}
+.archive-registration i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #98865c;
+  border-radius: 50%;
+  background: #061113;
+  box-shadow: inset 1px 1px #cbb37388;
+}
+.archive-colophon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 15px 4px 0;
+  border-top: 1px solid #ac955c66;
+}
+.archive-colophon .brand-mark {
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  color: #e4c48b;
+}
+.archive-colophon p {
+  font-size: 22px;
+  margin: 0;
+  line-height: 1.2;
+  text-align: right;
+  color: #f0d9ad;
+}
+.archive-colophon p span {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  color: #b9c7be;
+}
+.archive-wave {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+}
+.archive-wave i {
+  display: block;
+  width: 2px;
+  background: #a5bbae;
+  transform-origin: center;
+  animation: archive-signal 3.6s ease-in-out infinite alternate;
+}
+@keyframes archive-signal {
+  from {
+    transform: scaleY(0.45);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 0.85;
+  }
+}
+.viewport-console {
+  position: relative;
+  padding: 10px 14px;
+  border: 1px solid #98835488;
+  border-top: 3px solid #baa06b;
+  border-radius: 15px 3px 0 0;
+  background: #102326 url('/interface/engraving.svg') center / cover;
+  box-shadow:
+    inset 0 2px #efddab22,
+    0 -6px 20px #0005;
+  align-items: center;
+}
+.viewport-console > .console-continuity {
+  flex: 1;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 16px;
+  padding-inline: 25px;
+  color: #c7ac75;
+}
+.console-continuity > svg {
+  width: 29px;
+  height: 29px;
+}
+.console-track {
+  display: flex;
+  flex: 1;
+  max-width: 390px;
+  justify-content: space-between;
+  position: relative;
+  padding-top: 10px;
+  border-top: 1px solid #ab945d66;
+}
+.console-track b {
+  font: 10px var(--label) !important;
+  letter-spacing: 0.14em;
+}
+.console-track > i {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: #e0bd78;
+  border: 1px solid #f5deb2;
+  border-radius: 50%;
+  animation: console-traverse 16s ease-in-out infinite alternate;
+}
+@keyframes console-traverse {
+  to {
+    left: calc(100% - 7px);
+  }
+}
+.viewport-console > .console-location {
+  display: block;
+  border-left: 1px solid #b59e6555;
+  padding-left: 18px;
+}
+.console-location > span {
+  display: block;
+  font: 8px var(--label) !important;
+  letter-spacing: 0.16em;
+  color: #a6b9b0;
+  margin-bottom: 4px;
+}
+.console-location strong {
+  font: 12px var(--label) !important;
+  color: #ebd4a6;
+}
+.console-location strong i {
+  font-style: normal;
+  color: #a9b9b1;
+  font-size: 9px;
+}
+@media (max-width: 1100px) {
+  .console-location {
+    display: none !important;
+  }
+  .archive-heading > p {
+    display: none;
+  }
+  .archive-index button small {
+    display: none;
+  }
+  .archive-caption {
+    padding: 12px;
+  }
+  .archive-caption p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .viewport-console {
+    padding: 8px 5px;
+  }
+  .viewport-console > .console-continuity {
+    display: none;
+  }
+  .app-shell[data-console='archive'] > footer {
+    padding: 14px 12px;
+    margin-block: 8px 12px;
+  }
+  .archive-gallery {
+    gap: 12px;
+  }
+  .archive-heading h1 {
+    font-size: 25px;
+  }
+  .archive-heading .eyebrow {
+    font-size: 8px;
+  }
+  .archive-index {
+    gap: 6px;
+  }
+  .archive-index button {
+    justify-content: center;
+    padding: 8px 4px;
+    gap: 6px;
+  }
+  .archive-index button b {
+    font-size: 16px;
+  }
+  .archive-triptych {
+    display: block;
+  }
+  .archive-record:not([data-selected='true']) {
+    display: none;
+  }
+  .archive-record > header {
+    padding: 7px 14px;
+  }
+  .archive-record > header strong {
+    font-size: 25px;
+  }
+  .archive-caption h2 {
+    font-size: 22px;
+  }
+  .archive-caption p {
+    font-size: 16px;
+  }
+  .archive-colophon {
+    gap: 10px;
+    padding-top: 10px;
+  }
+  .archive-colophon .brand-mark {
+    font-size: 12px;
+  }
+  .archive-colophon .brand-mark svg {
+    display: none;
+  }
+  .archive-colophon p {
+    font-size: 17px;
+  }
+  .archive-colophon p span {
+    font-size: 12px;
+  }
+  .archive-wave {
+    display: none;
+  }
+}
+html[data-scene-motion='off'] :is(.archive-wave i, .console-track > i),
+html[data-scene-hidden='true'] :is(.archive-wave i, .console-track > i) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .archive-wave i,
+  .console-track > i {
+    animation: none;
+  }
+}
+.archive-gallery {
+  gap: 12px;
+  letter-spacing: normal;
+}
+.archive-record > header {
+  padding-block: 7px;
+}
+.archive-record > header strong {
+  font-size: 27px;
+}
+.archive-caption {
+  padding: 12px 17px 6px;
+}
+.archive-caption h2 {
+  font-size: clamp(19px, 1.6vw, 25px);
+  margin-block: 7px;
+}
+.archive-caption p {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.archive-colophon {
+  padding-top: 10px;
+}
+.archive-heading > p {
+  font-size: 17px;
+}
+.archive-record .scene-stage {
+  max-height: 34vh;
+}
+@media (max-width: 700px) {
+  .archive-gallery {
+    gap: 9px;
+  }
+  .archive-heading h1 {
+    font-size: 23px;
+  }
+  .archive-record .scene-stage {
+    max-height: none;
+  }
+  .archive-colophon p span {
+    max-width: 23ch;
+  }
+}
+.archive-record .scene-stage {
+  max-height: none;
+}
+@media (min-width: 701px) {
+  .archive-record .scene-rig {
+    height: clamp(180px, 30vh, 360px);
+    aspect-ratio: auto;
+  }
+  .archive-record .scene-world {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .archive-record .scene-world > img {
+    object-fit: cover;
+  }
+}
+@media (min-width: 701px) {
+  .archive-index {
+    display: none;
+  }
+  .app-shell[data-console='archive'] > footer {
+    padding-block: 16px;
+  }
+  .archive-gallery {
+    gap: 10px;
+  }
+  .archive-record > header {
+    padding-block: 5px;
+  }
+  .archive-record[data-selected='true'] {
+    border-color: #9d885e;
+  }
+}
+@media (max-width: 700px) {
+  .app-shell[data-console='archive'] > footer {
+    padding-block: 10px;
+  }
+  .archive-colophon {
+    padding-top: 6px;
+  }
+  .archive-registration {
+    padding-block: 7px;
+  }
+}
+@media (max-width: 700px) {
+  .archive-colophon {
+    padding-top: 2px;
+  }
+}

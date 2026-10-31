@@ -1,0 +1,37 @@
+{
+  "scope": "Local headless Chromium; shared runner during regression tests, not hardware/Safari acceptance. Desktop capture uses deviceScaleFactor 2.",
+  "results": [
+    {
+      "device": "desktop",
+      "pacing": {
+        "p95Ms": 16.800000000000182,
+        "maxMs": 16.800000000000182,
+        "frames": 179
+      },
+      "violations": [],
+      "layout": {
+        "width": 1440,
+        "documentWidth": 1440,
+        "archiveHeight": 698,
+        "archiveContent": 698,
+        "videoElements": 1
+      }
+    },
+    {
+      "device": "phone",
+      "pacing": {
+        "p95Ms": 16.799999999999727,
+        "maxMs": 16.800000000000182,
+        "frames": 179
+      },
+      "violations": [],
+      "layout": {
+        "width": 390,
+        "documentWidth": 390,
+        "archiveHeight": 702,
+        "archiveContent": 702,
+        "videoElements": 1
+      }
+    }
+  ]
+}
