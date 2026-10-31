@@ -75,7 +75,9 @@ for (const [device, width, height] of [
       await page.getByRole('button', { name: 'How to play', exact: true }).click();
       await expect(page.locator('#opening-title')).toHaveText(/You can hear them/);
       await page.getByRole('button', { name: 'Chapter 2: How to play' }).click();
-      await expect(page.locator('#opening-description')).toContainText('Their diagram is legible');
+      await expect(page.locator('#opening-description')).toContainText(
+        'Every breakthrough belongs to the whole crew',
+      );
       await page.keyboard.press('Escape');
       await expect(page.getByRole('button', { name: 'How to play', exact: true })).toBeFocused();
       await page.getByRole('button', { name: 'How to play', exact: true }).click();

@@ -1,5 +1,9 @@
 # TIMEFOLD architecture
 
+## Final interface revision, 31 October 2026
+
+The introduction hides underlying homepage content while its modal is open and uses an opaque reading plane. `final-interface.css` owns the final responsive material and typography overrides: locally hosted IBM Plex Sans for body/controls and existing Cinzel for headings. `GameMarks` supplies small original SVG navigation symbols and the three-era rail. `Soundscape` now hosts the sole Still Scene control inside Settings, retaining the existing provider and persistence. Timeline presence in the communication rail reads existing snapshots; no protocol, transport, rules, persistence, asset-film or sound-engine behavior changes. Narrative, provenance and visual evidence are in `docs/interface/README.md`.
+
 ## Full-frame room films, 31 October 2026
 
 `FilmBackdrop` replaces the static page wallpaper with one silent inline H.264 video. Twenty-four shots cover home, entry modes, the three opening chapters, lobby, every stage in every era, Relay, Settings, paused/recovery states and ending. Each shot has a full-HD landscape and smaller portrait file. A screen/era change, observed dialog transition or entry intersection selects the file; no per-frame React work is scheduled. The previous homepage image scene is removed to avoid compositing an invisible duplicate behind the film. Gameplay observation windows and all authoritative puzzle state remain intact.

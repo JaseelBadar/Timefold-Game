@@ -96,6 +96,7 @@ test('films: portrait encoding, hidden-tab suspension and persisted Still Scene'
       document.dispatchEvent(new Event('visibilitychange'));
     });
     await playing(page, 'home', 720);
+    await page.locator('.sound-controls > summary').click();
     await page.getByRole('checkbox', { name: /^Still scene/ }).check();
     await expect(page.locator('video')).not.toHaveAttribute('src');
     const requests: string[] = [];
@@ -103,11 +104,13 @@ test('films: portrait encoding, hidden-tab suspension and persisted Still Scene'
       if (r.url().includes('/motion/')) requests.push(r.url());
     });
     await page.reload();
+    await page.locator('.sound-controls > summary').click();
     await expect(page.getByRole('checkbox', { name: /^Still scene/ })).toBeChecked();
     await expect(page.locator('.film-backdrop')).toHaveAttribute('data-motion', 'off');
     await page.waitForTimeout(300);
     expect(requests).toEqual([]);
     await page.getByRole('checkbox', { name: /^Still scene/ }).uncheck();
+    await page.locator('.sound-controls > summary').click();
     await playing(page, 'home', 720);
   } finally {
     await context.close();

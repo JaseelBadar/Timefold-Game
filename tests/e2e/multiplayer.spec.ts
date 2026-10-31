@@ -250,8 +250,12 @@ test('rendered desktop and phone screens have no overflow or browser errors', as
     await a.screenshot({ path: testInfo.outputPath('landing-desktop.png'), fullPage: true });
     await b.goto('/');
     await skipOpening(b);
-    await expect(b.locator('.entry-heading h2')).toHaveText(/contact\.\s+Bring witnesses/);
-    await expect(b.locator('.entry-heading > p').last()).toHaveText(/room\.\s+Open a line/);
+    await expect(b.locator('.entry-heading h2')).toHaveText(
+      /Call across the years\.\s+Defy the experiment/,
+    );
+    await expect(b.locator('.entry-heading > p').last()).toContainText(
+      'No single screen has the whole story',
+    );
     await b.evaluate(() => document.fonts.ready);
     await b.screenshot({ path: testInfo.outputPath('landing-phone.png'), fullPage: true });
     const code = await create(a);

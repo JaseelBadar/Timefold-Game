@@ -1,4 +1,5 @@
 import { createPortal } from 'react-dom';
+import { SceneMotionControl } from './SceneDepth';
 import { useEffect, useRef, useState } from 'react';
 import { SoundEngine, type Cue } from './sound-engine';
 function preference(key: string, fallback: number) {
@@ -236,6 +237,7 @@ export function Soundscape({
             onChange={(e) => setSfx(Number(e.target.value))}
           />
         </label>
+        <SceneMotionControl />
         <small>
           Every clue remains visible with sound off. Your device’s reduced-motion preference is
           respected.

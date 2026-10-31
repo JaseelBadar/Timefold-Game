@@ -4,17 +4,23 @@ import { resolve, extname, sep } from 'node:path';
 import { chromium } from '@playwright/test';
 import { format } from 'prettier';
 
-const out = 'docs/film/evidence';
+const out = process.env.TIMEFOLD_EVIDENCE_DIR ?? 'docs/film/evidence';
 await mkdir(out, { recursive: true });
 const results = [];
 const recording = process.env.RECORD_EVIDENCE === '1';
-const builds = recording
-  ? [['films', 'dist']]
-  : [
-      ['audited-b25d9de', '.tools/film/audited/dist'],
-      ['previous-334d694', '.tools/film/previous/dist'],
-      ['films', 'dist'],
-    ];
+const builds =
+  !recording && process.env.TIMEFOLD_BASELINE_SINGLE
+    ? [
+        ['previous', process.env.TIMEFOLD_BASELINE_SINGLE],
+        ['films', 'dist'],
+      ]
+    : recording
+      ? [['films', 'dist']]
+      : [
+          ['audited-b25d9de', '.tools/film/audited/dist'],
+          ['previous-334d694', '.tools/film/previous/dist'],
+          ['films', 'dist'],
+        ];
 for (const [label, path] of builds) {
   const root = resolve(path);
   const server = createServer(async (req, res) => {

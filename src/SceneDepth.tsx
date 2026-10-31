@@ -31,8 +31,9 @@ export function SceneMotionControl() {
   const { enabled, toggle } = useContext(DepthContext);
   return (
     <label className="scene-motion-control">
-      <input type="checkbox" checked={!enabled} onChange={toggle} /> Still scene{' '}
-      <span>Reduced motion also follows your device.</span>
+      <input type="checkbox" checked={!enabled} onChange={toggle} />
+      <span className="scene-motion-title">Still scene</span>
+      <span className="scene-motion-hint">Reduced motion also follows your device.</span>
     </label>
   );
 }

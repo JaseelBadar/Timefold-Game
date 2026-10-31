@@ -1,6 +1,13 @@
 import { FilmBackdrop } from './FilmBackdrop';
 import { Soundscape } from './Soundscape';
-import { useEffect, useRef, useState, type FormEvent, type ComponentProps } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type ComponentProps,
+} from 'react';
 import { TIMELINES, type Timeline } from '../shared/protocol';
 import {
   cellName,
@@ -12,7 +19,7 @@ import {
 import { useRoom } from './useRoom';
 import { RoomScene } from './RoomScene';
 import { OpeningGuide } from './OpeningGuide';
-import { SceneMotionControl } from './SceneDepth';
+import { EraRail, GameIcon } from './GameMarks';
 
 const eras = { 1986: 'The beginning', 2026: 'The repair', 2066: 'What remains' };
 const stages = {
@@ -90,6 +97,10 @@ function MapClue({
   disabled?: boolean;
   error?: string;
 }) {
+  const feedback = useRef<HTMLParagraphElement>(null);
+  useLayoutEffect(() => {
+    if (error) feedback.current?.scrollIntoView({ block: 'nearest' });
+  }, [error]);
   return (
     <section className="map-clue">
       <h3>{title}</h3>
@@ -121,7 +132,7 @@ function MapClue({
         )}
       </div>
       {error && (
-        <p className="error control-feedback" role="alert">
+        <p ref={feedback} className="error control-feedback" role="alert">
           {error}
         </p>
       )}
@@ -575,7 +586,12 @@ export function App() {
           </svg>
           TIME<span className="brand-fold">FOLD</span>
         </a>
-        <span className="edition">OBSERVATION CHAMBER / TEMPORAL LINK ACTIVE</span>
+        <div className="edition">
+          <GameIcon name="signal" />
+          <span>
+            THE TEMPORAL EXPERIMENT<small>THREE ERAS · ONE SHARED FATE</small>
+          </span>
+        </div>
         <Soundscape
           cue={view?.stage ?? 'home'}
           era={year}
@@ -606,6 +622,7 @@ export function App() {
               game.leave();
             }}
           >
+            <GameIcon name="exit" />
             {game.connection === 'ended' ? 'Return home' : 'Leave room'}
           </ActionButton>
         )}
@@ -622,14 +639,18 @@ export function App() {
                   <em>remembers.</em>
                 </h1>
                 <p className="lead">
-                  Your friends are here.
+                  One room. Three eras.
                   <br />
-                  Decades out of reach.
+                  Every action leaves a scar.
                 </p>
                 <p className="intro">
-                  A switch clicks in 1986. A dead lamp wakes in 2066.
+                  You wake inside an experiment that never ended. Beyond the rain-streaked glass,
+                  the world has moved on—but the voices of your friends are still here, scattered
+                  across eighty years. A wire you repair becomes their only source of light. A mark
+                  they uncover may be your way out.
                   <br />
-                  Someone changed your room before you were born. This time, it is your turn.
+                  Trade what you know. Challenge what you see. Together, turn a room full of
+                  impossible evidence into a way home.
                 </p>
                 <div className="landing-actions">
                   <a className="primary" href="#entry" onClick={() => setMode('create')}>
@@ -640,16 +661,23 @@ export function App() {
                   </a>
                 </div>
                 <div className="facts">
-                  <span>ABOUT 5–8 MINUTES</span>
-                  <span>ANY PHONE OR LAPTOP</span>
-                  <span>NO ACCOUNT</span>
+                  <span>
+                    <GameIcon name="crew" />
+                    2–3 PLAYER CO-OP
+                  </span>
+                  <span>
+                    <GameIcon name="platform" />
+                    CROSS-DEVICE PLAY
+                  </span>
+                  <span>
+                    <GameIcon name="key" />
+                    NO SIGN-UP REQUIRED
+                  </span>
                 </div>
-                <SceneMotionControl />
               </div>
               <div className="landing-art">
                 <div className="art-caption">
-                  <span>1986 → 2026 → 2066</span>
-                  <span>THE SAME ROOM. A DIFFERENT TRUTH.</span>
+                  <EraRail />
                 </div>
                 <div className="scene-rim" aria-hidden="true" />
                 <p>The rain has not stopped. Neither has the experiment.</p>
@@ -659,22 +687,26 @@ export function App() {
               <div className="entry-heading">
                 <p className="eyebrow">OPEN A CHANNEL</p>
                 <h2>
-                  Establish contact.
-                  <br /> Bring witnesses.
+                  Call across the years.
+                  <br /> Defy the experiment.
                 </h2>
                 <p>
-                  Two or three voices. One locked room.
-                  <br /> Open a line with your friends. The room will give each of you a different
-                  piece of the truth.
+                  The chamber was built to keep its secrets. It did not account for you finding each
+                  other. Open a private room, send the invitation to your crew, and step into
+                  different moments of the same mystery.
+                  <br />
+                  No single screen has the whole story. Follow the wiring, read the traces left
+                  behind, and watch your decisions travel into someone else’s present. Your
+                  strongest tool is the person on the other end of the line.
                 </p>
               </div>
               <div className="entry-form">
                 <div className="mode-tabs">
                   <ActionButton aria-pressed={mode === 'create'} onClick={() => setMode('create')}>
-                    Create room
+                    <GameIcon name="create" /> Create room
                   </ActionButton>
                   <ActionButton aria-pressed={mode === 'join'} onClick={() => setMode('join')}>
-                    Join room
+                    <GameIcon name="join" /> Join room
                   </ActionButton>
                 </div>
                 <form onSubmit={submit}>
@@ -743,6 +775,18 @@ export function App() {
                     ? 'Connection ended'
                     : 'Reconnecting… your place is held'}
               </span>
+              <div className="channel-roster" aria-label="Timeline connections">
+                {TIMELINES.map((t) => {
+                  const occupied = game.room?.players.find((p) => p.timeline === t);
+                  return (
+                    <span key={t} data-connected={!!occupied?.connected}>
+                      <i aria-hidden="true" />
+                      {t}
+                      <small>{occupied?.connected ? 'ONLINE' : 'NO SIGNAL'}</small>
+                    </span>
+                  );
+                })}
+              </div>
               <ActionButton
                 ref={relayTrigger}
                 className="relay-trigger"
@@ -771,8 +815,10 @@ export function App() {
                     </h1>
                   </div>
                   <p>
-                    Your screen holds something the others need. Describe what you see, then watch
-                    their changes arrive. No one can leave alone.
+                    <span className="eyebrow">YOUR CREW. YOUR CONSEQUENCES.</span>One of you will
+                    touch a room the others can only remember. Share the evidence on your screen,
+                    question the details that do not agree, and follow each change as it crosses the
+                    years. The experiment opens only when every era has played its part.
                   </p>
                 </div>
                 <div className="players">
@@ -823,8 +869,8 @@ export function App() {
                       Untimed play{' '}
                       <span>
                         {view.timed
-                          ? '8 minutes, with an option to continue'
-                          : 'Take as long as you need'}
+                          ? 'Countdown challenge · you can continue after it ends'
+                          : 'Exploration mode · follow the evidence at your own pace'}
                       </span>
                     </label>
                     <ActionButton
@@ -1030,7 +1076,7 @@ export function App() {
                           </span>
                         ))}
                       </div>
-                      <SceneMotionControl />
+
                       <details className="settings">
                         <summary>Comfort and recovery</summary>
                         <label className="check-label">
@@ -1232,8 +1278,17 @@ export function App() {
           )}
       </main>
       <footer>
-        <span>TIMEFOLD / LEAVE THE LIGHT ON</span>
-        <span>A SMALL ACT CAN LAST A LIFETIME.</span>
+        <div className="footer-signature">
+          <GameIcon name="signal" />
+          <div>
+            <b>TIMEFOLD</b>
+            <span>THE EXPERIMENT CONTINUES THROUGH YOU.</span>
+          </div>
+        </div>
+        <EraRail />
+        <p>
+          Leave the light on.<small>Someone in another year may need it.</small>
+        </p>
       </footer>
     </div>
   );
