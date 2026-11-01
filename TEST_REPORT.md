@@ -1,5 +1,19 @@
 # Instrument finish and page-load music — 31 October 2026
 
+## Published production verification — 1 November 2026
+
+**LIVE:** https://timefold-game.jaseel-timefold.workers.dev/
+
+Owner-authorized production release: application commit `28fc8f01d6bc78df7ebde361d2f123cfa23b6872`; Cloudflare version `06d9bfc3-cc23-455d-9c5f-6907902d62e3`, tag `release-28fc8f0`. Authenticated account `d74fc899629f12a9ddb11ab6354d364f` matches the existing TIMEFOLD owner. Production Room namespace `25b51ecced2e4ac882b4eea060871cac`, native creation/admission rate limits and Assets binding verified by API. Worker upload 38.25 KiB / 10.49 KiB gzip, startup 1 ms. Existing named preview was not redeployed.
+
+- Live health and page: HTTP 200; page serves exact `assets/index-qGZ-gsst.js` release bundle.
+- Bounded production smoke: **1/1 PASS**, 13.3 seconds, two fresh independent private browser contexts, one room, admission/readiness/start/refresh/reconnection and explicit leave.
+- Full production trio: **1/1 PASS**, 17.0 seconds, three independent contexts, answers inferred only from actual authenticated private views, all puzzles and final shared escape, explicit leave. No full adversarial/load suite ran against production.
+- The first smoke attempt timed out because the test readied the host before guest admission completed; joining correctly clears readiness. The test now waits for both admissions before readying either seat. The corrected bounded check passed without changing game/server rules. No quota error or gameplay defect was observed in the successful checks.
+- Local release: 84 unit / 51 full browser tests PASS; both typechecks/build/formatting PASS; 2 focused font/control regressions PASS. Hosted CI for exact application commit `28fc8f0`: [PASS](https://github.com/JaseelBadar/Timefold-Game/actions/runs/41262697097), including formatting, typechecks, unit tests, build and the full browser suite.
+
+**GO: published game and submission materials are ready.** This does not certify physical Safari, human comprehension/enjoyment, guaranteed hardware frame rates, zero possible bugs or contest eligibility. No Handshake entry has been submitted. The linked rules state October 30 at 11:59 PM PT while the marketing page says October 31. Source, licenses, cover and paste-ready copy are included in the repository; owner must confirm portal acceptance and entrant attestations.
+
 ## Submission release candidate — 1 November 2026
 
 Release branch `codex/submission-release` extends verified `54b48b4`. Local checks: both typechecks PASS, **84/84 unit tests PASS**, full independent-context workerd suite **51/51 PASS** (6.8 minutes), production build PASS. Oxanium loaded-face assertions and interface regressions are checked separately. Archive desktop/phone accessibility scans remain zero-violation; sampled p95 frame interval 16.8/16.7 ms, without a hardware guarantee. JS 293.04 kB / 91.20 kB gzip; CSS 106.13 kB / 23.90 kB gzip. The 43,536-byte local Oxanium font replaces the Plex requests.

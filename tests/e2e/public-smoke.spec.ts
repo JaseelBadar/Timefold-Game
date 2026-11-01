@@ -21,6 +21,10 @@ test('bounded public multiplayer smoke: one room, two contexts, explicit leave',
     await pages[1].getByRole('button', { name: 'Enter room', exact: true }).click();
     for (const page of pages) {
       await expect(page.getByText('Link established', { exact: true })).toBeVisible();
+    }
+    // Joining legitimately clears readiness. Wait for both admissions before readying either seat.
+    for (const page of pages) {
+      await expect(page.getByTestId('timeline-2026')).toContainText('Smoke Lin');
       await page.getByRole('button', { name: 'I am ready', exact: true }).click();
     }
     await pages[0].getByRole('button', { name: 'Begin experiment' }).click();

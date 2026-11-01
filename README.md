@@ -2,7 +2,7 @@
 
 **Same room. Eighty years apart.** A cooperative escape for two or three people on separate phones or laptops. Restore a circuit in 1986, open a path through the wall, and decode the light in 2066. Every player holds a piece the others need.
 
-Built for the Handshake x OpenAI Multiplayer Game Challenge. Intended submission: October 29, 2026. The **[public testing preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev)** was last verified at game commit `b2c0c2d`; that historical verification does not cover the subsequent audit fixes. See [TEST_REPORT.md](TEST_REPORT.md) for the current candidate, results and release gates. The audit branch has not been deployed or submitted.
+**[Play the published game](https://timefold-game.jaseel-timefold.workers.dev/)** — released 1 November 2026 from application commit `28fc8f0`, including the audited multiplayer fixes and the complete audiovisual/Archive revisions. Verified on the live Cloudflare service with a bounded two-session admission/reconnect check and a complete three-player escape. See [TEST_REPORT.md](TEST_REPORT.md) for exact results and limitations, and [submission/SUBMISSION.md](submission/SUBMISSION.md) for the cover and paste-ready project description. Publishing is complete; a Handshake contest entry is a separate action and deadline/eligibility checks still apply.
 
 ## Play locally
 
@@ -67,7 +67,7 @@ Confirm the intended account first. The existing configuration packages static a
 
 ## Assets
 
-Room plates are original AI-generated raster artwork, with source prompts and provenance in [art/room-diorama/README.md](art/room-diorama/README.md). The controls use SVG symbol icons. Alegreya and Barlow Condensed are served locally under SIL OFL 1.1, with full notices in `public/proof/fonts/`; older font notices remain in `public/`. No analytics, remote font CDN or runtime AI calls.
+Room plates are original AI-assisted artwork, with provenance in `art/room-diorama/README.md` and `docs/film/README.md`. Environmental films, room layers, mechanical effects and SVG controls are local assets. Oxanium, Newsreader and Cinzel are locally hosted under their included SIL OFL notices. Score excerpts by Kevin MacLeod are credited under CC BY 4.0 in Settings and `docs/audio/`. No remote font CDN, analytics or runtime AI calls.
 
 ## Data and privacy
 
