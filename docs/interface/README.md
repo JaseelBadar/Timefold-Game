@@ -24,3 +24,7 @@ This pass responds to the twelve supplied screenshots without changing the multi
 - The lobby explains countdown versus exploration without advertising a short game duration. The real countdown remains visible during timed play, preserving informed play and existing rules.
 
 `evidence/` contains desktop, phone and 320px captures. Browser checks cover modal separation, loaded fonts, Settings comfort controls, responsive bounds and navigation icons, alongside the existing full multiplayer and accessibility suite. Existing reduced-motion/hidden-tab handling and local audio/video provenance continue to apply.
+
+## Release typeface
+
+Oxanium by The Oxanium Project Authors replaces Plex on controls and inscriptions in the submission release. Original variable TTF (43,536 bytes) and SIL OFL are served under `public/proof/fonts/`, downloaded from `https://github.com/google/fonts/tree/main/ofl/oxanium`. No remote font service is used during play. Newsreader prose and Cinzel headings remain local. The new release cover is an HTML composition of the existing three-era art, not a gameplay screenshot; source `submission/release-cover.html`.

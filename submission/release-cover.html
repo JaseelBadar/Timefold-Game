@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>TIMEFOLD — release cover</title
+  ><style>
+    @font-face {
+      font-family: Cinzel;
+      src: url('../public/proof/fonts/cinzel.woff2');
+    }
+    @font-face {
+      font-family: Oxanium;
+      src: url('../public/proof/fonts/oxanium-variable.ttf');
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      width: 1800px;
+      height: 1200px;
+      background: #07171a;
+      color: #f0e3c7;
+      padding: 65px 70px;
+      font-family: Oxanium;
+    }
+    body:before {
+      content: '';
+      position: absolute;
+      inset: 15px;
+      border: 2px solid #a7905e;
+      border-radius: 45px 5px;
+      pointer-events: none;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+      color: #d8b783;
+      letter-spacing: 6px;
+    }
+    header span {
+      font-size: 15px;
+      letter-spacing: 3px;
+      color: #bcc8bc;
+    }
+    h1 {
+      font: 100px/1.1 Cinzel;
+      margin: 48px 0 10px;
+      letter-spacing: 5px;
+    }
+    h2 {
+      font: 36px Cinzel;
+      margin: 0 0 40px;
+      color: #dcb87e;
+    }
+    .plates {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+    .plate {
+      border: 2px solid #8d7a51;
+      border-radius: 28px 3px;
+      overflow: hidden;
+      box-shadow: 7px 10px #02090b;
+      background: #12272a;
+    }
+    .plate img {
+      width: 100%;
+      height: 365px;
+      object-fit: cover;
+      display: block;
+    }
+    .label {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 3px solid #9e8453;
+    }
+    .label b {
+      font: 38px Cinzel;
+      color: #e1bd81;
+    }
+    .label span {
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-top: 48px;
+      padding-top: 25px;
+      border-top: 1px solid #8c7950;
+      color: #dbc69e;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+    footer p {
+      max-width: 930px;
+      margin: 0;
+      font: 28px/1.5 Cinzel;
+    }
+    footer small {
+      text-align: right;
+      font-size: 16px;
+      letter-spacing: 2px;
+    }
+  </style>
+  <header>TIMEFOLD<span>A COOPERATIVE MYSTERY / 2–3 PLAYERS</span></header>
+  <h1>LEAVE THE LIGHT ON.</h1>
+  <h2>What you change becomes someone else’s way out.</h2>
+  <div class="plates">
+    <div class="plate">
+      <img src="../public/proof/1986.webp" alt="1986 observation room" />
+      <div class="label"><b>1986</b><span>THE FIRST SPARK</span></div>
+    </div>
+    <div class="plate">
+      <img src="../public/proof/2026-lit.webp" alt="2026 observation room" />
+      <div class="label"><b>2026</b><span>THE INHERITED ROOM</span></div>
+    </div>
+    <div class="plate">
+      <img src="../public/proof/2066-lit.webp" alt="2066 observation room" />
+      <div class="label"><b>2066</b><span>THE LAST LIGHT</span></div>
+    </div>
+  </div>
+  <footer>
+    <p>Your friends are in the same room.<br />Eighty years beyond your reach.</p>
+    <small
+      >SHARED CONSEQUENCES. PRIVATE EVIDENCE.<br />PLAY IN YOUR BROWSER. ESCAPE TOGETHER.</small
+    >
+  </footer>
+</html>

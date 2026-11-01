@@ -1,5 +1,9 @@
 # TIMEFOLD architecture
 
+## Submission release, 1 November 2026
+
+The release uses locally served Oxanium variable lettering for controls and inscriptions, Newsreader for prose and Cinzel headings. The typeface is sourced from the Google Fonts Oxanium repository under the accompanying SIL OFL. `release-finish.css` provides machined native range/checkbox styling while retaining labels, keyboard activation, focus and disabled semantics. Sharing metadata uses a cover composed from the actual era plates. No game rules, transport, security or quota code changes are introduced.
+
 ## Archive observation gallery, 1 November 2026
 
 `ArchiveGallery` mounts only while the local Archive screen is selected, reusing the three existing `RoomScene` plates, environmental layers and apparatus inspection sounds. Desktop shows all three eras side by side; narrow screens select one readable plate through the era index. No additional video elements, assets, audio sources, transport messages or dependencies are added. The bottom console gains engraved continuity tracks and a local screen inscription. CSS signal/indicator motion respects Still Scene, reduced motion and document visibility. Screen selection and all gallery interactions remain local; existing multiplayer actions are unchanged.

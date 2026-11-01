@@ -14,6 +14,12 @@ test('interface: isolated chapters, loaded body font, Settings comfort control a
       await expect(page.locator('#opening-guide')).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.fonts.check('16px "Newsreader"'))).toBe(true);
+      expect(await page.evaluate(() => document.fonts.check('16px "Oxanium"'))).toBe(true);
+      expect(
+        await page
+          .locator('.sound-controls > summary')
+          .evaluate((el) => getComputedStyle(el).fontFamily),
+      ).toContain('Oxanium');
       await expect(page.locator('main')).toBeHidden();
       expect(
         await page

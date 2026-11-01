@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-01 — Submission release
+
+- Replace general-purpose control typography with locally hosted Oxanium, with its SIL OFL notice; retain authored Newsreader prose and Cinzel headings.
+- Finish native sliders and checkboxes in the game’s brass/enamel material system, preserving accessibility and interaction semantics.
+- Add descriptive sharing metadata and a release cover using the evolved three-era artwork.
+
 ## 2026-11-01 — Archive observation cabinet
 
 - Replace the empty Archive backplate with three animated, interactive era observations, framed year plates, material inscriptions and field notes.

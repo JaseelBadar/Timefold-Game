@@ -1,5 +1,11 @@
 # Instrument finish and page-load music — 31 October 2026
 
+## Submission release candidate — 1 November 2026
+
+Release branch `codex/submission-release` extends verified `54b48b4`. Local checks: both typechecks PASS, **84/84 unit tests PASS**, full independent-context workerd suite **51/51 PASS** (6.8 minutes), production build PASS. Oxanium loaded-face assertions and interface regressions are checked separately. Archive desktop/phone accessibility scans remain zero-violation; sampled p95 frame interval 16.8/16.7 ms, without a hardware guarantee. JS 293.04 kB / 91.20 kB gzip; CSS 106.13 kB / 23.90 kB gzip. The 43,536-byte local Oxanium font replaces the Plex requests.
+
+Worker/shared rules, transport, dependency manifests and configuration are unchanged. Production dry-run passes with existing Room, native rate limits and Assets bindings. Owner authorized publication in the latest request. Production publication and bounded live verification are recorded in the following release handoff after execution. Existing preview remains the fallback. No claim that every possible bug has been eliminated, that physical Safari was tested, or that the contest still accepts entries.
+
 ## Archive observation cabinet — 1 November 2026
 
 Branch `codex/archive-observatory`, based on preserved `9963357`. The empty archive is replaced by three animated room plates and physical frame/caption treatments; the bottom console now carries an engraved continuity track and moving indicator. Phone layouts select one readable era. All gallery controls reuse existing local mechanical effects.

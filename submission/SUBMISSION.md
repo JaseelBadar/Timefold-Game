@@ -2,21 +2,28 @@
 
 **Tagline:** What you change becomes someone else’s way out.
 
-**Submission description:**
-You are in the same room. Eighty years apart.
+**Project URL:** https://timefold-game.jaseel-timefold.workers.dev/
 
-TIMEFOLD is a cooperative browser escape for two or three people. One player repairs the past. Another sees what survived. Together, you restore a light, compare three incomplete maps and turn a projection into a way out. Each screen holds clues and controls the others need, so describe what you see through a call or the built-in text relay. Nobody leaves until everyone reaches their door.
+**Cover:** [TIMEFOLD-release-cover.png](TIMEFOLD-release-cover.png), 1800 × 1200. A promotional composition of the actual room plates; editable source: [release-cover.html](release-cover.html).
 
-Play on separate phones or laptops, with no account or installation. Choose an eight-minute countdown or take your time. After escaping, swap years and try another of three authored configurations.
+## Description to paste
 
-**What makes the multiplayer special:**
-Players share consequences, not identical information. The future identifies the surviving coil; the routing chart translates it; only the past can connect the original feed. The wall requires information from all three maps. In a two-player room, the missing year’s clues and controls are divided between the pair. Changes are synchronized by the server, while private clues remain specific to each player. The ending records the actions that brought this particular group through.
+Your friends are in the same room. Eighty years beyond your reach.
 
-**Presentation:** The current game uses approved raster diorama artwork with finite light, aperture and door effects, input-driven spatial depth and a three-chapter cinematic field guide. Reduced motion and the persistent Still Scene option keep play comfortable without changing clues or mechanics.
+In TIMEFOLD, two or three players wake inside an experiment that has scattered them across 1986, 2026 and 2066. The room looks familiar. The evidence does not agree. A wire repaired in the past becomes a light in someone else’s future; a mark uncovered decades later may be the only way to understand what is in front of you.
 
-**Cover:** `TIMEFOLD-cover-1800x1200.png`, 1800 × 1200, 3:2. The approved in-game 1986/2026/2066 diorama plates, Alegreya and Barlow Condensed typography. This is a promotional composition of game artwork, not a screenshot of the interface. Editable offline source: `cover.html`; regenerate with `node scripts/export-cover.mjs`. All imagery and licensed fonts are embedded locally; no runtime AI or remote asset service is used. Font licenses are in `public/proof/fonts/`.
+Each player holds a different piece of the truth. Compare private clues, restore the electrical circuit, find a path through the wall and translate a projection into the final door sequence. Describe what you see over a call or use the built-in text Relay. Every breakthrough crosses the years. Nobody escapes until every surviving era is ready.
 
-**Project URL — isolated public preview:**
-https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/
+The experience unfolds through animated dioramas, mechanical interactions and an adaptive atmospheric score. Three authored configurations and rotating roles give the group another perspective on the mystery. Play in separate browser windows or on separate devices, with no installation or sign-up. Choose the countdown challenge or untimed exploration; pause together, reveal optional hints, and follow the evidence at your own pace. All clues remain readable with sound and motion disabled.
 
-Do not submit until the exact candidate is deployed to the isolated preview and the bounded public verification succeeds. No claim of human-tested enjoyment, physical-device compatibility, endless replay or competition placement is made.
+## Multiplayer and implementation
+
+Live rooms use Cloudflare Workers and authoritative Durable Objects with authenticated WebSockets. Players share consequences rather than identical information. Private clue projections, reconnection, readiness, replay and room admission are enforced by the server. Two-player games redistribute the missing year’s information and controls. No runtime AI calls, external media streaming, microphone permission or paid service is needed to play.
+
+## Credits and disclosure
+
+Room artwork is AI-assisted original art with source/provenance documented in the repository. Environmental animations, interface geometry and interaction sounds are authored for TIMEFOLD. The score uses credited, edited CC BY 4.0 music by Kevin MacLeod; credits and license links are available in Settings. Oxanium, Newsreader and Cinzel are served locally under their included SIL OFL notices. No claim of native 4K source art, guaranteed hardware 60 FPS or human-tested contest placement is made.
+
+## Portal handoff
+
+Open the public URL in a private window, then paste it into Handshake’s Create a Multiplayer Game submission along with the title, cover and description. Publishing a game does not itself submit a contest entry. The publicly linked official rules state October 30, 2026 at 11:59 PM PT; the marketing page says October 31. Check whether the portal still accepts your submission. Entrant eligibility and agreement to contest terms are the owner’s responsibility.
