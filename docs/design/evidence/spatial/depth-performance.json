@@ -1,8 +1,8 @@
 {
   "frames": 115,
-  "p95Ms": 33.299999999999955,
-  "maxMs": 50,
-  "over25": 6,
+  "p95Ms": 33.40000000000009,
+  "maxMs": 33.5,
+  "over25": 12,
   "longTasks": [],
   "scope": "Local headless Chromium, decoded artwork, scripted pointer motion; not a physical-device guarantee.",
   "stillSceneAnimations": 0

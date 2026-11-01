@@ -1,3 +1,9 @@
+# Current public release — 1 November 2026
+
+Published: https://timefold-game.jaseel-timefold.workers.dev/ — application commit `28fc8f0`, Cloudflare version `06d9bfc3-cc23-455d-9c5f-6907902d62e3`. Local 84 unit/51 browser tests passed. Live independent-context pair admission/reconnection and trio escape passed. Source is preserved on `codex/submission-release`; no PR merge was necessary for publication. Submission title, cover and description are in `submission/SUBMISSION.md`. The owner performs the Handshake portal entry and verifies deadline/eligibility. Physical Safari/human acceptance remains unverified.
+
+## Historical status entries
+
 # Independent final audit, 29 October 2026
 
 Candidate: `codex/final-adversarial-audit`, based on clean submission evidence `6a0fe17` and game `b2c0c2d`. Gameplay/transport defects were found and fixed; the prior preview does not contain them. See the leading section of [TEST_REPORT.md](../TEST_REPORT.md) for current results and the release decision. This section supersedes historical deployment/readiness claims below. No production deployment, PR #1 merge, paid service or submission was performed.

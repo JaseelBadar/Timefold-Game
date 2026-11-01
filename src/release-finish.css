@@ -1,0 +1,74 @@
+@font-face {
+  font-family: Oxanium;
+  src: url('/proof/fonts/oxanium-variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --label: 'Oxanium', sans-serif;
+  font-family: 'Newsreader', serif;
+}
+/* Machined controls retain native input semantics and keyboard focus. */
+.sound-panel input[type='range'] {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 8px;
+  border: 1px solid #af9866;
+  border-radius: 4px;
+  background: #07171a;
+  box-shadow:
+    inset 0 2px 3px #000b,
+    0 1px #dec48a44;
+}
+.sound-panel input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 23px;
+  height: 23px;
+  border: 3px solid #e2be7d;
+  border-radius: 50%;
+  background: #253b3c;
+  box-shadow:
+    inset 0 0 0 2px #0b1517,
+    0 3px #030a0b;
+}
+.sound-panel input[type='range']::-moz-range-thumb {
+  width: 19px;
+  height: 19px;
+  border: 3px solid #e2be7d;
+  border-radius: 50%;
+  background: #253b3c;
+  box-shadow:
+    inset 0 0 0 2px #0b1517,
+    0 3px #030a0b;
+}
+.app-shell input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #a58e60;
+  border-radius: 5px 1px;
+  background: #14292b;
+  box-shadow:
+    inset 0 2px 4px #0008,
+    0 2px #060e10;
+  display: grid;
+  place-content: center;
+}
+.app-shell input[type='checkbox']:checked::after {
+  content: '';
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid #ffdf9f;
+  border-bottom: 2px solid #ffdf9f;
+  transform: rotate(-45deg) translateY(-1px);
+}
+@media (max-width: 700px) {
+  .app-shell .masthead .quiet,
+  .masthead .sound-controls > summary {
+    font-size: 9px;
+  }
+}

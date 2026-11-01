@@ -1,3 +1,11 @@
+# Public release acceptance — 1 November 2026
+
+The audited audiovisual game is now published at [https://timefold-game.jaseel-timefold.workers.dev/](https://timefold-game.jaseel-timefold.workers.dev/) from application commit `28fc8f0`. Both local suites (84 unit, 51 browser) passed, followed by successful bounded production pair admission/reconnection and full trio escape. See [TEST_REPORT.md](../TEST_REPORT.md) for deployment version and exact evidence.
+
+The earlier unreleased-candidate status below is historical and superseded by this publication. Physical iPhone/Safari, assistive technology and fresh human groups remain unverified; the checklist is retained for honest manual acceptance. Contest submission and eligibility are separate from publication.
+
+## Historical acceptance preparation
+
 # TIMEFOLD final human acceptance — 29 October 2026
 
 Engineering candidate: `b512750e7e512f1c099ca190e30bc165f029350e` on `codex/final-adversarial-audit`, based on `6a0fe17` / game `b2c0c2d`. This includes the 30 October hands-on playthrough fixes. Local verification passes all 76 unit and 39 browser tests, formatting, typechecks and build; [hosted CI](https://github.com/JaseelBadar/Timefold-Game/actions/runs/40963188431) is recorded in [TEST_REPORT.md](../TEST_REPORT.md). The audit fixes are not deployed. The [isolated preview](https://leave-the-light-on-test-timefold-game.jaseel-timefold.workers.dev/) was previously verified at `b2c0c2d`; testing that older build cannot sign off the corrected candidate. Deploy the identified audit commit to the isolated preview only with account authorization and include both rate-limit bindings.
